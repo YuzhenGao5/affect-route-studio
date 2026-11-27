@@ -1,0 +1,1286 @@
+{
+  "model": "MIT/ast-finetuned-audioset-10-10-0.4593",
+  "modelRevision": "f826b80d28226b62986cc218e5cec390b1096902",
+  "weightsSha256": "ae0c1e2ad4e1381d851fa9bf298ba13ebc9c5a914cdee2dbe427a6583869924d",
+  "labelFamilies": {
+    "sea_waves": [
+      "Waves, surf",
+      "Ocean"
+    ],
+    "pouring_water": [
+      "Pour",
+      "Trickle, dribble",
+      "Stream",
+      "Fill (with liquid)",
+      "Water tap, faucet",
+      "Gurgling"
+    ],
+    "chirping_birds": [
+      "Bird vocalization, bird call, bird song",
+      "Chirp, tweet",
+      "Bird"
+    ],
+    "crickets": [
+      "Cricket",
+      "Insect"
+    ],
+    "engine": [
+      "Engine",
+      "Light engine (high frequency)",
+      "Medium engine (mid frequency)",
+      "Heavy engine (low frequency)",
+      "Engine knocking",
+      "Engine starting",
+      "Idling",
+      "Accelerating, revving, vroom"
+    ],
+    "footsteps": [
+      "Walk, footsteps"
+    ],
+    "train": [
+      "Train",
+      "Rail transport",
+      "Railroad car, train wagon",
+      "Train wheels squealing",
+      "Subway, metro, underground"
+    ],
+    "clock_alarm": [
+      "Alarm clock",
+      "Alarm",
+      "Buzzer",
+      "Beep, bleep"
+    ]
+  },
+  "method": "Mean AST sigmoid tag scores over unmodified five-second waveform crops. Last crop ends at the end of the recording. Family score is its strongest label. First family label defines exact match. Ranks are over all 527 labels. Within-theme decision compares the two predeclared families.",
+  "limits": "Finite generated examples and an imperfect AudioSet classifier. Reported scores do not establish human recognition, emotional response, or source isolation. Reference controls are real ESC-50 fold-5 files excluded from solo generator training; overlap with AST pretraining is not tested.",
+  "controlSummary": {
+    "n": 16,
+    "exactTop5": 15,
+    "familyTop5": 16,
+    "amongEightCorrect": 16,
+    "withinThemeCorrect": 16,
+    "first5sAmongEightCorrect": 16,
+    "first5sWithinThemeCorrect": 16
+  },
+  "controls": [
+    {
+      "scene": "coast",
+      "file": "5-200461-A-11.wav",
+      "sha256": "f66d4da342b3ae9096593084915f57d2763bd5e90ff28fbb7c60a446d6c76a6f",
+      "expected": "sea_waves",
+      "windowStartsSeconds": [
+        0.0
+      ],
+      "exactRank": 3,
+      "bestFamilyLabel": "Ocean",
+      "familyRank": 2,
+      "familyScore": 0.12313,
+      "predictedAmongEight": "sea_waves",
+      "predictedWithinTheme": "sea_waves",
+      "first5sAmongEight": "sea_waves",
+      "first5sWithinTheme": "sea_waves",
+      "allFamilyScores": {
+        "sea_waves": 0.12313,
+        "pouring_water": 0.05812,
+        "chirping_birds": 0.00394,
+        "crickets": 0.00012,
+        "engine": 0.00065,
+        "footsteps": 0.00025,
+        "train": 0.00154,
+        "clock_alarm": 0.00024
+      },
+      "top5": [
+        [
+          "Water",
+          0.19608
+        ],
+        [
+          "Ocean",
+          0.12313
+        ],
+        [
+          "Waves, surf",
+          0.11221
+        ],
+        [
+          "Boat, Water vehicle",
+          0.0867
+        ],
+        [
+          "Slosh",
+          0.08636
+        ]
+      ]
+    },
+    {
+      "scene": "coast",
+      "file": "5-208810-A-11.wav",
+      "sha256": "ab3b06f58d545c4d7e4f543f5a1cc1b193f57be9bc76b3a5b1537ee0098a6bcb",
+      "expected": "sea_waves",
+      "windowStartsSeconds": [
+        0.0
+      ],
+      "exactRank": 2,
+      "bestFamilyLabel": "Ocean",
+      "familyRank": 1,
+      "familyScore": 0.2074,
+      "predictedAmongEight": "sea_waves",
+      "predictedWithinTheme": "sea_waves",
+      "first5sAmongEight": "sea_waves",
+      "first5sWithinTheme": "sea_waves",
+      "allFamilyScores": {
+        "sea_waves": 0.2074,
+        "pouring_water": 0.07836,
+        "chirping_birds": 0.00145,
+        "crickets": 7e-05,
+        "engine": 0.00023,
+        "footsteps": 9e-05,
+        "train": 0.00034,
+        "clock_alarm": 0.00021
+      },
+      "top5": [
+        [
+          "Ocean",
+          0.2074
+        ],
+        [
+          "Waves, surf",
+          0.19442
+        ],
+        [
+          "Water",
+          0.18127
+        ],
+        [
+          "Slosh",
+          0.12605
+        ],
+        [
+          "Stream",
+          0.07836
+        ]
+      ]
+    },
+    {
+      "scene": "coast",
+      "file": "5-205589-B-17.wav",
+      "sha256": "96b45a43aa51cd31575888323fb5575d331d8882a911bff74cd352e4983eb41e",
+      "expected": "pouring_water",
+      "windowStartsSeconds": [
+        0.0
+      ],
+      "exactRank": 16,
+      "bestFamilyLabel": "Fill (with liquid)",
+      "familyRank": 4,
+      "familyScore": 0.15673,
+      "predictedAmongEight": "pouring_water",
+      "predictedWithinTheme": "pouring_water",
+      "first5sAmongEight": "pouring_water",
+      "first5sWithinTheme": "pouring_water",
+      "allFamilyScores": {
+        "sea_waves": 4e-05,
+        "pouring_water": 0.15673,
+        "chirping_birds": 0.00017,
+        "crickets": 6e-05,
+        "engine": 0.00025,
+        "footsteps": 2e-05,
+        "train": 4e-05,
+        "clock_alarm": 5e-05
+      },
+      "top5": [
+        [
+          "Water",
+          0.26918
+        ],
+        [
+          "Liquid",
+          0.2618
+        ],
+        [
+          "Drip",
+          0.22566
+        ],
+        [
+          "Fill (with liquid)",
+          0.15673
+        ],
+        [
+          "Water tap, faucet",
+          0.12792
+        ]
+      ]
+    },
+    {
+      "scene": "coast",
+      "file": "5-207781-A-17.wav",
+      "sha256": "9253d141357934bb764acb6c85df10cc21f6f4bc8e229b4dbb17e37f1d8f6489",
+      "expected": "pouring_water",
+      "windowStartsSeconds": [
+        0.0
+      ],
+      "exactRank": 5,
+      "bestFamilyLabel": "Fill (with liquid)",
+      "familyRank": 4,
+      "familyScore": 0.10928,
+      "predictedAmongEight": "pouring_water",
+      "predictedWithinTheme": "pouring_water",
+      "first5sAmongEight": "pouring_water",
+      "first5sWithinTheme": "pouring_water",
+      "allFamilyScores": {
+        "sea_waves": 0.00017,
+        "pouring_water": 0.10928,
+        "chirping_birds": 0.00024,
+        "crickets": 0.00014,
+        "engine": 0.0002,
+        "footsteps": 8e-05,
+        "train": 8e-05,
+        "clock_alarm": 0.00013
+      },
+      "top5": [
+        [
+          "Liquid",
+          0.32728
+        ],
+        [
+          "Water",
+          0.22697
+        ],
+        [
+          "Drip",
+          0.12772
+        ],
+        [
+          "Fill (with liquid)",
+          0.10928
+        ],
+        [
+          "Pour",
+          0.07665
+        ]
+      ]
+    },
+    {
+      "scene": "forest",
+      "file": "5-242490-A-14.wav",
+      "sha256": "101ad1a679e4de3a874bc9402d535cfdf56fa79152fac06d2913a98616eb217b",
+      "expected": "chirping_birds",
+      "windowStartsSeconds": [
+        0.0
+      ],
+      "exactRank": 1,
+      "bestFamilyLabel": "Bird vocalization, bird call, bird song",
+      "familyRank": 1,
+      "familyScore": 0.46641,
+      "predictedAmongEight": "chirping_birds",
+      "predictedWithinTheme": "chirping_birds",
+      "first5sAmongEight": "chirping_birds",
+      "first5sWithinTheme": "chirping_birds",
+      "allFamilyScores": {
+        "sea_waves": 0.00015,
+        "pouring_water": 0.00107,
+        "chirping_birds": 0.46641,
+        "crickets": 0.0036,
+        "engine": 0.00034,
+        "footsteps": 0.00094,
+        "train": 0.00067,
+        "clock_alarm": 0.00092
+      },
+      "top5": [
+        [
+          "Bird vocalization, bird call, bird song",
+          0.46641
+        ],
+        [
+          "Chirp, tweet",
+          0.38662
+        ],
+        [
+          "Bird",
+          0.38079
+        ],
+        [
+          "Environmental noise",
+          0.11502
+        ],
+        [
+          "Animal",
+          0.09402
+        ]
+      ]
+    },
+    {
+      "scene": "forest",
+      "file": "5-242491-A-14.wav",
+      "sha256": "009963196c07e3a3e3c7297031684cf22e4ecf1012ee28bebdd37db6beaeabec",
+      "expected": "chirping_birds",
+      "windowStartsSeconds": [
+        0.0
+      ],
+      "exactRank": 1,
+      "bestFamilyLabel": "Bird vocalization, bird call, bird song",
+      "familyRank": 1,
+      "familyScore": 0.67709,
+      "predictedAmongEight": "chirping_birds",
+      "predictedWithinTheme": "chirping_birds",
+      "first5sAmongEight": "chirping_birds",
+      "first5sWithinTheme": "chirping_birds",
+      "allFamilyScores": {
+        "sea_waves": 0.0001,
+        "pouring_water": 0.0003,
+        "chirping_birds": 0.67709,
+        "crickets": 0.00324,
+        "engine": 0.00025,
+        "footsteps": 0.00023,
+        "train": 0.00053,
+        "clock_alarm": 0.00035
+      },
+      "top5": [
+        [
+          "Bird vocalization, bird call, bird song",
+          0.67709
+        ],
+        [
+          "Chirp, tweet",
+          0.66645
+        ],
+        [
+          "Bird",
+          0.52372
+        ],
+        [
+          "Environmental noise",
+          0.18135
+        ],
+        [
+          "Animal",
+          0.06533
+        ]
+      ]
+    },
+    {
+      "scene": "forest",
+      "file": "5-204352-A-13.wav",
+      "sha256": "e85d36d6ed59b76c774a019ee2e74ca234aedd1cd70d7566ec20d74855d6b3ce",
+      "expected": "crickets",
+      "windowStartsSeconds": [
+        0.0
+      ],
+      "exactRank": 2,
+      "bestFamilyLabel": "Insect",
+      "familyRank": 1,
+      "familyScore": 0.79813,
+      "predictedAmongEight": "crickets",
+      "predictedWithinTheme": "crickets",
+      "first5sAmongEight": "crickets",
+      "first5sWithinTheme": "crickets",
+      "allFamilyScores": {
+        "sea_waves": 6e-05,
+        "pouring_water": 0.00043,
+        "chirping_birds": 0.00193,
+        "crickets": 0.79813,
+        "engine": 0.00032,
+        "footsteps": 0.0008,
+        "train": 8e-05,
+        "clock_alarm": 0.00423
+      },
+      "top5": [
+        [
+          "Insect",
+          0.79813
+        ],
+        [
+          "Cricket",
+          0.64103
+        ],
+        [
+          "Frog",
+          0.06684
+        ],
+        [
+          "Animal",
+          0.01513
+        ],
+        [
+          "Mosquito",
+          0.01353
+        ]
+      ]
+    },
+    {
+      "scene": "forest",
+      "file": "5-210540-A-13.wav",
+      "sha256": "fca4028d5f7dfe996871952a6088867a594ff1eecc57b4dd0233a1f72ed4683e",
+      "expected": "crickets",
+      "windowStartsSeconds": [
+        0.0
+      ],
+      "exactRank": 2,
+      "bestFamilyLabel": "Insect",
+      "familyRank": 1,
+      "familyScore": 0.58708,
+      "predictedAmongEight": "crickets",
+      "predictedWithinTheme": "crickets",
+      "first5sAmongEight": "crickets",
+      "first5sWithinTheme": "crickets",
+      "allFamilyScores": {
+        "sea_waves": 2e-05,
+        "pouring_water": 0.00024,
+        "chirping_birds": 0.01387,
+        "crickets": 0.58708,
+        "engine": 0.00041,
+        "footsteps": 0.00038,
+        "train": 0.00028,
+        "clock_alarm": 0.00191
+      },
+      "top5": [
+        [
+          "Insect",
+          0.58708
+        ],
+        [
+          "Cricket",
+          0.53911
+        ],
+        [
+          "Frog",
+          0.16568
+        ],
+        [
+          "Animal",
+          0.02647
+        ],
+        [
+          "Environmental noise",
+          0.02186
+        ]
+      ]
+    },
+    {
+      "scene": "street",
+      "file": "5-209992-A-44.wav",
+      "sha256": "502bb337b61dfa4080eb22b9098a2b38f975c1544933187f530a5552eb7bd32d",
+      "expected": "engine",
+      "windowStartsSeconds": [
+        0.0
+      ],
+      "exactRank": 3,
+      "bestFamilyLabel": "Engine",
+      "familyRank": 3,
+      "familyScore": 0.19639,
+      "predictedAmongEight": "engine",
+      "predictedWithinTheme": "engine",
+      "first5sAmongEight": "engine",
+      "first5sWithinTheme": "engine",
+      "allFamilyScores": {
+        "sea_waves": 0.00026,
+        "pouring_water": 0.00048,
+        "chirping_birds": 0.00173,
+        "crickets": 0.00107,
+        "engine": 0.19639,
+        "footsteps": 0.00126,
+        "train": 0.00343,
+        "clock_alarm": 0.0016
+      },
+      "top5": [
+        [
+          "Speech",
+          0.47684
+        ],
+        [
+          "Vehicle",
+          0.3117
+        ],
+        [
+          "Engine",
+          0.19639
+        ],
+        [
+          "Medium engine (mid frequency)",
+          0.16083
+        ],
+        [
+          "Idling",
+          0.15929
+        ]
+      ]
+    },
+    {
+      "scene": "street",
+      "file": "5-235507-A-44.wav",
+      "sha256": "352e8a771a4f89d333bc5bbfef8610e12dbf274c84d6f1f18e45cec0d6d57da9",
+      "expected": "engine",
+      "windowStartsSeconds": [
+        0.0
+      ],
+      "exactRank": 3,
+      "bestFamilyLabel": "Idling",
+      "familyRank": 2,
+      "familyScore": 0.25842,
+      "predictedAmongEight": "engine",
+      "predictedWithinTheme": "engine",
+      "first5sAmongEight": "engine",
+      "first5sWithinTheme": "engine",
+      "allFamilyScores": {
+        "sea_waves": 0.00021,
+        "pouring_water": 0.00082,
+        "chirping_birds": 0.00195,
+        "crickets": 0.00057,
+        "engine": 0.25842,
+        "footsteps": 0.00028,
+        "train": 0.00037,
+        "clock_alarm": 0.00079
+      },
+      "top5": [
+        [
+          "Vehicle",
+          0.32752
+        ],
+        [
+          "Idling",
+          0.25842
+        ],
+        [
+          "Engine",
+          0.23465
+        ],
+        [
+          "Medium engine (mid frequency)",
+          0.19134
+        ],
+        [
+          "Car",
+          0.11905
+        ]
+      ]
+    },
+    {
+      "scene": "street",
+      "file": "5-244310-A-25.wav",
+      "sha256": "6f5c1eea1ef6068ead03b6f5a12a2698da258cb0bc49b56fa01976a9371a7c02",
+      "expected": "footsteps",
+      "windowStartsSeconds": [
+        0.0
+      ],
+      "exactRank": 1,
+      "bestFamilyLabel": "Walk, footsteps",
+      "familyRank": 1,
+      "familyScore": 0.22106,
+      "predictedAmongEight": "footsteps",
+      "predictedWithinTheme": "footsteps",
+      "first5sAmongEight": "footsteps",
+      "first5sWithinTheme": "footsteps",
+      "allFamilyScores": {
+        "sea_waves": 0.00097,
+        "pouring_water": 0.00202,
+        "chirping_birds": 0.00117,
+        "crickets": 0.00035,
+        "engine": 0.00103,
+        "footsteps": 0.22106,
+        "train": 0.00065,
+        "clock_alarm": 0.00022
+      },
+      "top5": [
+        [
+          "Walk, footsteps",
+          0.22106
+        ],
+        [
+          "Crackle",
+          0.09988
+        ],
+        [
+          "Crunch",
+          0.06978
+        ],
+        [
+          "Outside, rural or natural",
+          0.03577
+        ],
+        [
+          "Biting",
+          0.03289
+        ]
+      ]
+    },
+    {
+      "scene": "street",
+      "file": "5-263490-A-25.wav",
+      "sha256": "6ee260dd4ef0d0329c7a2e06c4c331db4f61049733f19e6535f041732384566e",
+      "expected": "footsteps",
+      "windowStartsSeconds": [
+        0.0
+      ],
+      "exactRank": 4,
+      "bestFamilyLabel": "Walk, footsteps",
+      "familyRank": 4,
+      "familyScore": 0.25403,
+      "predictedAmongEight": "footsteps",
+      "predictedWithinTheme": "footsteps",
+      "first5sAmongEight": "footsteps",
+      "first5sWithinTheme": "footsteps",
+      "allFamilyScores": {
+        "sea_waves": 4e-05,
+        "pouring_water": 0.00076,
+        "chirping_birds": 0.00254,
+        "crickets": 8e-05,
+        "engine": 0.00035,
+        "footsteps": 0.25403,
+        "train": 0.00037,
+        "clock_alarm": 0.00022
+      },
+      "top5": [
+        [
+          "Clip-clop",
+          0.58593
+        ],
+        [
+          "Horse",
+          0.37548
+        ],
+        [
+          "Animal",
+          0.33806
+        ],
+        [
+          "Walk, footsteps",
+          0.25403
+        ],
+        [
+          "Run",
+          0.157
+        ]
+      ]
+    },
+    {
+      "scene": "station",
+      "file": "5-188945-A-45.wav",
+      "sha256": "34782cd6f035dc77737dbc4a98fcfde13feadb483cbfa16d65302e7cf1e1fbb8",
+      "expected": "train",
+      "windowStartsSeconds": [
+        0.0
+      ],
+      "exactRank": 1,
+      "bestFamilyLabel": "Train",
+      "familyRank": 1,
+      "familyScore": 0.86216,
+      "predictedAmongEight": "train",
+      "predictedWithinTheme": "train",
+      "first5sAmongEight": "train",
+      "first5sWithinTheme": "train",
+      "allFamilyScores": {
+        "sea_waves": 0.00041,
+        "pouring_water": 0.00066,
+        "chirping_birds": 0.00106,
+        "crickets": 0.00024,
+        "engine": 0.00713,
+        "footsteps": 0.00027,
+        "train": 0.86216,
+        "clock_alarm": 0.00031
+      },
+      "top5": [
+        [
+          "Train",
+          0.86216
+        ],
+        [
+          "Rail transport",
+          0.66824
+        ],
+        [
+          "Railroad car, train wagon",
+          0.64966
+        ],
+        [
+          "Vehicle",
+          0.40243
+        ],
+        [
+          "Clickety-clack",
+          0.3961
+        ]
+      ]
+    },
+    {
+      "scene": "station",
+      "file": "5-197118-A-45.wav",
+      "sha256": "67d2f6fc339fb9a6734b0ad9f124dffb867f5c186c7619560cbfd78c83f37058",
+      "expected": "train",
+      "windowStartsSeconds": [
+        0.0
+      ],
+      "exactRank": 1,
+      "bestFamilyLabel": "Train",
+      "familyRank": 1,
+      "familyScore": 0.52702,
+      "predictedAmongEight": "train",
+      "predictedWithinTheme": "train",
+      "first5sAmongEight": "train",
+      "first5sWithinTheme": "train",
+      "allFamilyScores": {
+        "sea_waves": 0.00014,
+        "pouring_water": 0.00018,
+        "chirping_birds": 0.00132,
+        "crickets": 0.00033,
+        "engine": 0.01043,
+        "footsteps": 0.00099,
+        "train": 0.52702,
+        "clock_alarm": 0.00059
+      },
+      "top5": [
+        [
+          "Train",
+          0.52702
+        ],
+        [
+          "Vehicle",
+          0.36603
+        ],
+        [
+          "Railroad car, train wagon",
+          0.32089
+        ],
+        [
+          "Rail transport",
+          0.30545
+        ],
+        [
+          "Clickety-clack",
+          0.16029
+        ]
+      ]
+    },
+    {
+      "scene": "station",
+      "file": "5-211408-A-37.wav",
+      "sha256": "c78db93c244fafc7d835cc32e64959c93ce3fdfc0ffd5b58067cbc99f845a239",
+      "expected": "clock_alarm",
+      "windowStartsSeconds": [
+        0.0
+      ],
+      "exactRank": 1,
+      "bestFamilyLabel": "Alarm clock",
+      "familyRank": 1,
+      "familyScore": 0.69244,
+      "predictedAmongEight": "clock_alarm",
+      "predictedWithinTheme": "clock_alarm",
+      "first5sAmongEight": "clock_alarm",
+      "first5sWithinTheme": "clock_alarm",
+      "allFamilyScores": {
+        "sea_waves": 7e-05,
+        "pouring_water": 0.00022,
+        "chirping_birds": 0.00084,
+        "crickets": 0.00043,
+        "engine": 0.01137,
+        "footsteps": 0.0001,
+        "train": 0.00023,
+        "clock_alarm": 0.69244
+      },
+      "top5": [
+        [
+          "Alarm clock",
+          0.69244
+        ],
+        [
+          "Alarm",
+          0.16515
+        ],
+        [
+          "Clock",
+          0.09729
+        ],
+        [
+          "Sound effect",
+          0.01607
+        ],
+        [
+          "Telephone bell ringing",
+          0.01461
+        ]
+      ]
+    },
+    {
+      "scene": "station",
+      "file": "5-219242-B-37.wav",
+      "sha256": "21679508d50f7b025c74d8c9bd332fb835ce51b2768d6e98eb5c118810dfdf8d",
+      "expected": "clock_alarm",
+      "windowStartsSeconds": [
+        0.0
+      ],
+      "exactRank": 1,
+      "bestFamilyLabel": "Alarm clock",
+      "familyRank": 1,
+      "familyScore": 0.91793,
+      "predictedAmongEight": "clock_alarm",
+      "predictedWithinTheme": "clock_alarm",
+      "first5sAmongEight": "clock_alarm",
+      "first5sWithinTheme": "clock_alarm",
+      "allFamilyScores": {
+        "sea_waves": 1e-05,
+        "pouring_water": 0.00013,
+        "chirping_birds": 0.00049,
+        "crickets": 0.00013,
+        "engine": 0.00014,
+        "footsteps": 3e-05,
+        "train": 0.0001,
+        "clock_alarm": 0.91793
+      },
+      "top5": [
+        [
+          "Alarm clock",
+          0.91793
+        ],
+        [
+          "Clock",
+          0.26256
+        ],
+        [
+          "Alarm",
+          0.23013
+        ],
+        [
+          "Sound effect",
+          0.02593
+        ],
+        [
+          "Music",
+          0.02492
+        ]
+      ]
+    }
+  ],
+  "renderSummary": {
+    "n": 8,
+    "exactTop5": 3,
+    "familyTop5": 6,
+    "amongEightCorrect": 7,
+    "withinThemeCorrect": 7,
+    "first5sAmongEightCorrect": 7,
+    "first5sWithinThemeCorrect": 7
+  },
+  "renders": [
+    {
+      "scene": "coast",
+      "seed": 271828,
+      "file": "coast/271828/soundscape.wav",
+      "sha256": "3633ca63e5fede9e06f85e5bc7d3c09fcd541c3b1d1d9df04d05d103ae0b1552",
+      "expected": "sea_waves",
+      "windowStartsSeconds": [
+        0.0,
+        5.0,
+        10.0,
+        15.0
+      ],
+      "exactRank": 1,
+      "bestFamilyLabel": "Waves, surf",
+      "familyRank": 1,
+      "familyScore": 0.10417,
+      "predictedAmongEight": "sea_waves",
+      "predictedWithinTheme": "sea_waves",
+      "first5sAmongEight": "sea_waves",
+      "first5sWithinTheme": "sea_waves",
+      "allFamilyScores": {
+        "sea_waves": 0.10417,
+        "pouring_water": 0.02136,
+        "chirping_birds": 0.00082,
+        "crickets": 0.00056,
+        "engine": 0.00401,
+        "footsteps": 0.00128,
+        "train": 0.00665,
+        "clock_alarm": 0.00034
+      },
+      "top5": [
+        [
+          "Waves, surf",
+          0.10417
+        ],
+        [
+          "Ocean",
+          0.0864
+        ],
+        [
+          "Hiss",
+          0.06206
+        ],
+        [
+          "Steam",
+          0.06141
+        ],
+        [
+          "Waterfall",
+          0.05954
+        ]
+      ]
+    },
+    {
+      "scene": "coast",
+      "seed": 314159,
+      "file": "coast/314159/soundscape.wav",
+      "sha256": "e8d4c660cdbfad3e44330ef0064f0897a0f963713f0b2f3f36d52df2a9edca00",
+      "expected": "pouring_water",
+      "windowStartsSeconds": [
+        0.0,
+        5.0,
+        10.0,
+        15.0
+      ],
+      "exactRank": 223,
+      "bestFamilyLabel": "Water tap, faucet",
+      "familyRank": 4,
+      "familyScore": 0.03685,
+      "predictedAmongEight": "pouring_water",
+      "predictedWithinTheme": "pouring_water",
+      "first5sAmongEight": "pouring_water",
+      "first5sWithinTheme": "pouring_water",
+      "allFamilyScores": {
+        "sea_waves": 6e-05,
+        "pouring_water": 0.03685,
+        "chirping_birds": 0.00045,
+        "crickets": 0.00076,
+        "engine": 0.00041,
+        "footsteps": 0.00027,
+        "train": 9e-05,
+        "clock_alarm": 0.00034
+      },
+      "top5": [
+        [
+          "Rattle (instrument)",
+          0.36099
+        ],
+        [
+          "Rattle",
+          0.17339
+        ],
+        [
+          "Water",
+          0.06032
+        ],
+        [
+          "Water tap, faucet",
+          0.03685
+        ],
+        [
+          "Inside, small room",
+          0.03
+        ]
+      ]
+    },
+    {
+      "scene": "forest",
+      "seed": 271828,
+      "file": "forest/271828/soundscape.wav",
+      "sha256": "4412712734bdbf9d74601f37aacef13dba2c30817b15196217bfee25f0c1fb75",
+      "expected": "chirping_birds",
+      "windowStartsSeconds": [
+        0.0,
+        5.0,
+        10.0,
+        15.0
+      ],
+      "exactRank": 14,
+      "bestFamilyLabel": "Bird",
+      "familyRank": 10,
+      "familyScore": 0.01587,
+      "predictedAmongEight": "crickets",
+      "predictedWithinTheme": "crickets",
+      "first5sAmongEight": "crickets",
+      "first5sWithinTheme": "crickets",
+      "allFamilyScores": {
+        "sea_waves": 7e-05,
+        "pouring_water": 0.00037,
+        "chirping_birds": 0.01587,
+        "crickets": 0.01959,
+        "engine": 0.00063,
+        "footsteps": 0.00033,
+        "train": 0.00023,
+        "clock_alarm": 0.00026
+      },
+      "top5": [
+        [
+          "Rattle",
+          0.23413
+        ],
+        [
+          "Rattle (instrument)",
+          0.19216
+        ],
+        [
+          "Jingle bell",
+          0.03494
+        ],
+        [
+          "Maraca",
+          0.03044
+        ],
+        [
+          "Inside, small room",
+          0.02583
+        ]
+      ]
+    },
+    {
+      "scene": "forest",
+      "seed": 314159,
+      "file": "forest/314159/soundscape.wav",
+      "sha256": "d739eef68bd52d65188070936a27085b2217b76a4f5c6fe60918b4610fa2707e",
+      "expected": "crickets",
+      "windowStartsSeconds": [
+        0.0,
+        5.0,
+        10.0,
+        15.0
+      ],
+      "exactRank": 7,
+      "bestFamilyLabel": "Insect",
+      "familyRank": 4,
+      "familyScore": 0.0222,
+      "predictedAmongEight": "crickets",
+      "predictedWithinTheme": "crickets",
+      "first5sAmongEight": "crickets",
+      "first5sWithinTheme": "crickets",
+      "allFamilyScores": {
+        "sea_waves": 5e-05,
+        "pouring_water": 0.00015,
+        "chirping_birds": 0.00132,
+        "crickets": 0.0222,
+        "engine": 0.00199,
+        "footsteps": 0.00032,
+        "train": 0.00097,
+        "clock_alarm": 0.00031
+      },
+      "top5": [
+        [
+          "Squeal",
+          0.37005
+        ],
+        [
+          "Whistle",
+          0.06933
+        ],
+        [
+          "Rattle",
+          0.02439
+        ],
+        [
+          "Insect",
+          0.0222
+        ],
+        [
+          "Sound effect",
+          0.02019
+        ]
+      ]
+    },
+    {
+      "scene": "street",
+      "seed": 271828,
+      "file": "street/271828/soundscape.wav",
+      "sha256": "724623b5fb04a59dc41b667e9b5e12f2d5b8d80a7edf60b3b508ddd143093aee",
+      "expected": "engine",
+      "windowStartsSeconds": [
+        0.0,
+        5.0,
+        10.0,
+        15.0
+      ],
+      "exactRank": 4,
+      "bestFamilyLabel": "Engine",
+      "familyRank": 4,
+      "familyScore": 0.09509,
+      "predictedAmongEight": "engine",
+      "predictedWithinTheme": "engine",
+      "first5sAmongEight": "engine",
+      "first5sWithinTheme": "engine",
+      "allFamilyScores": {
+        "sea_waves": 0.00307,
+        "pouring_water": 0.00901,
+        "chirping_birds": 0.00157,
+        "crickets": 0.00154,
+        "engine": 0.09509,
+        "footsteps": 0.00046,
+        "train": 0.00399,
+        "clock_alarm": 0.001
+      },
+      "top5": [
+        [
+          "Vehicle",
+          0.252
+        ],
+        [
+          "Motorboat, speedboat",
+          0.19075
+        ],
+        [
+          "Boat, Water vehicle",
+          0.10465
+        ],
+        [
+          "Engine",
+          0.09509
+        ],
+        [
+          "Vibration",
+          0.05405
+        ]
+      ]
+    },
+    {
+      "scene": "street",
+      "seed": 314159,
+      "file": "street/314159/soundscape.wav",
+      "sha256": "14c28b7b1a8adc6f9cd43b1b988124e73b695d8a6f4beccc0b11b5b4c1a1fdd6",
+      "expected": "footsteps",
+      "windowStartsSeconds": [
+        0.0,
+        5.0,
+        10.0,
+        15.0
+      ],
+      "exactRank": 6,
+      "bestFamilyLabel": "Walk, footsteps",
+      "familyRank": 6,
+      "familyScore": 0.03718,
+      "predictedAmongEight": "footsteps",
+      "predictedWithinTheme": "footsteps",
+      "first5sAmongEight": "footsteps",
+      "first5sWithinTheme": "footsteps",
+      "allFamilyScores": {
+        "sea_waves": 5e-05,
+        "pouring_water": 0.00076,
+        "chirping_birds": 0.00574,
+        "crickets": 0.00017,
+        "engine": 0.0002,
+        "footsteps": 0.03718,
+        "train": 0.00017,
+        "clock_alarm": 0.00029
+      },
+      "top5": [
+        [
+          "Clip-clop",
+          0.28592
+        ],
+        [
+          "Horse",
+          0.25304
+        ],
+        [
+          "Animal",
+          0.19554
+        ],
+        [
+          "Crumpling, crinkling",
+          0.06202
+        ],
+        [
+          "Crackle",
+          0.03906
+        ]
+      ]
+    },
+    {
+      "scene": "station",
+      "seed": 271828,
+      "file": "station/271828/soundscape.wav",
+      "sha256": "52a8773b18187138f87e7395b8f834e07aa698ab2205d4c0678193c64b87bdeb",
+      "expected": "train",
+      "windowStartsSeconds": [
+        0.0,
+        5.0,
+        10.0,
+        15.0
+      ],
+      "exactRank": 3,
+      "bestFamilyLabel": "Train",
+      "familyRank": 3,
+      "familyScore": 0.04215,
+      "predictedAmongEight": "train",
+      "predictedWithinTheme": "train",
+      "first5sAmongEight": "train",
+      "first5sWithinTheme": "train",
+      "allFamilyScores": {
+        "sea_waves": 0.00189,
+        "pouring_water": 0.00825,
+        "chirping_birds": 0.00049,
+        "crickets": 0.00017,
+        "engine": 0.01021,
+        "footsteps": 0.00081,
+        "train": 0.04215,
+        "clock_alarm": 0.00022
+      },
+      "top5": [
+        [
+          "Steam",
+          0.38883
+        ],
+        [
+          "Hiss",
+          0.33676
+        ],
+        [
+          "Train",
+          0.04215
+        ],
+        [
+          "Vehicle",
+          0.03789
+        ],
+        [
+          "Rail transport",
+          0.03243
+        ]
+      ]
+    },
+    {
+      "scene": "station",
+      "seed": 314159,
+      "file": "station/314159/soundscape.wav",
+      "sha256": "e97cc0277dcca9ca43201bafb874d6a67be748b9f8d7376dfcfe91ff207b89c1",
+      "expected": "clock_alarm",
+      "windowStartsSeconds": [
+        0.0,
+        5.0,
+        10.0,
+        15.0
+      ],
+      "exactRank": 17,
+      "bestFamilyLabel": "Buzzer",
+      "familyRank": 1,
+      "familyScore": 0.28721,
+      "predictedAmongEight": "clock_alarm",
+      "predictedWithinTheme": "clock_alarm",
+      "first5sAmongEight": "clock_alarm",
+      "first5sWithinTheme": "clock_alarm",
+      "allFamilyScores": {
+        "sea_waves": 6e-05,
+        "pouring_water": 0.00039,
+        "chirping_birds": 0.00049,
+        "crickets": 0.00028,
+        "engine": 0.00196,
+        "footsteps": 0.00014,
+        "train": 0.00155,
+        "clock_alarm": 0.28721
+      },
+      "top5": [
+        [
+          "Buzzer",
+          0.28721
+        ],
+        [
+          "Mechanisms",
+          0.07985
+        ],
+        [
+          "Fire alarm",
+          0.06725
+        ],
+        [
+          "Ratchet, pawl",
+          0.02688
+        ],
+        [
+          "Alarm",
+          0.0242
+        ]
+      ]
+    }
+  ]
+}

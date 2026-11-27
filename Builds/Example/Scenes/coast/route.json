@@ -1,0 +1,204 @@
+{
+    "schemaVersion": 4,
+    "seconds": 20,
+    "audioRate": 16000,
+    "vibrationRate": 2048,
+    "seed": 271828,
+    "themeId": "coast",
+    "environment": "coast",
+    "visualMapping": "va-hann-envelope-v2",
+    "trackRendering": "continuity-blend-v2",
+    "audioPostprocess": "adaptive-hiss-v1",
+    "generator": "coast-ddim40-reference-v2",
+    "referenceDataset": "NESSTI",
+    "referenceBankVersion": 1,
+    "start": {
+        "x": -0.8500000238418579,
+        "y": 0.800000011920929
+    },
+    "via": {
+        "x": 0.0,
+        "y": 0.0
+    },
+    "end": {
+        "x": 0.8500000238418579,
+        "y": -0.6499999761581421
+    },
+    "useVia": false,
+    "windows": [
+        {
+            "startSeconds": 0.0,
+            "targetTimeSeconds": 0.0,
+            "selectionMatch": 0.45788082480430605,
+            "match": 0.45788082480430605,
+            "target": {
+                "x": -0.8500000238418579,
+                "y": 0.800000011920929
+            },
+            "referenceVA": {
+                "x": -0.48750001192092898,
+                "y": 0.4449999928474426
+            },
+            "audioVA": {
+                "x": 0.02258613146841526,
+                "y": 0.005500356666743755
+            },
+            "tactileVA": {
+                "x": -0.34038200974464419,
+                "y": 0.8514770269393921
+            },
+            "referenceId": "machinegun",
+            "referenceFile": "NESSTI/machinegun.wav",
+            "sound": "sea_waves",
+            "vibration": "squareF64Amp4",
+            "referenceStartSeconds": 0.0,
+            "referenceDurationSeconds": 1.0000680685043336,
+            "soundSeed": 1930356246
+        },
+        {
+            "startSeconds": 3.0,
+            "targetTimeSeconds": 5.5,
+            "selectionMatch": 0.45788082480430605,
+            "match": 0.45788082480430605,
+            "target": {
+                "x": -0.5350218415260315,
+                "y": 0.5313422083854675
+            },
+            "referenceVA": {
+                "x": -0.48750001192092898,
+                "y": 0.4449999928474426
+            },
+            "audioVA": {
+                "x": 0.010992533527314663,
+                "y": 0.018341584131121637
+            },
+            "tactileVA": {
+                "x": -0.15990999341011048,
+                "y": 0.6219000220298767
+            },
+            "referenceId": "machinegun",
+            "referenceFile": "NESSTI/machinegun.wav",
+            "sound": "wind",
+            "vibration": "squareF64Amp3",
+            "referenceStartSeconds": 0.0,
+            "referenceDurationSeconds": 1.0000680685043336,
+            "soundSeed": 835211222
+        },
+        {
+            "startSeconds": 6.0,
+            "targetTimeSeconds": 8.5,
+            "selectionMatch": 0.589194118976593,
+            "match": 0.589194118976593,
+            "target": {
+                "x": -0.18981558084487916,
+                "y": 0.23690153658390046
+            },
+            "referenceVA": {
+                "x": -0.2224999964237213,
+                "y": 0.18000000715255738
+            },
+            "audioVA": {
+                "x": 0.005679785273969173,
+                "y": 0.022213023155927659
+            },
+            "tactileVA": {
+                "x": 0.07313799858093262,
+                "y": 0.24625100195407868
+            },
+            "referenceId": "baby",
+            "referenceFile": "NESSTI/baby.wav",
+            "sound": "wind",
+            "vibration": "sinF64Amp3",
+            "referenceStartSeconds": 0.0,
+            "referenceDurationSeconds": 1.0001587867736817,
+            "soundSeed": 72215444
+        },
+        {
+            "startSeconds": 9.0,
+            "targetTimeSeconds": 11.5,
+            "selectionMatch": 0.5697216391563416,
+            "match": 0.5697216391563416,
+            "target": {
+                "x": 0.18981562554836274,
+                "y": -0.08690153807401657
+            },
+            "referenceVA": {
+                "x": 0.18250000476837159,
+                "y": -0.07500000298023224
+            },
+            "audioVA": {
+                "x": 0.033389654010534289,
+                "y": -0.01804964803159237
+            },
+            "tactileVA": {
+                "x": 0.15298999845981599,
+                "y": -0.031863000243902209
+            },
+            "referenceId": "bicycle",
+            "referenceFile": "NESSTI/bicycle.wav",
+            "sound": "wind",
+            "vibration": "sinF32Amp3",
+            "referenceStartSeconds": 0.0,
+            "referenceDurationSeconds": 1.0002493858337403,
+            "soundSeed": -580098082
+        },
+        {
+            "startSeconds": 12.0,
+            "targetTimeSeconds": 14.5,
+            "selectionMatch": 0.5994830131530762,
+            "match": 0.5994830131530762,
+            "target": {
+                "x": 0.535021960735321,
+                "y": -0.38134220242500307
+            },
+            "referenceVA": {
+                "x": 0.4749999940395355,
+                "y": -0.4000000059604645
+            },
+            "audioVA": {
+                "x": 0.01304943859577179,
+                "y": 0.03183479234576225
+            },
+            "tactileVA": {
+                "x": 0.3205440044403076,
+                "y": -0.39010900259017947
+            },
+            "referenceId": "musicbox",
+            "referenceFile": "NESSTI/musicbox.wav",
+            "sound": "wind",
+            "vibration": "sinF16Amp2",
+            "referenceStartSeconds": 0.0,
+            "referenceDurationSeconds": 1.0002721548080445,
+            "soundSeed": -146941742
+        },
+        {
+            "startSeconds": 15.0,
+            "targetTimeSeconds": 20.0,
+            "selectionMatch": 0.546901285648346,
+            "match": 0.546901285648346,
+            "target": {
+                "x": 0.8500000238418579,
+                "y": -0.6499999761581421
+            },
+            "referenceVA": {
+                "x": 0.4749999940395355,
+                "y": -0.4000000059604645
+            },
+            "audioVA": {
+                "x": 0.017282525077462198,
+                "y": 0.0011015627533197404
+            },
+            "tactileVA": {
+                "x": 0.32708999514579775,
+                "y": -0.570376992225647
+            },
+            "referenceId": "musicbox",
+            "referenceFile": "NESSTI/musicbox.wav",
+            "sound": "sea_waves",
+            "vibration": "sinF8Amp2",
+            "referenceStartSeconds": 0.0,
+            "referenceDurationSeconds": 1.0002721548080445,
+            "soundSeed": 892787398
+        }
+    ]
+}

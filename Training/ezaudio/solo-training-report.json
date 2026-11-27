@@ -1,0 +1,2603 @@
+{
+  "objective": "Energy-conditioned latent diffusion v-prediction MSE; positive single-event text labels.",
+  "base": "EzAudio-L with prior EigenScape LoRA",
+  "base_sha256": "e20be5fb565464eb63f699256fabcb7eb3f35ab0c0dcfeee516993cae344b79c",
+  "catalog_sha256": "d20018769bd14f2f94093e8a72ec4f90ca873d19eb96c4a52063aa80a7e41163",
+  "checkpoint_sha256": "c003ff9eed444614a2c22230269ee133606b00b01c7cb1c15167b76cfe899a9a",
+  "training_data": "ESC-50 (Karol J. Piczak); each clip carries one annotated event class. Class labels do not guarantee isolation.",
+  "revision": "33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6",
+  "repository": "https://github.com/karolpiczak/ESC-50",
+  "dataset_license": "ESC-50 collection CC BY-NC 3.0. Refer to the dataset's original per-file credits/terms.",
+  "release_credits": "https://github.com/karolpiczak/ESC-50/blob/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/README.md#license",
+  "examples": {
+    "train": 128,
+    "val": 32,
+    "test": 32
+  },
+  "grouping": "Freesound source ID separated across splits. Training folds 1\u20133, validation fold 4, test fold 5.",
+  "training_manifest_sha256": "8ad8d9872f9cbfdb18aff4873ba9b6cda31797e830d7d93f11eaecda7335f784",
+  "manifest": [
+    {
+      "class": "chirping_birds",
+      "split": "train",
+      "file": "2-72547-B-14.wav",
+      "fold": 2,
+      "freesound_id": "72547",
+      "git_blob_sha1": "4320e1794cd3807756d845369f83d4e54576086a"
+    },
+    {
+      "class": "chirping_birds",
+      "split": "train",
+      "file": "1-38559-A-14.wav",
+      "fold": 1,
+      "freesound_id": "38559",
+      "git_blob_sha1": "458f7d6ed6927c486f13482fa97f87477db34fb9"
+    },
+    {
+      "class": "chirping_birds",
+      "split": "train",
+      "file": "1-54918-B-14.wav",
+      "fold": 1,
+      "freesound_id": "54918",
+      "git_blob_sha1": "7ab17cc1c7950a70a64735194e6d316bf9a20514"
+    },
+    {
+      "class": "chirping_birds",
+      "split": "train",
+      "file": "3-155579-A-14.wav",
+      "fold": 3,
+      "freesound_id": "155579",
+      "git_blob_sha1": "f3705316a01583f6a65e3c0401118bf1a0ac7ebe"
+    },
+    {
+      "class": "chirping_birds",
+      "split": "train",
+      "file": "3-155578-A-14.wav",
+      "fold": 3,
+      "freesound_id": "155578",
+      "git_blob_sha1": "71883224d949b35934184146dde24ace224d918e"
+    },
+    {
+      "class": "chirping_birds",
+      "split": "train",
+      "file": "3-181132-A-14.wav",
+      "fold": 3,
+      "freesound_id": "181132",
+      "git_blob_sha1": "afc4d39ea21b64f99f425675765d8108cdb23eef"
+    },
+    {
+      "class": "chirping_birds",
+      "split": "train",
+      "file": "3-155577-A-14.wav",
+      "fold": 3,
+      "freesound_id": "155577",
+      "git_blob_sha1": "580ae292b60f520fa6b7f2785333ea0724d827f6"
+    },
+    {
+      "class": "chirping_birds",
+      "split": "train",
+      "file": "1-100038-A-14.wav",
+      "fold": 1,
+      "freesound_id": "100038",
+      "git_blob_sha1": "9c770334e189b2a5b28d6504a23e3256da91cea3"
+    },
+    {
+      "class": "chirping_birds",
+      "split": "train",
+      "file": "2-108760-B-14.wav",
+      "fold": 2,
+      "freesound_id": "108760",
+      "git_blob_sha1": "82ad6965ab155dad3bb7becb1d33a82693b72ce5"
+    },
+    {
+      "class": "chirping_birds",
+      "split": "train",
+      "file": "1-46040-A-14.wav",
+      "fold": 1,
+      "freesound_id": "46040",
+      "git_blob_sha1": "07bd8ea8220baeef63aeca4452e8093e0d62150a"
+    },
+    {
+      "class": "chirping_birds",
+      "split": "train",
+      "file": "2-122616-A-14.wav",
+      "fold": 2,
+      "freesound_id": "122616",
+      "git_blob_sha1": "85f492c5e73f6b7278e640cdfd9d77bed427a5da"
+    },
+    {
+      "class": "chirping_birds",
+      "split": "train",
+      "file": "1-34495-A-14.wav",
+      "fold": 1,
+      "freesound_id": "34495",
+      "git_blob_sha1": "2eb32f56fd70f1b3dc206a7c95bb20f0022a3459"
+    },
+    {
+      "class": "chirping_birds",
+      "split": "train",
+      "file": "3-156581-B-14.wav",
+      "fold": 3,
+      "freesound_id": "156581",
+      "git_blob_sha1": "8745219b60aaaf5b4007407af6e03f31ad48be63"
+    },
+    {
+      "class": "chirping_birds",
+      "split": "train",
+      "file": "1-38560-A-14.wav",
+      "fold": 1,
+      "freesound_id": "38560",
+      "git_blob_sha1": "2747c6358f419abc98f79827999f4bc4d66c081f"
+    },
+    {
+      "class": "chirping_birds",
+      "split": "train",
+      "file": "3-155583-A-14.wav",
+      "fold": 3,
+      "freesound_id": "155583",
+      "git_blob_sha1": "5952c5d502093800065adeb7ad5ddb8ff48b2d66"
+    },
+    {
+      "class": "chirping_birds",
+      "split": "train",
+      "file": "1-34497-A-14.wav",
+      "fold": 1,
+      "freesound_id": "34497",
+      "git_blob_sha1": "ad6f18d6f9eb01242dcf6304ceba3464141cb354"
+    },
+    {
+      "class": "chirping_birds",
+      "split": "val",
+      "file": "4-182795-A-14.wav",
+      "fold": 4,
+      "freesound_id": "182795",
+      "git_blob_sha1": "6970315a43c4093581f07ea164d3c42e0270d36b"
+    },
+    {
+      "class": "chirping_birds",
+      "split": "val",
+      "file": "4-223125-A-14.wav",
+      "fold": 4,
+      "freesound_id": "223125",
+      "git_blob_sha1": "d9fbd9fea43779dfef2894f2d1581f070a28e6eb"
+    },
+    {
+      "class": "chirping_birds",
+      "split": "val",
+      "file": "4-223127-A-14.wav",
+      "fold": 4,
+      "freesound_id": "223127",
+      "git_blob_sha1": "c98f6a3a2522908ba282d1bb18161d61e047d8b6"
+    },
+    {
+      "class": "chirping_birds",
+      "split": "val",
+      "file": "4-159609-A-14.wav",
+      "fold": 4,
+      "freesound_id": "159609",
+      "git_blob_sha1": "d3d0ebf4830cb5d3ab526062e4f927bc4e841ea4"
+    },
+    {
+      "class": "chirping_birds",
+      "split": "test",
+      "file": "5-243459-B-14.wav",
+      "fold": 5,
+      "freesound_id": "243459",
+      "git_blob_sha1": "0433ceb65ac2d9a1850ecf12bd5368ced81cc2c1"
+    },
+    {
+      "class": "chirping_birds",
+      "split": "test",
+      "file": "5-243448-A-14.wav",
+      "fold": 5,
+      "freesound_id": "243448",
+      "git_blob_sha1": "63be3e39d3ae1865ab7890a46f9cb902151e079c"
+    },
+    {
+      "class": "chirping_birds",
+      "split": "test",
+      "file": "5-243450-A-14.wav",
+      "fold": 5,
+      "freesound_id": "243450",
+      "git_blob_sha1": "c621cc343b97eb1c0201fd6adede40a9c84b55c0"
+    },
+    {
+      "class": "chirping_birds",
+      "split": "test",
+      "file": "5-242490-A-14.wav",
+      "fold": 5,
+      "freesound_id": "242490",
+      "git_blob_sha1": "54074623639390ffe16f2bd63c09b5022bd2149b"
+    },
+    {
+      "class": "clock_alarm",
+      "split": "train",
+      "file": "3-148297-A-37.wav",
+      "fold": 3,
+      "freesound_id": "148297",
+      "git_blob_sha1": "50789b2e33bb7aa5ca8922415e4b5238f984b058"
+    },
+    {
+      "class": "clock_alarm",
+      "split": "train",
+      "file": "1-34853-A-37.wav",
+      "fold": 1,
+      "freesound_id": "34853",
+      "git_blob_sha1": "71cc23a37d9f7f076d5e8b6355a62da763300e16"
+    },
+    {
+      "class": "clock_alarm",
+      "split": "train",
+      "file": "2-102435-A-37.wav",
+      "fold": 2,
+      "freesound_id": "102435",
+      "git_blob_sha1": "ba0a3b15a7203264f051ea9a7fee736f5308f33c"
+    },
+    {
+      "class": "clock_alarm",
+      "split": "train",
+      "file": "1-74517-A-37.wav",
+      "fold": 1,
+      "freesound_id": "74517",
+      "git_blob_sha1": "549e148b945d8fed3a5ac824a7ccc9844b98e933"
+    },
+    {
+      "class": "clock_alarm",
+      "split": "train",
+      "file": "1-67033-A-37.wav",
+      "fold": 1,
+      "freesound_id": "67033",
+      "git_blob_sha1": "e55a9a3b98424fd85c5055a6f51ae6e2d31625ce"
+    },
+    {
+      "class": "clock_alarm",
+      "split": "train",
+      "file": "1-96890-A-37.wav",
+      "fold": 1,
+      "freesound_id": "96890",
+      "git_blob_sha1": "ac6a7e428d17e50b674725aef2a43e3eb3fc007f"
+    },
+    {
+      "class": "clock_alarm",
+      "split": "train",
+      "file": "3-132340-A-37.wav",
+      "fold": 3,
+      "freesound_id": "132340",
+      "git_blob_sha1": "4e435a96360910047df2c649dde28890521eee5e"
+    },
+    {
+      "class": "clock_alarm",
+      "split": "train",
+      "file": "3-131943-A-37.wav",
+      "fold": 3,
+      "freesound_id": "131943",
+      "git_blob_sha1": "f83c9e6df8a712a4cfb8e2e39b3f1536531789b7"
+    },
+    {
+      "class": "clock_alarm",
+      "split": "train",
+      "file": "3-139958-A-37.wav",
+      "fold": 3,
+      "freesound_id": "139958",
+      "git_blob_sha1": "609c23e21361ce1db95f15d5c8b39ab318a5b41c"
+    },
+    {
+      "class": "clock_alarm",
+      "split": "train",
+      "file": "1-72195-A-37.wav",
+      "fold": 1,
+      "freesound_id": "72195",
+      "git_blob_sha1": "cc7f9af0f2f20f975c47ead52b532ecf9ebd1f53"
+    },
+    {
+      "class": "clock_alarm",
+      "split": "train",
+      "file": "2-104476-A-37.wav",
+      "fold": 2,
+      "freesound_id": "104476",
+      "git_blob_sha1": "612b61daaecf4e9a0a08f27df36073287000c30f"
+    },
+    {
+      "class": "clock_alarm",
+      "split": "train",
+      "file": "2-89516-A-37.wav",
+      "fold": 2,
+      "freesound_id": "89516",
+      "git_blob_sha1": "f3a248a1de5e797b76a36936887c8cb81ca4a9c6"
+    },
+    {
+      "class": "clock_alarm",
+      "split": "train",
+      "file": "1-14262-A-37.wav",
+      "fold": 1,
+      "freesound_id": "14262",
+      "git_blob_sha1": "002a5857febaa882dc86fc18383f6fa06cd92b18"
+    },
+    {
+      "class": "clock_alarm",
+      "split": "train",
+      "file": "3-120526-A-37.wav",
+      "fold": 3,
+      "freesound_id": "120526",
+      "git_blob_sha1": "a21f74c7fe025d1cab0980d56b81c7605f883061"
+    },
+    {
+      "class": "clock_alarm",
+      "split": "train",
+      "file": "2-78562-A-37.wav",
+      "fold": 2,
+      "freesound_id": "78562",
+      "git_blob_sha1": "deaa36b384fa019dabf173136e60e575c1be987a"
+    },
+    {
+      "class": "clock_alarm",
+      "split": "train",
+      "file": "3-117883-A-37.wav",
+      "fold": 3,
+      "freesound_id": "117883",
+      "git_blob_sha1": "d7d7eebc8741a1051d6c991fdfa213fc4ae59e92"
+    },
+    {
+      "class": "clock_alarm",
+      "split": "val",
+      "file": "4-198841-A-37.wav",
+      "fold": 4,
+      "freesound_id": "198841",
+      "git_blob_sha1": "9a507994b82caa288c0306a222bc651d9f66b8e8"
+    },
+    {
+      "class": "clock_alarm",
+      "split": "val",
+      "file": "4-209536-A-37.wav",
+      "fold": 4,
+      "freesound_id": "209536",
+      "git_blob_sha1": "721746293cf7a264d659e72a3e494909b2221769"
+    },
+    {
+      "class": "clock_alarm",
+      "split": "val",
+      "file": "4-189332-A-37.wav",
+      "fold": 4,
+      "freesound_id": "189332",
+      "git_blob_sha1": "98772997409b0aa6e090d819eb6202563e4905d8"
+    },
+    {
+      "class": "clock_alarm",
+      "split": "val",
+      "file": "4-169508-A-37.wav",
+      "fold": 4,
+      "freesound_id": "169508",
+      "git_blob_sha1": "6ad6ed87ff689ff72fb93e25faa15e8b009a469d"
+    },
+    {
+      "class": "clock_alarm",
+      "split": "test",
+      "file": "5-223176-A-37.wav",
+      "fold": 5,
+      "freesound_id": "223176",
+      "git_blob_sha1": "be3e18cd26d5beb00cb0d16137f712f475598f67"
+    },
+    {
+      "class": "clock_alarm",
+      "split": "test",
+      "file": "5-219242-B-37.wav",
+      "fold": 5,
+      "freesound_id": "219242",
+      "git_blob_sha1": "94b7f201c47855322521bf39dd9acb59fed6f4e6"
+    },
+    {
+      "class": "clock_alarm",
+      "split": "test",
+      "file": "5-211408-A-37.wav",
+      "fold": 5,
+      "freesound_id": "211408",
+      "git_blob_sha1": "0e355ce0bed5081899c031bc38408902557bf350"
+    },
+    {
+      "class": "clock_alarm",
+      "split": "test",
+      "file": "5-233645-A-37.wav",
+      "fold": 5,
+      "freesound_id": "233645",
+      "git_blob_sha1": "d0194ee6716a83abc448667f9141fc9701da1323"
+    },
+    {
+      "class": "crickets",
+      "split": "train",
+      "file": "3-129678-A-13.wav",
+      "fold": 3,
+      "freesound_id": "129678",
+      "git_blob_sha1": "fcb87e14188bdc5a3011d328d18e7f0c786805ed"
+    },
+    {
+      "class": "crickets",
+      "split": "train",
+      "file": "3-162786-A-13.wav",
+      "fold": 3,
+      "freesound_id": "162786",
+      "git_blob_sha1": "eff254bee292ca90979fe18195ed0ca4bac25a80"
+    },
+    {
+      "class": "crickets",
+      "split": "train",
+      "file": "1-9841-A-13.wav",
+      "fold": 1,
+      "freesound_id": "9841",
+      "git_blob_sha1": "03bf7ab7bcb890892fe7b88733861085ceb7f73e"
+    },
+    {
+      "class": "crickets",
+      "split": "train",
+      "file": "3-129338-A-13.wav",
+      "fold": 3,
+      "freesound_id": "129338",
+      "git_blob_sha1": "e0fc2742469b4dfd026e577c76ba5bbc6fb7b411"
+    },
+    {
+      "class": "crickets",
+      "split": "train",
+      "file": "2-96033-A-13.wav",
+      "fold": 2,
+      "freesound_id": "96033",
+      "git_blob_sha1": "1a7d3847833ab3c85634aead171848540aaaa670"
+    },
+    {
+      "class": "crickets",
+      "split": "train",
+      "file": "1-59102-A-13.wav",
+      "fold": 1,
+      "freesound_id": "59102",
+      "git_blob_sha1": "558d4e40b3d2a3bf1d9fcac5a230b4a7a53d1dc6"
+    },
+    {
+      "class": "crickets",
+      "split": "train",
+      "file": "2-85139-A-13.wav",
+      "fold": 2,
+      "freesound_id": "85139",
+      "git_blob_sha1": "18ee5b51c62dd04dbea4990de3f58bcdfaa6a93f"
+    },
+    {
+      "class": "crickets",
+      "split": "train",
+      "file": "1-57318-A-13.wav",
+      "fold": 1,
+      "freesound_id": "57318",
+      "git_blob_sha1": "86d79533770727d7be9d3b198c359badafed3423"
+    },
+    {
+      "class": "crickets",
+      "split": "train",
+      "file": "2-106019-A-13.wav",
+      "fold": 2,
+      "freesound_id": "106019",
+      "git_blob_sha1": "9f2c50bbfa952c9704dffe1cecbce32478fc7b54"
+    },
+    {
+      "class": "crickets",
+      "split": "train",
+      "file": "2-110613-A-13.wav",
+      "fold": 2,
+      "freesound_id": "110613",
+      "git_blob_sha1": "fd6081424ec7ea1f5a97895162e840e8bb0e73d5"
+    },
+    {
+      "class": "crickets",
+      "split": "train",
+      "file": "3-163607-A-13.wav",
+      "fold": 3,
+      "freesound_id": "163607",
+      "git_blob_sha1": "35f05c2413f42d84623d8e34b41ea60f26183db7"
+    },
+    {
+      "class": "crickets",
+      "split": "train",
+      "file": "3-134802-A-13.wav",
+      "fold": 3,
+      "freesound_id": "134802",
+      "git_blob_sha1": "3cafeb1373a1b5df6b06badf79041987fc550c75"
+    },
+    {
+      "class": "crickets",
+      "split": "train",
+      "file": "2-125875-A-13.wav",
+      "fold": 2,
+      "freesound_id": "125875",
+      "git_blob_sha1": "ccefdf31c9bc944618154cf6a293bc58553591af"
+    },
+    {
+      "class": "crickets",
+      "split": "train",
+      "file": "3-146033-A-13.wav",
+      "fold": 3,
+      "freesound_id": "146033",
+      "git_blob_sha1": "57d5154c8db36e4e8a4d23a251f4807b34fdbfd1"
+    },
+    {
+      "class": "crickets",
+      "split": "train",
+      "file": "3-155766-A-13.wav",
+      "fold": 3,
+      "freesound_id": "155766",
+      "git_blob_sha1": "8ee02d621dec089ac983a53d9f6d08e7f7e50461"
+    },
+    {
+      "class": "crickets",
+      "split": "train",
+      "file": "2-83270-A-13.wav",
+      "fold": 2,
+      "freesound_id": "83270",
+      "git_blob_sha1": "40470a8c38c068bb830833f31189096115558f4a"
+    },
+    {
+      "class": "crickets",
+      "split": "val",
+      "file": "4-181362-A-13.wav",
+      "fold": 4,
+      "freesound_id": "181362",
+      "git_blob_sha1": "b7cd9d01162896ceb7dfa1b6a9f78d1256cd36ce"
+    },
+    {
+      "class": "crickets",
+      "split": "val",
+      "file": "4-202749-A-13.wav",
+      "fold": 4,
+      "freesound_id": "202749",
+      "git_blob_sha1": "f02978e204e8ddbd92d2ec24eb3fc55cfe8afcd2"
+    },
+    {
+      "class": "crickets",
+      "split": "val",
+      "file": "4-163697-A-13.wav",
+      "fold": 4,
+      "freesound_id": "163697",
+      "git_blob_sha1": "99055c0eaa40f09a7b11723ce114dc254eb3586a"
+    },
+    {
+      "class": "crickets",
+      "split": "val",
+      "file": "4-172143-A-13.wav",
+      "fold": 4,
+      "freesound_id": "172143",
+      "git_blob_sha1": "be1bdc320397432188e43ec1799a6662150ec56f"
+    },
+    {
+      "class": "crickets",
+      "split": "test",
+      "file": "5-204352-B-13.wav",
+      "fold": 5,
+      "freesound_id": "204352",
+      "git_blob_sha1": "d0fd00f9f96f96eaf5d795905f6b8c9ad01fccae"
+    },
+    {
+      "class": "crickets",
+      "split": "test",
+      "file": "5-215172-A-13.wav",
+      "fold": 5,
+      "freesound_id": "215172",
+      "git_blob_sha1": "bd37558f06a8fad966d0b77090762895f8d1f9aa"
+    },
+    {
+      "class": "crickets",
+      "split": "test",
+      "file": "5-210540-A-13.wav",
+      "fold": 5,
+      "freesound_id": "210540",
+      "git_blob_sha1": "a818c2d764b8f1111a4de2060c27de019f3774dc"
+    },
+    {
+      "class": "crickets",
+      "split": "test",
+      "file": "5-216216-A-13.wav",
+      "fold": 5,
+      "freesound_id": "216216",
+      "git_blob_sha1": "bb92b3502f7f41f8b521889a723dd770d68b43b6"
+    },
+    {
+      "class": "engine",
+      "split": "train",
+      "file": "2-107228-A-44.wav",
+      "fold": 2,
+      "freesound_id": "107228",
+      "git_blob_sha1": "52d7ac9487c07e16766fe60e1f76c913c1095376"
+    },
+    {
+      "class": "engine",
+      "split": "train",
+      "file": "1-18527-B-44.wav",
+      "fold": 1,
+      "freesound_id": "18527",
+      "git_blob_sha1": "2703c545395a45a1223ed85225e9da2135be3fa7"
+    },
+    {
+      "class": "engine",
+      "split": "train",
+      "file": "3-146186-A-44.wav",
+      "fold": 3,
+      "freesound_id": "146186",
+      "git_blob_sha1": "46f5e1ddbb8eb4ec7ff4eb5fcdfc67596bdaaaea"
+    },
+    {
+      "class": "engine",
+      "split": "train",
+      "file": "1-50454-A-44.wav",
+      "fold": 1,
+      "freesound_id": "50454",
+      "git_blob_sha1": "ac1404b6ad78ca6a1d9f747f4f29b8b6d491f447"
+    },
+    {
+      "class": "engine",
+      "split": "train",
+      "file": "3-115382-A-44.wav",
+      "fold": 3,
+      "freesound_id": "115382",
+      "git_blob_sha1": "cea43e0193167960a197680c14845d93396c725f"
+    },
+    {
+      "class": "engine",
+      "split": "train",
+      "file": "2-106015-B-44.wav",
+      "fold": 2,
+      "freesound_id": "106015",
+      "git_blob_sha1": "e1730928ae8f61019fb1e509974460352c941274"
+    },
+    {
+      "class": "engine",
+      "split": "train",
+      "file": "3-128160-A-44.wav",
+      "fold": 3,
+      "freesound_id": "128160",
+      "git_blob_sha1": "df66e7bbf867c176212a5aaaf993a94693e86c4b"
+    },
+    {
+      "class": "engine",
+      "split": "train",
+      "file": "3-119455-A-44.wav",
+      "fold": 3,
+      "freesound_id": "119455",
+      "git_blob_sha1": "2546a8c70e89ca88e76d043838a9f21fd2b42148"
+    },
+    {
+      "class": "engine",
+      "split": "train",
+      "file": "3-259622-A-44.wav",
+      "fold": 3,
+      "freesound_id": "259622",
+      "git_blob_sha1": "94efa109b7a20e873a942019109a5b6bf211ed23"
+    },
+    {
+      "class": "engine",
+      "split": "train",
+      "file": "3-141240-B-44.wav",
+      "fold": 3,
+      "freesound_id": "141240",
+      "git_blob_sha1": "e7694c8264d081491c76de5fc4a6c074fa5d0a0f"
+    },
+    {
+      "class": "engine",
+      "split": "train",
+      "file": "1-22882-A-44.wav",
+      "fold": 1,
+      "freesound_id": "22882",
+      "git_blob_sha1": "a80becdaed9184b22ff05356be316014473bf357"
+    },
+    {
+      "class": "engine",
+      "split": "train",
+      "file": "1-62565-A-44.wav",
+      "fold": 1,
+      "freesound_id": "62565",
+      "git_blob_sha1": "a12efa1d67fb8e211bc580595323c36d037d99e1"
+    },
+    {
+      "class": "engine",
+      "split": "train",
+      "file": "1-61261-A-44.wav",
+      "fold": 1,
+      "freesound_id": "61261",
+      "git_blob_sha1": "fe394f79bd838452f809d5aaa30068c875beafb4"
+    },
+    {
+      "class": "engine",
+      "split": "train",
+      "file": "2-106014-A-44.wav",
+      "fold": 2,
+      "freesound_id": "106014",
+      "git_blob_sha1": "062e20ca69d70542345b2f448382cd2fee40c67f"
+    },
+    {
+      "class": "engine",
+      "split": "train",
+      "file": "1-50661-A-44.wav",
+      "fold": 1,
+      "freesound_id": "50661",
+      "git_blob_sha1": "2b34c48c5ab83de2b2ee3ea02a937b3673682f21"
+    },
+    {
+      "class": "engine",
+      "split": "train",
+      "file": "1-50455-A-44.wav",
+      "fold": 1,
+      "freesound_id": "50455",
+      "git_blob_sha1": "cdf781445babf15ba61d09340f99faceb932da80"
+    },
+    {
+      "class": "engine",
+      "split": "val",
+      "file": "4-171652-A-44.wav",
+      "fold": 4,
+      "freesound_id": "171652",
+      "git_blob_sha1": "c01e0df201efeb7aa80522b19f744ce312998155"
+    },
+    {
+      "class": "engine",
+      "split": "val",
+      "file": "4-186936-A-44.wav",
+      "fold": 4,
+      "freesound_id": "186936",
+      "git_blob_sha1": "040fc52544fc0e208cde9d43094bd68034e5013d"
+    },
+    {
+      "class": "engine",
+      "split": "val",
+      "file": "4-186940-A-44.wav",
+      "fold": 4,
+      "freesound_id": "186940",
+      "git_blob_sha1": "790d1c3949b862826af023f47f855fc3dc193a88"
+    },
+    {
+      "class": "engine",
+      "split": "val",
+      "file": "4-201988-A-44.wav",
+      "fold": 4,
+      "freesound_id": "201988",
+      "git_blob_sha1": "55104a53ea5fdbda1f52d0696b5d0194758e46d1"
+    },
+    {
+      "class": "engine",
+      "split": "test",
+      "file": "5-243783-A-44.wav",
+      "fold": 5,
+      "freesound_id": "243783",
+      "git_blob_sha1": "cd19d781685cadf5dc4d4da24db4ecad63b8cd0d"
+    },
+    {
+      "class": "engine",
+      "split": "test",
+      "file": "5-235507-A-44.wav",
+      "fold": 5,
+      "freesound_id": "235507",
+      "git_blob_sha1": "84be8fca8a2fbb6c158b36285a88f3ead3561ded"
+    },
+    {
+      "class": "engine",
+      "split": "test",
+      "file": "5-243773-A-44.wav",
+      "fold": 5,
+      "freesound_id": "243773",
+      "git_blob_sha1": "a58f4836703097c1d9437886ec215cac378fe741"
+    },
+    {
+      "class": "engine",
+      "split": "test",
+      "file": "5-209992-A-44.wav",
+      "fold": 5,
+      "freesound_id": "209992",
+      "git_blob_sha1": "8e57fe917def4661b2894bbf6525f8ea92dea51b"
+    },
+    {
+      "class": "footsteps",
+      "split": "train",
+      "file": "1-155858-A-25.wav",
+      "fold": 1,
+      "freesound_id": "155858",
+      "git_blob_sha1": "b8c9b3a06d6da2c3ed18c926c37befb7f20890df"
+    },
+    {
+      "class": "footsteps",
+      "split": "train",
+      "file": "3-94342-A-25.wav",
+      "fold": 3,
+      "freesound_id": "94342",
+      "git_blob_sha1": "e9747a2e79949b17002f9f8881805d1cbbb441c7"
+    },
+    {
+      "class": "footsteps",
+      "split": "train",
+      "file": "2-209474-A-25.wav",
+      "fold": 2,
+      "freesound_id": "209474",
+      "git_blob_sha1": "a75287bc439eec3c6527c08c9eec3bb885d622ca"
+    },
+    {
+      "class": "footsteps",
+      "split": "train",
+      "file": "2-209473-A-25.wav",
+      "fold": 2,
+      "freesound_id": "209473",
+      "git_blob_sha1": "d0026ba6db26035e8db5e5f0b57440bc3b9ba62d"
+    },
+    {
+      "class": "footsteps",
+      "split": "train",
+      "file": "3-103599-B-25.wav",
+      "fold": 3,
+      "freesound_id": "103599",
+      "git_blob_sha1": "6dda8dc84e63cfbf12b9731775ee85a814693be0"
+    },
+    {
+      "class": "footsteps",
+      "split": "train",
+      "file": "1-223162-A-25.wav",
+      "fold": 1,
+      "freesound_id": "223162",
+      "git_blob_sha1": "b065335c7c45c8aced33790f8cf238d187c48b15"
+    },
+    {
+      "class": "footsteps",
+      "split": "train",
+      "file": "3-249913-A-25.wav",
+      "fold": 3,
+      "freesound_id": "249913",
+      "git_blob_sha1": "9b1a656a65220c74be428b53dfd77b2df81e47d0"
+    },
+    {
+      "class": "footsteps",
+      "split": "train",
+      "file": "2-209476-A-25.wav",
+      "fold": 2,
+      "freesound_id": "209476",
+      "git_blob_sha1": "39107629e5028c48d9268acf7708f5d821055561"
+    },
+    {
+      "class": "footsteps",
+      "split": "train",
+      "file": "2-209471-A-25.wav",
+      "fold": 2,
+      "freesound_id": "209471",
+      "git_blob_sha1": "38e89498a8b63ea1de946a3c5f714d013ce0a7c3"
+    },
+    {
+      "class": "footsteps",
+      "split": "train",
+      "file": "2-209477-A-25.wav",
+      "fold": 2,
+      "freesound_id": "209477",
+      "git_blob_sha1": "dc8566a665bd26984c0c4ab90896ad91e3ed7a21"
+    },
+    {
+      "class": "footsteps",
+      "split": "train",
+      "file": "3-94343-A-25.wav",
+      "fold": 3,
+      "freesound_id": "94343",
+      "git_blob_sha1": "c1f5ef3cc3068073c9441952ee5939248f86ec5e"
+    },
+    {
+      "class": "footsteps",
+      "split": "train",
+      "file": "2-209472-A-25.wav",
+      "fold": 2,
+      "freesound_id": "209472",
+      "git_blob_sha1": "b804d0d460e1a9b77fe993c72306ba929f9b37a2"
+    },
+    {
+      "class": "footsteps",
+      "split": "train",
+      "file": "3-94344-A-25.wav",
+      "fold": 3,
+      "freesound_id": "94344",
+      "git_blob_sha1": "fbf7006cc83d1cfe0db6823b5faec6837ac50b66"
+    },
+    {
+      "class": "footsteps",
+      "split": "train",
+      "file": "2-209475-A-25.wav",
+      "fold": 2,
+      "freesound_id": "209475",
+      "git_blob_sha1": "782f016158cc636153d730758419da68675d4ecd"
+    },
+    {
+      "class": "footsteps",
+      "split": "train",
+      "file": "3-103598-A-25.wav",
+      "fold": 3,
+      "freesound_id": "103598",
+      "git_blob_sha1": "d38f1b6b1d7d9d49042a02b985afbb4e590866f2"
+    },
+    {
+      "class": "footsteps",
+      "split": "train",
+      "file": "1-51147-A-25.wav",
+      "fold": 1,
+      "freesound_id": "51147",
+      "git_blob_sha1": "84fd330279574659ac0b226dbe1a2b1ec8a10784"
+    },
+    {
+      "class": "footsteps",
+      "split": "val",
+      "file": "4-117630-A-25.wav",
+      "fold": 4,
+      "freesound_id": "117630",
+      "git_blob_sha1": "21006635ee7ddab00e89a764e0d05355d9be24b6"
+    },
+    {
+      "class": "footsteps",
+      "split": "val",
+      "file": "4-117627-A-25.wav",
+      "fold": 4,
+      "freesound_id": "117627",
+      "git_blob_sha1": "e925610724a961bac98fb756225abb4e7072c0bf"
+    },
+    {
+      "class": "footsteps",
+      "split": "val",
+      "file": "4-218304-B-25.wav",
+      "fold": 4,
+      "freesound_id": "218304",
+      "git_blob_sha1": "68db2058c8c1e4622e837383f9346e473e47cd01"
+    },
+    {
+      "class": "footsteps",
+      "split": "val",
+      "file": "4-198962-A-25.wav",
+      "fold": 4,
+      "freesound_id": "198962",
+      "git_blob_sha1": "716ab9eb74beadbeae30f02a73c269e1bda5164b"
+    },
+    {
+      "class": "footsteps",
+      "split": "test",
+      "file": "5-244310-A-25.wav",
+      "fold": 5,
+      "freesound_id": "244310",
+      "git_blob_sha1": "b82c327bb8ae43753094163320b25c7c23aff2f3"
+    },
+    {
+      "class": "footsteps",
+      "split": "test",
+      "file": "5-51149-A-25.wav",
+      "fold": 5,
+      "freesound_id": "51149",
+      "git_blob_sha1": "c5adffdebf6f277fbbfaaa34329befe40589511e"
+    },
+    {
+      "class": "footsteps",
+      "split": "test",
+      "file": "5-263491-A-25.wav",
+      "fold": 5,
+      "freesound_id": "263491",
+      "git_blob_sha1": "2fa9aff37f7a9a76afa6fa8fc2cdbcfd5cf0fb6e"
+    },
+    {
+      "class": "footsteps",
+      "split": "test",
+      "file": "5-263490-A-25.wav",
+      "fold": 5,
+      "freesound_id": "263490",
+      "git_blob_sha1": "65baf2c94ed2d7576a3416209358230deb2a5596"
+    },
+    {
+      "class": "pouring_water",
+      "split": "train",
+      "file": "1-118559-A-17.wav",
+      "fold": 1,
+      "freesound_id": "118559",
+      "git_blob_sha1": "cf9730f8b43cdf122c1fc5fca6bf486a68603b6a"
+    },
+    {
+      "class": "pouring_water",
+      "split": "train",
+      "file": "2-102414-B-17.wav",
+      "fold": 2,
+      "freesound_id": "102414",
+      "git_blob_sha1": "62ec5531796775eb4685d1357ef8eb0c201cf44c"
+    },
+    {
+      "class": "pouring_water",
+      "split": "train",
+      "file": "3-108451-A-17.wav",
+      "fold": 3,
+      "freesound_id": "108451",
+      "git_blob_sha1": "7dfbab7e879adeff0c68c406170dbc5cda78f03a"
+    },
+    {
+      "class": "pouring_water",
+      "split": "train",
+      "file": "1-51433-A-17.wav",
+      "fold": 1,
+      "freesound_id": "51433",
+      "git_blob_sha1": "0e462eafaee155796080c945764c2a89a813887c"
+    },
+    {
+      "class": "pouring_water",
+      "split": "train",
+      "file": "1-50688-A-17.wav",
+      "fold": 1,
+      "freesound_id": "50688",
+      "git_blob_sha1": "e2a0d5341def24ff83eb15e1fb22e8301d01b2c1"
+    },
+    {
+      "class": "pouring_water",
+      "split": "train",
+      "file": "3-145719-A-17.wav",
+      "fold": 3,
+      "freesound_id": "145719",
+      "git_blob_sha1": "19a7f22f1cf8207de65e23b21053a86cc86683c2"
+    },
+    {
+      "class": "pouring_water",
+      "split": "train",
+      "file": "1-61221-A-17.wav",
+      "fold": 1,
+      "freesound_id": "61221",
+      "git_blob_sha1": "fcb5254b12cf4632dbbf312cb14fc5fd6054e3ae"
+    },
+    {
+      "class": "pouring_water",
+      "split": "train",
+      "file": "1-67152-A-17.wav",
+      "fold": 1,
+      "freesound_id": "67152",
+      "git_blob_sha1": "3a14616bbdb883f4485586cfbd52e1c82cd4e830"
+    },
+    {
+      "class": "pouring_water",
+      "split": "train",
+      "file": "1-79220-A-17.wav",
+      "fold": 1,
+      "freesound_id": "79220",
+      "git_blob_sha1": "b1590ede495db4bfe5ce43c5e370fc6ce40aa084"
+    },
+    {
+      "class": "pouring_water",
+      "split": "train",
+      "file": "2-126433-A-17.wav",
+      "fold": 2,
+      "freesound_id": "126433",
+      "git_blob_sha1": "91c179b339c8f88410e5c1c177079665fb5fe7f3"
+    },
+    {
+      "class": "pouring_water",
+      "split": "train",
+      "file": "1-50625-A-17.wav",
+      "fold": 1,
+      "freesound_id": "50625",
+      "git_blob_sha1": "bca54fe53fb7464d4c79631e17be7ae809b1bac5"
+    },
+    {
+      "class": "pouring_water",
+      "split": "train",
+      "file": "3-161500-A-17.wav",
+      "fold": 3,
+      "freesound_id": "161500",
+      "git_blob_sha1": "11fb002b9eb48fc41f05085d79c87e568bb5fb42"
+    },
+    {
+      "class": "pouring_water",
+      "split": "train",
+      "file": "3-127874-A-17.wav",
+      "fold": 3,
+      "freesound_id": "127874",
+      "git_blob_sha1": "02bc7005ed076e3c5c47deb8b0dd51f7707ab833"
+    },
+    {
+      "class": "pouring_water",
+      "split": "train",
+      "file": "3-154439-A-17.wav",
+      "fold": 3,
+      "freesound_id": "154439",
+      "git_blob_sha1": "a865fc60dc7bb6e102c6c81902f556017f716050"
+    },
+    {
+      "class": "pouring_water",
+      "split": "train",
+      "file": "3-142349-A-17.wav",
+      "fold": 3,
+      "freesound_id": "142349",
+      "git_blob_sha1": "b1b8308078371f706425e102d6f9eb17381da322"
+    },
+    {
+      "class": "pouring_water",
+      "split": "train",
+      "file": "3-149448-A-17.wav",
+      "fold": 3,
+      "freesound_id": "149448",
+      "git_blob_sha1": "c8d72bd796f0a7eba3d59ea227aec62ecaf90028"
+    },
+    {
+      "class": "pouring_water",
+      "split": "val",
+      "file": "4-168868-A-17.wav",
+      "fold": 4,
+      "freesound_id": "168868",
+      "git_blob_sha1": "a35888fbe4a1670141bc69ea60cc606e3590029e"
+    },
+    {
+      "class": "pouring_water",
+      "split": "val",
+      "file": "4-186693-A-17.wav",
+      "fold": 4,
+      "freesound_id": "186693",
+      "git_blob_sha1": "7497cb11c849aaf11ce42c7360f364a85d94ab93"
+    },
+    {
+      "class": "pouring_water",
+      "split": "val",
+      "file": "4-187504-A-17.wav",
+      "fold": 4,
+      "freesound_id": "187504",
+      "git_blob_sha1": "8fca6e4836b957f4f1b54a8b1848467cf491a82f"
+    },
+    {
+      "class": "pouring_water",
+      "split": "val",
+      "file": "4-181628-A-17.wav",
+      "fold": 4,
+      "freesound_id": "181628",
+      "git_blob_sha1": "9145a2a4cd909ee3410680c5d29556bc43d4c865"
+    },
+    {
+      "class": "pouring_water",
+      "split": "test",
+      "file": "5-212736-A-17.wav",
+      "fold": 5,
+      "freesound_id": "212736",
+      "git_blob_sha1": "c62ada94a1bd77e8ee3acaa6918d054101ba18c6"
+    },
+    {
+      "class": "pouring_water",
+      "split": "test",
+      "file": "5-207781-A-17.wav",
+      "fold": 5,
+      "freesound_id": "207781",
+      "git_blob_sha1": "add0af39a9cb7edc76a47e01e4a034b37cf752cd"
+    },
+    {
+      "class": "pouring_water",
+      "split": "test",
+      "file": "5-205589-B-17.wav",
+      "fold": 5,
+      "freesound_id": "205589",
+      "git_blob_sha1": "641a56948bfcb869a5b2a43a0b109631354554d1"
+    },
+    {
+      "class": "pouring_water",
+      "split": "test",
+      "file": "5-214362-A-17.wav",
+      "fold": 5,
+      "freesound_id": "214362",
+      "git_blob_sha1": "7cdf52e9f1390f2e8d65b056c6538d5c37594829"
+    },
+    {
+      "class": "sea_waves",
+      "split": "train",
+      "file": "2-124662-A-11.wav",
+      "fold": 2,
+      "freesound_id": "124662",
+      "git_blob_sha1": "39749ddcec3d6ed32ad3f6712525e13e5c216fe6"
+    },
+    {
+      "class": "sea_waves",
+      "split": "train",
+      "file": "1-91359-A-11.wav",
+      "fold": 1,
+      "freesound_id": "91359",
+      "git_blob_sha1": "78a4c4a1ecb93a281776cba50adb900989accc2e"
+    },
+    {
+      "class": "sea_waves",
+      "split": "train",
+      "file": "2-125966-A-11.wav",
+      "fold": 2,
+      "freesound_id": "125966",
+      "git_blob_sha1": "00cb2d37091c8fdd33848853322f522eb10c4741"
+    },
+    {
+      "class": "sea_waves",
+      "split": "train",
+      "file": "1-39901-B-11.wav",
+      "fold": 1,
+      "freesound_id": "39901",
+      "git_blob_sha1": "0e5818a8e43dcd83dcfef0f40b8ef57f5d4a5952"
+    },
+    {
+      "class": "sea_waves",
+      "split": "train",
+      "file": "2-132157-A-11.wav",
+      "fold": 2,
+      "freesound_id": "132157",
+      "git_blob_sha1": "0d20d3ac6495cb60d8a38535f1597efd8efec8eb"
+    },
+    {
+      "class": "sea_waves",
+      "split": "train",
+      "file": "1-43760-A-11.wav",
+      "fold": 1,
+      "freesound_id": "43760",
+      "git_blob_sha1": "89500e79148fc9e8d2f5f87ca6c6fc79ce32479c"
+    },
+    {
+      "class": "sea_waves",
+      "split": "train",
+      "file": "3-164630-A-11.wav",
+      "fold": 3,
+      "freesound_id": "164630",
+      "git_blob_sha1": "da3e939db33f15e6ebf21a34ea847c9b24ccbbb0"
+    },
+    {
+      "class": "sea_waves",
+      "split": "train",
+      "file": "2-155801-A-11.wav",
+      "fold": 2,
+      "freesound_id": "155801",
+      "git_blob_sha1": "f762dda885a2e3a7316098f4ce372f1e19586ac0"
+    },
+    {
+      "class": "sea_waves",
+      "split": "train",
+      "file": "1-28135-A-11.wav",
+      "fold": 1,
+      "freesound_id": "28135",
+      "git_blob_sha1": "c101c4f8dd0c0510e4accf2a0e9e2eb859bdd205"
+    },
+    {
+      "class": "sea_waves",
+      "split": "train",
+      "file": "2-133863-A-11.wav",
+      "fold": 2,
+      "freesound_id": "133863",
+      "git_blob_sha1": "d0df45b58b581646db5a789ed898f5bd9ec65995"
+    },
+    {
+      "class": "sea_waves",
+      "split": "train",
+      "file": "1-61252-A-11.wav",
+      "fold": 1,
+      "freesound_id": "61252",
+      "git_blob_sha1": "80eb54e7eb84a220a9f5764d6d314d8d1d13e594"
+    },
+    {
+      "class": "sea_waves",
+      "split": "train",
+      "file": "3-155642-A-11.wav",
+      "fold": 3,
+      "freesound_id": "155642",
+      "git_blob_sha1": "9d52df706121f4608687369109d9b227f4b2f85e"
+    },
+    {
+      "class": "sea_waves",
+      "split": "train",
+      "file": "3-144827-B-11.wav",
+      "fold": 3,
+      "freesound_id": "144827",
+      "git_blob_sha1": "c3a46056c4b7d1bc67c37a32afd30f05d958123d"
+    },
+    {
+      "class": "sea_waves",
+      "split": "train",
+      "file": "3-166422-A-11.wav",
+      "fold": 3,
+      "freesound_id": "166422",
+      "git_blob_sha1": "1068c33440cbf67508b238f455442401a911cf36"
+    },
+    {
+      "class": "sea_waves",
+      "split": "train",
+      "file": "2-137162-A-11.wav",
+      "fold": 2,
+      "freesound_id": "137162",
+      "git_blob_sha1": "f87e86cf83acd03945a0f672b5d625de927660e0"
+    },
+    {
+      "class": "sea_waves",
+      "split": "train",
+      "file": "3-187710-A-11.wav",
+      "fold": 3,
+      "freesound_id": "187710",
+      "git_blob_sha1": "6d75a1ae8d3bcdc97e783e68981b51566166e10f"
+    },
+    {
+      "class": "sea_waves",
+      "split": "val",
+      "file": "4-195497-B-11.wav",
+      "fold": 4,
+      "freesound_id": "195497",
+      "git_blob_sha1": "bcea11c38430094c3e7cdeb81b6160d47df253a3"
+    },
+    {
+      "class": "sea_waves",
+      "split": "val",
+      "file": "4-204618-A-11.wav",
+      "fold": 4,
+      "freesound_id": "204618",
+      "git_blob_sha1": "849acd1eb4dff5eb940673c7d4ebd97e4c9e9dae"
+    },
+    {
+      "class": "sea_waves",
+      "split": "val",
+      "file": "4-167063-A-11.wav",
+      "fold": 4,
+      "freesound_id": "167063",
+      "git_blob_sha1": "a1f39376d7db5108da179ee59e28b0ce27abd9ea"
+    },
+    {
+      "class": "sea_waves",
+      "split": "val",
+      "file": "4-182613-B-11.wav",
+      "fold": 4,
+      "freesound_id": "182613",
+      "git_blob_sha1": "4af806e40f1505e9b7072a9cd30577ccefb81830"
+    },
+    {
+      "class": "sea_waves",
+      "split": "test",
+      "file": "5-219379-A-11.wav",
+      "fold": 5,
+      "freesound_id": "219379",
+      "git_blob_sha1": "7157565fcbd582c8e95019a454a37edc21f8671d"
+    },
+    {
+      "class": "sea_waves",
+      "split": "test",
+      "file": "5-200461-A-11.wav",
+      "fold": 5,
+      "freesound_id": "200461",
+      "git_blob_sha1": "586683f1a3b5672a0b88d335c8f7676e776d38ef"
+    },
+    {
+      "class": "sea_waves",
+      "split": "test",
+      "file": "5-208810-A-11.wav",
+      "fold": 5,
+      "freesound_id": "208810",
+      "git_blob_sha1": "40062170aae2b8379cdf3bc58a204f8e2446a217"
+    },
+    {
+      "class": "sea_waves",
+      "split": "test",
+      "file": "5-213077-A-11.wav",
+      "fold": 5,
+      "freesound_id": "213077",
+      "git_blob_sha1": "f6932fc42e6ee7aa413d070b9b39b7e42eedaba1"
+    },
+    {
+      "class": "train",
+      "split": "train",
+      "file": "1-88409-B-45.wav",
+      "fold": 1,
+      "freesound_id": "88409",
+      "git_blob_sha1": "ceb2cece6ab397adf570da6bb542c8ed0acaf5ef"
+    },
+    {
+      "class": "train",
+      "split": "train",
+      "file": "2-122067-B-45.wav",
+      "fold": 2,
+      "freesound_id": "122067",
+      "git_blob_sha1": "94dc8d725cc557bc6ea406763fe43e9b58a41e50"
+    },
+    {
+      "class": "train",
+      "split": "train",
+      "file": "3-141559-A-45.wav",
+      "fold": 3,
+      "freesound_id": "141559",
+      "git_blob_sha1": "95d9e23dec207f36195c30c59ec04779f01deca5"
+    },
+    {
+      "class": "train",
+      "split": "train",
+      "file": "3-159445-A-45.wav",
+      "fold": 3,
+      "freesound_id": "159445",
+      "git_blob_sha1": "c88edef62c3669a931da772199b65a3b0d85cede"
+    },
+    {
+      "class": "train",
+      "split": "train",
+      "file": "2-262579-A-45.wav",
+      "fold": 2,
+      "freesound_id": "262579",
+      "git_blob_sha1": "ccdae7d34a26698130ddc9099e8b4b3010b22dd9"
+    },
+    {
+      "class": "train",
+      "split": "train",
+      "file": "3-138212-A-45.wav",
+      "fold": 3,
+      "freesound_id": "138212",
+      "git_blob_sha1": "51257d749a78ce96caacb4d7c8147e21f3408532"
+    },
+    {
+      "class": "train",
+      "split": "train",
+      "file": "1-119125-A-45.wav",
+      "fold": 1,
+      "freesound_id": "119125",
+      "git_blob_sha1": "6492592fd5eea80b1cb069d8b8705af103c3a709"
+    },
+    {
+      "class": "train",
+      "split": "train",
+      "file": "1-54065-B-45.wav",
+      "fold": 1,
+      "freesound_id": "54065",
+      "git_blob_sha1": "353f3e7e927baad63ca6ed5871d0ae763fad4cc3"
+    },
+    {
+      "class": "train",
+      "split": "train",
+      "file": "1-62509-A-45.wav",
+      "fold": 1,
+      "freesound_id": "62509",
+      "git_blob_sha1": "e6787f8f68810242498d76ec513914c061652be0"
+    },
+    {
+      "class": "train",
+      "split": "train",
+      "file": "2-135649-C-45.wav",
+      "fold": 2,
+      "freesound_id": "135649",
+      "git_blob_sha1": "9ebf24ead3ef3717337c7259199a22de559d008a"
+    },
+    {
+      "class": "train",
+      "split": "train",
+      "file": "3-135650-A-45.wav",
+      "fold": 3,
+      "freesound_id": "135650",
+      "git_blob_sha1": "f6ac91e91325b43f875abddd8110b60067079e39"
+    },
+    {
+      "class": "train",
+      "split": "train",
+      "file": "2-122066-B-45.wav",
+      "fold": 2,
+      "freesound_id": "122066",
+      "git_blob_sha1": "12cc8debedb0eab4ad22f20a7c27c0408c2ea97c"
+    },
+    {
+      "class": "train",
+      "split": "train",
+      "file": "1-64473-A-45.wav",
+      "fold": 1,
+      "freesound_id": "64473",
+      "git_blob_sha1": "e578849875aa07981e576f20b1449a247de73fc8"
+    },
+    {
+      "class": "train",
+      "split": "train",
+      "file": "3-157492-A-45.wav",
+      "fold": 3,
+      "freesound_id": "157492",
+      "git_blob_sha1": "f05ed7c2aea9e865b51f923af47e06d4d400c163"
+    },
+    {
+      "class": "train",
+      "split": "train",
+      "file": "1-70300-A-45.wav",
+      "fold": 1,
+      "freesound_id": "70300",
+      "git_blob_sha1": "81a3bd98231c2cd8ac0e2d1d3151794c1460b2bf"
+    },
+    {
+      "class": "train",
+      "split": "train",
+      "file": "3-136451-A-45.wav",
+      "fold": 3,
+      "freesound_id": "136451",
+      "git_blob_sha1": "3e7dd292c4ca7698ccd017f6cbec1bdc5e63f033"
+    },
+    {
+      "class": "train",
+      "split": "val",
+      "file": "4-178881-A-45.wav",
+      "fold": 4,
+      "freesound_id": "178881",
+      "git_blob_sha1": "422d5b6549d460797325a7451acf0fe18ae3231f"
+    },
+    {
+      "class": "train",
+      "split": "val",
+      "file": "4-165791-B-45.wav",
+      "fold": 4,
+      "freesound_id": "165791",
+      "git_blob_sha1": "a0c6e7f6d84d70b7b114c83489904e9a4119872e"
+    },
+    {
+      "class": "train",
+      "split": "val",
+      "file": "4-165933-A-45.wav",
+      "fold": 4,
+      "freesound_id": "165933",
+      "git_blob_sha1": "ace2508948dba293137313448188df69c4d12cc7"
+    },
+    {
+      "class": "train",
+      "split": "val",
+      "file": "4-165845-A-45.wav",
+      "fold": 4,
+      "freesound_id": "165845",
+      "git_blob_sha1": "7c3af4b9529ebf870090a2f3454e8ebef3af5c62"
+    },
+    {
+      "class": "train",
+      "split": "test",
+      "file": "5-198600-A-45.wav",
+      "fold": 5,
+      "freesound_id": "198600",
+      "git_blob_sha1": "9aa168d480e4d2e238a2f8c8c1d4a6de74e74a7a"
+    },
+    {
+      "class": "train",
+      "split": "test",
+      "file": "5-197118-A-45.wav",
+      "fold": 5,
+      "freesound_id": "197118",
+      "git_blob_sha1": "5015d0a20a7619b2dfbe74574ea097451fb14511"
+    },
+    {
+      "class": "train",
+      "split": "test",
+      "file": "5-188945-A-45.wav",
+      "fold": 5,
+      "freesound_id": "188945",
+      "git_blob_sha1": "71c2a771fdc407529c3a311b0861a3042d37b727"
+    },
+    {
+      "class": "train",
+      "split": "test",
+      "file": "5-197121-B-45.wav",
+      "fold": 5,
+      "freesound_id": "197121",
+      "git_blob_sha1": "1ae85959940bdf4ec6a55274cf6d7123e1a0c7eb"
+    }
+  ],
+  "steps": 160,
+  "seed": 73219,
+  "seen_train_updates_by_class": {
+    "clock_alarm": 20,
+    "engine": 20,
+    "train": 20,
+    "sea_waves": 20,
+    "crickets": 20,
+    "chirping_birds": 20,
+    "footsteps": 20,
+    "pouring_water": 20
+  },
+  "optimizer": "AdamW",
+  "lr": 0.00022,
+  "batch_size": 1,
+  "losses": [
+    0.3707716464996338,
+    0.7670906186103821,
+    0.9947638511657715,
+    0.8420854806900024,
+    0.8439142107963562,
+    0.9403390288352966,
+    0.6368628740310669,
+    0.4452151656150818,
+    0.6145076751708984,
+    0.4518813192844391,
+    0.2477816790342331,
+    0.9260210990905762,
+    0.9550514221191406,
+    0.3594524562358856,
+    0.9022290706634521,
+    0.5105267763137817,
+    0.6829005479812622,
+    0.51534104347229,
+    0.62527996301651,
+    0.6628424525260925,
+    0.4404427707195282,
+    0.644423246383667,
+    0.735666036605835,
+    0.9629613757133484,
+    1.152104139328003,
+    0.7006513476371765,
+    0.3770895302295685,
+    0.5809167623519897,
+    0.6184509992599487,
+    0.5831191539764404,
+    0.3028416037559509,
+    0.9745066165924072,
+    1.0631338357925415,
+    0.4269726872444153,
+    1.9489842653274536,
+    0.48663637042045593,
+    0.33355647325515747,
+    0.4000847041606903,
+    0.5256748795509338,
+    0.3441169559955597,
+    0.4029601812362671,
+    0.5311779379844666,
+    0.8213975429534912,
+    1.956084132194519,
+    1.148366928100586,
+    0.29853007197380066,
+    0.4915623664855957,
+    0.4357225000858307,
+    0.33360031247138977,
+    0.5033641457557678,
+    0.23915806412696838,
+    0.5309947729110718,
+    0.7696363925933838,
+    0.7024070024490356,
+    0.903331458568573,
+    0.6861501932144165,
+    0.7276697754859924,
+    1.3912075757980347,
+    0.19385920464992523,
+    0.8065332174301147,
+    0.42058509588241577,
+    0.9758574962615967,
+    0.4046068787574768,
+    0.5326219797134399,
+    0.6693311333656311,
+    0.5785374045372009,
+    0.3729688227176666,
+    0.4303382635116577,
+    0.8620772361755371,
+    0.22150743007659912,
+    0.5117254257202148,
+    0.43743932247161865,
+    1.4034581184387207,
+    0.45671266317367554,
+    0.7105624079704285,
+    0.7434782385826111,
+    0.9843488335609436,
+    0.14543867111206055,
+    0.6616572141647339,
+    0.5640935897827148,
+    0.49670466780662537,
+    0.9796642065048218,
+    1.120102882385254,
+    0.851062536239624,
+    0.05987846478819847,
+    0.720221221446991,
+    1.1550536155700684,
+    0.30014950037002563,
+    0.7202221155166626,
+    0.48089325428009033,
+    0.7294071316719055,
+    0.5798147320747375,
+    0.5941345691680908,
+    0.909308671951294,
+    0.5043086409568787,
+    0.43199265003204346,
+    1.5011916160583496,
+    0.8540200591087341,
+    0.7999459505081177,
+    0.5953491926193237,
+    0.6870684027671814,
+    1.0549944639205933,
+    0.13549119234085083,
+    0.1640254557132721,
+    0.6180035471916199,
+    0.5839830040931702,
+    0.9282225370407104,
+    0.46214279532432556,
+    0.506253719329834,
+    1.0464518070220947,
+    0.5284833312034607,
+    0.5477092266082764,
+    0.37902241945266724,
+    0.66679447889328,
+    0.5351096987724304,
+    0.8406118154525757,
+    0.7416577339172363,
+    0.8825542330741882,
+    0.6058197021484375,
+    1.0834944248199463,
+    0.5509511828422546,
+    0.4674912095069885,
+    0.4498509168624878,
+    0.6577194929122925,
+    0.8071816563606262,
+    0.5055030584335327,
+    0.44445979595184326,
+    0.9327669143676758,
+    0.8918088674545288,
+    0.5497113466262817,
+    0.7991704940795898,
+    0.15906499326229095,
+    1.276898980140686,
+    0.8035162091255188,
+    0.3970710039138794,
+    0.6612666249275208,
+    0.7058908343315125,
+    0.6620278358459473,
+    0.2521728575229645,
+    0.7118586897850037,
+    1.0166207551956177,
+    0.42531153559684753,
+    0.8794253468513489,
+    0.6402027010917664,
+    0.8110328912734985,
+    1.0089677572250366,
+    0.16442187130451202,
+    0.6195437908172607,
+    0.5875940918922424,
+    0.3595100939273834,
+    0.5544576644897461,
+    1.6736825704574585,
+    0.2622826099395752,
+    0.8077715635299683,
+    0.9541141986846924,
+    0.5735079646110535,
+    1.0955818891525269,
+    0.7359976172447205,
+    0.6965210437774658,
+    0.5152913331985474
+  ],
+  "history": [
+    {
+      "step": 40,
+      "val_mse": 0.667226898483932
+    },
+    {
+      "step": 80,
+      "val_mse": 0.6665468388237059
+    },
+    {
+      "step": 120,
+      "val_mse": 0.6650739447213709
+    },
+    {
+      "step": 160,
+      "val_mse": 0.6646013404242694
+    }
+  ],
+  "selected_checkpoint": {
+    "step": 160,
+    "base": "EzAudio-L",
+    "parent_sha256": "e20be5fb565464eb63f699256fabcb7eb3f35ab0c0dcfeee516993cae344b79c",
+    "training_manifest_sha256": "8ad8d9872f9cbfdb18aff4873ba9b6cda31797e830d7d93f11eaecda7335f784",
+    "catalog_sha256": "d20018769bd14f2f94093e8a72ec4f90ca873d19eb96c4a52063aa80a7e41163",
+    "classes": [
+      "chirping_birds",
+      "clock_alarm",
+      "crickets",
+      "engine",
+      "footsteps",
+      "pouring_water",
+      "sea_waves",
+      "train"
+    ],
+    "trainable_parameters": 393216,
+    "validation_mse": 0.6646013404242694,
+    "seed": 73219
+  },
+  "parent_validation": {
+    "mse": 0.6688675717450678,
+    "by_class": {
+      "chirping_birds": 0.5899439677596092,
+      "clock_alarm": 0.3990645296871662,
+      "crickets": 0.7073145806789398,
+      "engine": 0.753473773598671,
+      "footsteps": 0.5292316377162933,
+      "pouring_water": 0.5535228922963142,
+      "sea_waves": 0.8831703513860703,
+      "train": 0.9352188408374786
+    },
+    "clips": [
+      {
+        "file": "4-182795-A-14.wav",
+        "class": "chirping_birds",
+        "timestep": 90,
+        "mse": 0.722719132900238
+      },
+      {
+        "file": "4-223125-A-14.wav",
+        "class": "chirping_birds",
+        "timestep": 340,
+        "mse": 0.6181318759918213
+      },
+      {
+        "file": "4-223127-A-14.wav",
+        "class": "chirping_birds",
+        "timestep": 590,
+        "mse": 0.5757290124893188
+      },
+      {
+        "file": "4-159609-A-14.wav",
+        "class": "chirping_birds",
+        "timestep": 840,
+        "mse": 0.4431958496570587
+      },
+      {
+        "file": "4-198841-A-37.wav",
+        "class": "clock_alarm",
+        "timestep": 90,
+        "mse": 0.5206610560417175
+      },
+      {
+        "file": "4-209536-A-37.wav",
+        "class": "clock_alarm",
+        "timestep": 340,
+        "mse": 0.21404536068439484
+      },
+      {
+        "file": "4-189332-A-37.wav",
+        "class": "clock_alarm",
+        "timestep": 590,
+        "mse": 0.22575616836547852
+      },
+      {
+        "file": "4-169508-A-37.wav",
+        "class": "clock_alarm",
+        "timestep": 840,
+        "mse": 0.635795533657074
+      },
+      {
+        "file": "4-181362-A-13.wav",
+        "class": "crickets",
+        "timestep": 90,
+        "mse": 0.8560683131217957
+      },
+      {
+        "file": "4-202749-A-13.wav",
+        "class": "crickets",
+        "timestep": 340,
+        "mse": 0.3089807629585266
+      },
+      {
+        "file": "4-163697-A-13.wav",
+        "class": "crickets",
+        "timestep": 590,
+        "mse": 0.6320981979370117
+      },
+      {
+        "file": "4-172143-A-13.wav",
+        "class": "crickets",
+        "timestep": 840,
+        "mse": 1.0321110486984253
+      },
+      {
+        "file": "4-171652-A-44.wav",
+        "class": "engine",
+        "timestep": 90,
+        "mse": 0.8267915844917297
+      },
+      {
+        "file": "4-186936-A-44.wav",
+        "class": "engine",
+        "timestep": 340,
+        "mse": 0.6595456600189209
+      },
+      {
+        "file": "4-186940-A-44.wav",
+        "class": "engine",
+        "timestep": 590,
+        "mse": 0.8728193640708923
+      },
+      {
+        "file": "4-201988-A-44.wav",
+        "class": "engine",
+        "timestep": 840,
+        "mse": 0.6547384858131409
+      },
+      {
+        "file": "4-117630-A-25.wav",
+        "class": "footsteps",
+        "timestep": 90,
+        "mse": 0.5947093963623047
+      },
+      {
+        "file": "4-117627-A-25.wav",
+        "class": "footsteps",
+        "timestep": 340,
+        "mse": 0.5503717660903931
+      },
+      {
+        "file": "4-218304-B-25.wav",
+        "class": "footsteps",
+        "timestep": 590,
+        "mse": 0.45296186208724976
+      },
+      {
+        "file": "4-198962-A-25.wav",
+        "class": "footsteps",
+        "timestep": 840,
+        "mse": 0.5188835263252258
+      },
+      {
+        "file": "4-168868-A-17.wav",
+        "class": "pouring_water",
+        "timestep": 90,
+        "mse": 0.6190349459648132
+      },
+      {
+        "file": "4-186693-A-17.wav",
+        "class": "pouring_water",
+        "timestep": 340,
+        "mse": 0.47782453894615173
+      },
+      {
+        "file": "4-187504-A-17.wav",
+        "class": "pouring_water",
+        "timestep": 590,
+        "mse": 0.5636295080184937
+      },
+      {
+        "file": "4-181628-A-17.wav",
+        "class": "pouring_water",
+        "timestep": 840,
+        "mse": 0.5536025762557983
+      },
+      {
+        "file": "4-195497-B-11.wav",
+        "class": "sea_waves",
+        "timestep": 90,
+        "mse": 0.8890714645385742
+      },
+      {
+        "file": "4-204618-A-11.wav",
+        "class": "sea_waves",
+        "timestep": 340,
+        "mse": 0.7499286532402039
+      },
+      {
+        "file": "4-167063-A-11.wav",
+        "class": "sea_waves",
+        "timestep": 590,
+        "mse": 0.8050589561462402
+      },
+      {
+        "file": "4-182613-B-11.wav",
+        "class": "sea_waves",
+        "timestep": 840,
+        "mse": 1.0886223316192627
+      },
+      {
+        "file": "4-178881-A-45.wav",
+        "class": "train",
+        "timestep": 90,
+        "mse": 0.9010463356971741
+      },
+      {
+        "file": "4-165791-B-45.wav",
+        "class": "train",
+        "timestep": 340,
+        "mse": 0.8255395889282227
+      },
+      {
+        "file": "4-165933-A-45.wav",
+        "class": "train",
+        "timestep": 590,
+        "mse": 0.8495847582817078
+      },
+      {
+        "file": "4-165845-A-45.wav",
+        "class": "train",
+        "timestep": 840,
+        "mse": 1.16470468044281
+      }
+    ]
+  },
+  "parent_test": {
+    "mse": 0.6661788886412978,
+    "by_class": {
+      "chirping_birds": 0.5235670879483223,
+      "clock_alarm": 0.3780640736222267,
+      "crickets": 0.5282736644148827,
+      "engine": 0.9605694711208344,
+      "footsteps": 0.6393772885203362,
+      "pouring_water": 0.5773443952202797,
+      "sea_waves": 0.8565446883440018,
+      "train": 0.8656904399394989
+    },
+    "clips": [
+      {
+        "file": "5-243459-B-14.wav",
+        "class": "chirping_birds",
+        "timestep": 90,
+        "mse": 0.5562323331832886
+      },
+      {
+        "file": "5-243448-A-14.wav",
+        "class": "chirping_birds",
+        "timestep": 340,
+        "mse": 0.456170916557312
+      },
+      {
+        "file": "5-243450-A-14.wav",
+        "class": "chirping_birds",
+        "timestep": 590,
+        "mse": 0.3669239580631256
+      },
+      {
+        "file": "5-242490-A-14.wav",
+        "class": "chirping_birds",
+        "timestep": 840,
+        "mse": 0.714941143989563
+      },
+      {
+        "file": "5-223176-A-37.wav",
+        "class": "clock_alarm",
+        "timestep": 90,
+        "mse": 0.35995152592658997
+      },
+      {
+        "file": "5-219242-B-37.wav",
+        "class": "clock_alarm",
+        "timestep": 340,
+        "mse": 0.20731595158576965
+      },
+      {
+        "file": "5-211408-A-37.wav",
+        "class": "clock_alarm",
+        "timestep": 590,
+        "mse": 0.4055275022983551
+      },
+      {
+        "file": "5-233645-A-37.wav",
+        "class": "clock_alarm",
+        "timestep": 840,
+        "mse": 0.5394613146781921
+      },
+      {
+        "file": "5-204352-B-13.wav",
+        "class": "crickets",
+        "timestep": 90,
+        "mse": 0.21444252133369446
+      },
+      {
+        "file": "5-215172-A-13.wav",
+        "class": "crickets",
+        "timestep": 340,
+        "mse": 0.4782191812992096
+      },
+      {
+        "file": "5-210540-A-13.wav",
+        "class": "crickets",
+        "timestep": 590,
+        "mse": 0.4730511009693146
+      },
+      {
+        "file": "5-216216-A-13.wav",
+        "class": "crickets",
+        "timestep": 840,
+        "mse": 0.947381854057312
+      },
+      {
+        "file": "5-243783-A-44.wav",
+        "class": "engine",
+        "timestep": 90,
+        "mse": 0.8775628805160522
+      },
+      {
+        "file": "5-235507-A-44.wav",
+        "class": "engine",
+        "timestep": 340,
+        "mse": 0.8189094662666321
+      },
+      {
+        "file": "5-243773-A-44.wav",
+        "class": "engine",
+        "timestep": 590,
+        "mse": 0.9692698121070862
+      },
+      {
+        "file": "5-209992-A-44.wav",
+        "class": "engine",
+        "timestep": 840,
+        "mse": 1.176535725593567
+      },
+      {
+        "file": "5-244310-A-25.wav",
+        "class": "footsteps",
+        "timestep": 90,
+        "mse": 0.8051736354827881
+      },
+      {
+        "file": "5-51149-A-25.wav",
+        "class": "footsteps",
+        "timestep": 340,
+        "mse": 0.45493361353874207
+      },
+      {
+        "file": "5-263491-A-25.wav",
+        "class": "footsteps",
+        "timestep": 590,
+        "mse": 0.6473709940910339
+      },
+      {
+        "file": "5-263490-A-25.wav",
+        "class": "footsteps",
+        "timestep": 840,
+        "mse": 0.6500309109687805
+      },
+      {
+        "file": "5-212736-A-17.wav",
+        "class": "pouring_water",
+        "timestep": 90,
+        "mse": 0.6454312801361084
+      },
+      {
+        "file": "5-207781-A-17.wav",
+        "class": "pouring_water",
+        "timestep": 340,
+        "mse": 0.3454391658306122
+      },
+      {
+        "file": "5-205589-B-17.wav",
+        "class": "pouring_water",
+        "timestep": 590,
+        "mse": 0.6036975383758545
+      },
+      {
+        "file": "5-214362-A-17.wav",
+        "class": "pouring_water",
+        "timestep": 840,
+        "mse": 0.7148095965385437
+      },
+      {
+        "file": "5-219379-A-11.wav",
+        "class": "sea_waves",
+        "timestep": 90,
+        "mse": 0.8700202107429504
+      },
+      {
+        "file": "5-200461-A-11.wav",
+        "class": "sea_waves",
+        "timestep": 340,
+        "mse": 0.8496591448783875
+      },
+      {
+        "file": "5-208810-A-11.wav",
+        "class": "sea_waves",
+        "timestep": 590,
+        "mse": 0.8662242889404297
+      },
+      {
+        "file": "5-213077-A-11.wav",
+        "class": "sea_waves",
+        "timestep": 840,
+        "mse": 0.8402751088142395
+      },
+      {
+        "file": "5-198600-A-45.wav",
+        "class": "train",
+        "timestep": 90,
+        "mse": 0.9341154098510742
+      },
+      {
+        "file": "5-197118-A-45.wav",
+        "class": "train",
+        "timestep": 340,
+        "mse": 0.6375600695610046
+      },
+      {
+        "file": "5-188945-A-45.wav",
+        "class": "train",
+        "timestep": 590,
+        "mse": 1.2147233486175537
+      },
+      {
+        "file": "5-197121-B-45.wav",
+        "class": "train",
+        "timestep": 840,
+        "mse": 0.676362931728363
+      }
+    ]
+  },
+  "validation": {
+    "mse": 0.6646013404242694,
+    "by_class": {
+      "chirping_birds": 0.5890127196907997,
+      "clock_alarm": 0.3964458517730236,
+      "crickets": 0.7067768350243568,
+      "engine": 0.7511024922132492,
+      "footsteps": 0.5152953863143921,
+      "pouring_water": 0.5460871905088425,
+      "sea_waves": 0.8800944536924362,
+      "train": 0.9319957941770554
+    },
+    "clips": [
+      {
+        "file": "4-182795-A-14.wav",
+        "class": "chirping_birds",
+        "timestep": 90,
+        "mse": 0.7219603657722473
+      },
+      {
+        "file": "4-223125-A-14.wav",
+        "class": "chirping_birds",
+        "timestep": 340,
+        "mse": 0.6190406680107117
+      },
+      {
+        "file": "4-223127-A-14.wav",
+        "class": "chirping_birds",
+        "timestep": 590,
+        "mse": 0.5725273489952087
+      },
+      {
+        "file": "4-159609-A-14.wav",
+        "class": "chirping_birds",
+        "timestep": 840,
+        "mse": 0.44252249598503113
+      },
+      {
+        "file": "4-198841-A-37.wav",
+        "class": "clock_alarm",
+        "timestep": 90,
+        "mse": 0.5198284387588501
+      },
+      {
+        "file": "4-209536-A-37.wav",
+        "class": "clock_alarm",
+        "timestep": 340,
+        "mse": 0.21260850131511688
+      },
+      {
+        "file": "4-189332-A-37.wav",
+        "class": "clock_alarm",
+        "timestep": 590,
+        "mse": 0.22290748357772827
+      },
+      {
+        "file": "4-169508-A-37.wav",
+        "class": "clock_alarm",
+        "timestep": 840,
+        "mse": 0.6304389834403992
+      },
+      {
+        "file": "4-181362-A-13.wav",
+        "class": "crickets",
+        "timestep": 90,
+        "mse": 0.8556347489356995
+      },
+      {
+        "file": "4-202749-A-13.wav",
+        "class": "crickets",
+        "timestep": 340,
+        "mse": 0.308043509721756
+      },
+      {
+        "file": "4-163697-A-13.wav",
+        "class": "crickets",
+        "timestep": 590,
+        "mse": 0.6310796141624451
+      },
+      {
+        "file": "4-172143-A-13.wav",
+        "class": "crickets",
+        "timestep": 840,
+        "mse": 1.0323494672775269
+      },
+      {
+        "file": "4-171652-A-44.wav",
+        "class": "engine",
+        "timestep": 90,
+        "mse": 0.8253634572029114
+      },
+      {
+        "file": "4-186936-A-44.wav",
+        "class": "engine",
+        "timestep": 340,
+        "mse": 0.6594696640968323
+      },
+      {
+        "file": "4-186940-A-44.wav",
+        "class": "engine",
+        "timestep": 590,
+        "mse": 0.8719414472579956
+      },
+      {
+        "file": "4-201988-A-44.wav",
+        "class": "engine",
+        "timestep": 840,
+        "mse": 0.6476354002952576
+      },
+      {
+        "file": "4-117630-A-25.wav",
+        "class": "footsteps",
+        "timestep": 90,
+        "mse": 0.5937976241111755
+      },
+      {
+        "file": "4-117627-A-25.wav",
+        "class": "footsteps",
+        "timestep": 340,
+        "mse": 0.5484458208084106
+      },
+      {
+        "file": "4-218304-B-25.wav",
+        "class": "footsteps",
+        "timestep": 590,
+        "mse": 0.4464637041091919
+      },
+      {
+        "file": "4-198962-A-25.wav",
+        "class": "footsteps",
+        "timestep": 840,
+        "mse": 0.4724743962287903
+      },
+      {
+        "file": "4-168868-A-17.wav",
+        "class": "pouring_water",
+        "timestep": 90,
+        "mse": 0.618434727191925
+      },
+      {
+        "file": "4-186693-A-17.wav",
+        "class": "pouring_water",
+        "timestep": 340,
+        "mse": 0.4765040874481201
+      },
+      {
+        "file": "4-187504-A-17.wav",
+        "class": "pouring_water",
+        "timestep": 590,
+        "mse": 0.5584805011749268
+      },
+      {
+        "file": "4-181628-A-17.wav",
+        "class": "pouring_water",
+        "timestep": 840,
+        "mse": 0.530929446220398
+      },
+      {
+        "file": "4-195497-B-11.wav",
+        "class": "sea_waves",
+        "timestep": 90,
+        "mse": 0.8857057690620422
+      },
+      {
+        "file": "4-204618-A-11.wav",
+        "class": "sea_waves",
+        "timestep": 340,
+        "mse": 0.7495220303535461
+      },
+      {
+        "file": "4-167063-A-11.wav",
+        "class": "sea_waves",
+        "timestep": 590,
+        "mse": 0.8045874238014221
+      },
+      {
+        "file": "4-182613-B-11.wav",
+        "class": "sea_waves",
+        "timestep": 840,
+        "mse": 1.0805625915527344
+      },
+      {
+        "file": "4-178881-A-45.wav",
+        "class": "train",
+        "timestep": 90,
+        "mse": 0.9006454348564148
+      },
+      {
+        "file": "4-165791-B-45.wav",
+        "class": "train",
+        "timestep": 340,
+        "mse": 0.8251559734344482
+      },
+      {
+        "file": "4-165933-A-45.wav",
+        "class": "train",
+        "timestep": 590,
+        "mse": 0.8484265804290771
+      },
+      {
+        "file": "4-165845-A-45.wav",
+        "class": "train",
+        "timestep": 840,
+        "mse": 1.1537551879882812
+      }
+    ]
+  },
+  "test": {
+    "mse": 0.6607947908341885,
+    "by_class": {
+      "chirping_birds": 0.52085892111063,
+      "clock_alarm": 0.37669679522514343,
+      "crickets": 0.5251301303505898,
+      "engine": 0.958469420671463,
+      "footsteps": 0.6355666965246201,
+      "pouring_water": 0.5542207062244415,
+      "sea_waves": 0.8524990230798721,
+      "train": 0.8629166334867477
+    },
+    "clips": [
+      {
+        "file": "5-243459-B-14.wav",
+        "class": "chirping_birds",
+        "timestep": 90,
+        "mse": 0.5556830763816833
+      },
+      {
+        "file": "5-243448-A-14.wav",
+        "class": "chirping_birds",
+        "timestep": 340,
+        "mse": 0.4534134864807129
+      },
+      {
+        "file": "5-243450-A-14.wav",
+        "class": "chirping_birds",
+        "timestep": 590,
+        "mse": 0.36362364888191223
+      },
+      {
+        "file": "5-242490-A-14.wav",
+        "class": "chirping_birds",
+        "timestep": 840,
+        "mse": 0.7107154726982117
+      },
+      {
+        "file": "5-223176-A-37.wav",
+        "class": "clock_alarm",
+        "timestep": 90,
+        "mse": 0.3566412627696991
+      },
+      {
+        "file": "5-219242-B-37.wav",
+        "class": "clock_alarm",
+        "timestep": 340,
+        "mse": 0.20655646920204163
+      },
+      {
+        "file": "5-211408-A-37.wav",
+        "class": "clock_alarm",
+        "timestep": 590,
+        "mse": 0.40461450815200806
+      },
+      {
+        "file": "5-233645-A-37.wav",
+        "class": "clock_alarm",
+        "timestep": 840,
+        "mse": 0.538974940776825
+      },
+      {
+        "file": "5-204352-B-13.wav",
+        "class": "crickets",
+        "timestep": 90,
+        "mse": 0.2150084674358368
+      },
+      {
+        "file": "5-215172-A-13.wav",
+        "class": "crickets",
+        "timestep": 340,
+        "mse": 0.47884219884872437
+      },
+      {
+        "file": "5-210540-A-13.wav",
+        "class": "crickets",
+        "timestep": 590,
+        "mse": 0.4742468595504761
+      },
+      {
+        "file": "5-216216-A-13.wav",
+        "class": "crickets",
+        "timestep": 840,
+        "mse": 0.9324229955673218
+      },
+      {
+        "file": "5-243783-A-44.wav",
+        "class": "engine",
+        "timestep": 90,
+        "mse": 0.8765661716461182
+      },
+      {
+        "file": "5-235507-A-44.wav",
+        "class": "engine",
+        "timestep": 340,
+        "mse": 0.8181146383285522
+      },
+      {
+        "file": "5-243773-A-44.wav",
+        "class": "engine",
+        "timestep": 590,
+        "mse": 0.9676233530044556
+      },
+      {
+        "file": "5-209992-A-44.wav",
+        "class": "engine",
+        "timestep": 840,
+        "mse": 1.171573519706726
+      },
+      {
+        "file": "5-244310-A-25.wav",
+        "class": "footsteps",
+        "timestep": 90,
+        "mse": 0.8048060536384583
+      },
+      {
+        "file": "5-51149-A-25.wav",
+        "class": "footsteps",
+        "timestep": 340,
+        "mse": 0.4522976875305176
+      },
+      {
+        "file": "5-263491-A-25.wav",
+        "class": "footsteps",
+        "timestep": 590,
+        "mse": 0.6441887617111206
+      },
+      {
+        "file": "5-263490-A-25.wav",
+        "class": "footsteps",
+        "timestep": 840,
+        "mse": 0.6409742832183838
+      },
+      {
+        "file": "5-212736-A-17.wav",
+        "class": "pouring_water",
+        "timestep": 90,
+        "mse": 0.6448286175727844
+      },
+      {
+        "file": "5-207781-A-17.wav",
+        "class": "pouring_water",
+        "timestep": 340,
+        "mse": 0.3401244282722473
+      },
+      {
+        "file": "5-205589-B-17.wav",
+        "class": "pouring_water",
+        "timestep": 590,
+        "mse": 0.6004745364189148
+      },
+      {
+        "file": "5-214362-A-17.wav",
+        "class": "pouring_water",
+        "timestep": 840,
+        "mse": 0.6314552426338196
+      },
+      {
+        "file": "5-219379-A-11.wav",
+        "class": "sea_waves",
+        "timestep": 90,
+        "mse": 0.8700843453407288
+      },
+      {
+        "file": "5-200461-A-11.wav",
+        "class": "sea_waves",
+        "timestep": 340,
+        "mse": 0.8505274057388306
+      },
+      {
+        "file": "5-208810-A-11.wav",
+        "class": "sea_waves",
+        "timestep": 590,
+        "mse": 0.8665609359741211
+      },
+      {
+        "file": "5-213077-A-11.wav",
+        "class": "sea_waves",
+        "timestep": 840,
+        "mse": 0.8228234052658081
+      },
+      {
+        "file": "5-198600-A-45.wav",
+        "class": "train",
+        "timestep": 90,
+        "mse": 0.9335602521896362
+      },
+      {
+        "file": "5-197118-A-45.wav",
+        "class": "train",
+        "timestep": 340,
+        "mse": 0.6371671557426453
+      },
+      {
+        "file": "5-188945-A-45.wav",
+        "class": "train",
+        "timestep": 590,
+        "mse": 1.2127957344055176
+      },
+      {
+        "file": "5-197121-B-45.wav",
+        "class": "train",
+        "timestep": 840,
+        "mse": 0.6681433916091919
+      }
+    ]
+  },
+  "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "elapsed_seconds": 66.95,
+  "scope": "Denoising metrics compare matched noise and timesteps. No source-recognition, separation, or human affect scores are inferred."
+}

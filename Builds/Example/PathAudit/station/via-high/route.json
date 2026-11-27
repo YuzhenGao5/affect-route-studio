@@ -1,0 +1,298 @@
+{
+    "schemaVersion": 5,
+    "seconds": 11,
+    "audioRate": 16000,
+    "vibrationRate": 2048,
+    "seed": 271828,
+    "themeId": "station",
+    "environment": "sky",
+    "visualMapping": "va-hann-envelope-v2",
+    "trackRendering": "continuous-recording-clock-v1",
+    "audioPostprocess": "bypass",
+    "generator": "ezaudio-grounded-v1",
+    "modelVariant": "grounded",
+    "adapterSha256": "e20be5fb565464eb63f699256fabcb7eb3f35ab0c0dcfeee516993cae344b79c",
+    "recordingBankSha256": "db95966dc61fd806b33faffed1d46a3d97a5dab8510c2cfa113e88868e7ec33f",
+    "hapticEnvelope": "20ms-rms-0.05-full-scale-knee",
+    "referenceDataset": "NESSTI",
+    "referenceBankVersion": 1,
+    "start": {
+        "x": -0.3499999940395355,
+        "y": 0.7200000286102295
+    },
+    "via": {
+        "x": 0.0,
+        "y": 0.75
+    },
+    "end": {
+        "x": 0.41999998688697817,
+        "y": -0.6499999761581421
+    },
+    "useVia": true,
+    "windows": [
+        {
+            "startSeconds": 0.0,
+            "targetTimeSeconds": 0.0,
+            "selectionMatch": 0.5565165877342224,
+            "match": 0.5565165877342224,
+            "target": {
+                "x": -0.3499999940395355,
+                "y": 0.7200000286102295
+            },
+            "referenceVA": {
+                "x": -0.4025000035762787,
+                "y": 0.44749999046325686
+            },
+            "audioVA": {
+                "x": -0.0917242094874382,
+                "y": 0.09209468215703964
+            },
+            "tactileVA": {
+                "x": -0.34038200974464419,
+                "y": 0.8514770269393921
+            },
+            "referenceId": "firealarm",
+            "referenceFile": "NESSTI/firealarm.wav",
+            "sound": "station",
+            "vibration": "squareF64Amp4",
+            "referenceStartSeconds": 0.0,
+            "referenceDurationSeconds": 1.0004308223724366,
+            "soundSeed": 1930356246,
+            "windowVA": [
+                {
+                    "t": 0.0,
+                    "v": -0.3499999940395355,
+                    "a": 0.7200000286102295
+                },
+                {
+                    "t": 0.5,
+                    "v": -0.341848224401474,
+                    "a": 0.7206987738609314
+                },
+                {
+                    "t": 1.0,
+                    "v": -0.31949660181999209,
+                    "a": 0.722614586353302
+                },
+                {
+                    "t": 1.5,
+                    "v": -0.2861006557941437,
+                    "a": 0.7254770994186401
+                },
+                {
+                    "t": 2.0,
+                    "v": -0.2448159158229828,
+                    "a": 0.7290158271789551
+                },
+                {
+                    "t": 2.5,
+                    "v": -0.19879788160324098,
+                    "a": 0.7329602241516113
+                },
+                {
+                    "t": 3.0,
+                    "v": -0.15120209753513337,
+                    "a": 0.7370398044586182
+                },
+                {
+                    "t": 3.5,
+                    "v": -0.10518408566713333,
+                    "a": 0.7409842014312744
+                },
+                {
+                    "t": 4.0,
+                    "v": -0.06389930099248886,
+                    "a": 0.7445229291915894
+                },
+                {
+                    "t": 4.5,
+                    "v": -0.03050338849425316,
+                    "a": 0.7473854422569275
+                },
+                {
+                    "t": 5.0,
+                    "v": -0.008151763118803501,
+                    "a": 0.7493012547492981
+                }
+            ],
+            "recordingSources": "TrainStation-05.flac,TrainStation-01.flac,TrainStation-02.flac,TrainStation-06.flac",
+            "groundedReferences": "firealarm,car"
+        },
+        {
+            "startSeconds": 3.0,
+            "targetTimeSeconds": 5.5,
+            "selectionMatch": 0.5763964653015137,
+            "match": 0.5763964653015137,
+            "target": {
+                "x": 0.0,
+                "y": 0.75
+            },
+            "referenceVA": {
+                "x": -0.2874999940395355,
+                "y": 0.35499998927116396
+            },
+            "audioVA": {
+                "x": -0.06622562557458878,
+                "y": 0.12899695336818696
+            },
+            "tactileVA": {
+                "x": -0.0574910007417202,
+                "y": 0.6163899898529053
+            },
+            "referenceId": "car",
+            "referenceFile": "NESSTI/car.wav",
+            "sound": "station",
+            "vibration": "squareF128Amp2",
+            "referenceStartSeconds": 0.0,
+            "referenceDurationSeconds": 1.000793695449829,
+            "soundSeed": -1789989393,
+            "windowVA": [
+                {
+                    "t": 3.0,
+                    "v": -0.15120209753513337,
+                    "a": 0.7370398044586182
+                },
+                {
+                    "t": 3.5,
+                    "v": -0.10518408566713333,
+                    "a": 0.7409842014312744
+                },
+                {
+                    "t": 4.0,
+                    "v": -0.06389930099248886,
+                    "a": 0.7445229291915894
+                },
+                {
+                    "t": 4.5,
+                    "v": -0.03050338849425316,
+                    "a": 0.7473854422569275
+                },
+                {
+                    "t": 5.0,
+                    "v": -0.008151763118803501,
+                    "a": 0.7493012547492981
+                },
+                {
+                    "t": 5.5,
+                    "v": 0.0,
+                    "a": 0.75
+                },
+                {
+                    "t": 6.0,
+                    "v": 0.009782125242054463,
+                    "a": 0.7173929214477539
+                },
+                {
+                    "t": 6.5,
+                    "v": 0.03660403564572334,
+                    "a": 0.6279865503311157
+                },
+                {
+                    "t": 7.0,
+                    "v": 0.07667917758226395,
+                    "a": 0.4944027364253998
+                },
+                {
+                    "t": 7.5,
+                    "v": 0.12622088193893434,
+                    "a": 0.32926368713378909
+                },
+                {
+                    "t": 8.0,
+                    "v": 0.18144254386425019,
+                    "a": 0.1451915204524994
+                }
+            ],
+            "recordingSources": "TrainStation-05.flac,TrainStation-01.flac,TrainStation-02.flac,TrainStation-06.flac",
+            "groundedReferences": "firealarm,car,lion,whistle,elephant"
+        },
+        {
+            "startSeconds": 6.0,
+            "targetTimeSeconds": 11.0,
+            "selectionMatch": 0.5578892230987549,
+            "match": 0.5578892230987549,
+            "target": {
+                "x": 0.41999998688697817,
+                "y": -0.6499999761581421
+            },
+            "referenceVA": {
+                "x": 0.4749999940395355,
+                "y": -0.4000000059604645
+            },
+            "audioVA": {
+                "x": -0.03913867473602295,
+                "y": 0.08962277323007584
+            },
+            "tactileVA": {
+                "x": 0.32708999514579775,
+                "y": -0.570376992225647
+            },
+            "referenceId": "musicbox",
+            "referenceFile": "NESSTI/musicbox.wav",
+            "sound": "station",
+            "vibration": "sinF8Amp2",
+            "referenceStartSeconds": 0.0,
+            "referenceDurationSeconds": 1.0002721548080445,
+            "soundSeed": -1730885971,
+            "windowVA": [
+                {
+                    "t": 6.0,
+                    "v": 0.009782125242054463,
+                    "a": 0.7173929214477539
+                },
+                {
+                    "t": 6.5,
+                    "v": 0.03660403564572334,
+                    "a": 0.6279865503311157
+                },
+                {
+                    "t": 7.0,
+                    "v": 0.07667917758226395,
+                    "a": 0.4944027364253998
+                },
+                {
+                    "t": 7.5,
+                    "v": 0.12622088193893434,
+                    "a": 0.32926368713378909
+                },
+                {
+                    "t": 8.0,
+                    "v": 0.18144254386425019,
+                    "a": 0.1451915204524994
+                },
+                {
+                    "t": 8.5,
+                    "v": 0.23855744302272798,
+                    "a": -0.04519150033593178
+                },
+                {
+                    "t": 9.0,
+                    "v": 0.29377907514572146,
+                    "a": -0.22926363348960877
+                },
+                {
+                    "t": 9.5,
+                    "v": 0.3433208167552948,
+                    "a": -0.39440277218818667
+                },
+                {
+                    "t": 10.0,
+                    "v": 0.3833959400653839,
+                    "a": -0.5279865264892578
+                },
+                {
+                    "t": 10.5,
+                    "v": 0.41021788120269778,
+                    "a": -0.617392897605896
+                },
+                {
+                    "t": 11.0,
+                    "v": 0.41999998688697817,
+                    "a": -0.6499999761581421
+                }
+            ],
+            "recordingSources": "TrainStation-05.flac,TrainStation-01.flac,TrainStation-02.flac,TrainStation-06.flac",
+            "groundedReferences": "car,lion,whistle,elephant,basketball,windchimes,rain,musicbox"
+        }
+    ]
+}

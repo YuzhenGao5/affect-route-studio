@@ -1,0 +1,536 @@
+{
+  "adapterSHA256": "e20be5fb565464eb63f699256fabcb7eb3f35ab0c0dcfeee516993cae344b79c",
+  "sampleRate": 24000,
+  "secondsPerVersion": 5,
+  "secondVersionAt": 5.7,
+  "pairs": [
+    {
+      "scene": "coast",
+      "referenceId": "firealarm",
+      "referenceVA": [
+        -0.4025,
+        0.4475
+      ],
+      "requestedVA": [
+        -0.4,
+        0.447
+      ],
+      "seed": 271828,
+      "steps": 35,
+      "prompt": "A field recording on a beach. Sea waves wash onto the shore with wind in the background.",
+      "envelope": [
+        0.360078,
+        0.470292,
+        1.0,
+        0.969937,
+        0.965569,
+        0.872955,
+        0.681207,
+        0.577406,
+        0.64192,
+        0.493384,
+        0.586153,
+        0.313674,
+        0.274861,
+        0.222983,
+        0.258148,
+        0.23554,
+        0.24131,
+        0.339448,
+        0.356566,
+        0.454864,
+        0.612954,
+        0.601186,
+        0.48811,
+        0.588422,
+        0.472701
+      ],
+      "sha256Before": "56954c501176fa7998893b8bfb4c0ad7881d01b9bfde6983a5cfa279fd7649e5",
+      "sha256After": "a22451d9028409cd774ad366ae418085fda4e9ca3122ed83d8f6853c96e0579d",
+      "rawLUFS": [
+        -23.55,
+        -26.86
+      ],
+      "listeningLUFS": [
+        -22.0,
+        -21.99
+      ],
+      "pretrained": {
+        "r": 0.9818,
+        "RMSE_dB": 1.56,
+        "fullScaleFraction": 0.0,
+        "rawMean": -0.015112,
+        "rawFullScaleFraction": 0.0
+      },
+      "eigenscape": {
+        "r": 0.9789,
+        "RMSE_dB": 1.344,
+        "fullScaleFraction": 0.0,
+        "rawMean": -0.017374,
+        "rawFullScaleFraction": 0.0
+      }
+    },
+    {
+      "scene": "forest",
+      "referenceId": "firealarm",
+      "referenceVA": [
+        -0.4025,
+        0.4475
+      ],
+      "requestedVA": [
+        -0.4,
+        0.447
+      ],
+      "seed": 271828,
+      "steps": 35,
+      "prompt": "A field recording in woodland. Birds call in the distance and leaves rustle in the breeze.",
+      "envelope": [
+        0.360078,
+        0.470292,
+        1.0,
+        0.969937,
+        0.965569,
+        0.872955,
+        0.681207,
+        0.577406,
+        0.64192,
+        0.493384,
+        0.586153,
+        0.313674,
+        0.274861,
+        0.222983,
+        0.258148,
+        0.23554,
+        0.24131,
+        0.339448,
+        0.356566,
+        0.454864,
+        0.612954,
+        0.601186,
+        0.48811,
+        0.588422,
+        0.472701
+      ],
+      "sha256Before": "3268292757ed55e35df47f8a98f825b4f19efefcb3f499cd6f494af5da1fa95c",
+      "sha256After": "0c8447840f9ae48d1ae11cca513f7b800d5389a6ca2bea14c17815ad5c474e6c",
+      "rawLUFS": [
+        -34.17,
+        -34.35
+      ],
+      "listeningLUFS": [
+        -22.0,
+        -22.0
+      ],
+      "pretrained": {
+        "r": 0.7994,
+        "RMSE_dB": 2.47,
+        "fullScaleFraction": 0.0,
+        "rawMean": -0.09794,
+        "rawFullScaleFraction": 0.0
+      },
+      "eigenscape": {
+        "r": 0.9154,
+        "RMSE_dB": 2.151,
+        "fullScaleFraction": 0.0,
+        "rawMean": -0.082715,
+        "rawFullScaleFraction": 0.0
+      }
+    },
+    {
+      "scene": "street",
+      "referenceId": "firealarm",
+      "referenceVA": [
+        -0.4025,
+        0.4475
+      ],
+      "requestedVA": [
+        -0.4,
+        0.447
+      ],
+      "seed": 271828,
+      "steps": 35,
+      "prompt": "A field recording on a busy city street. Road traffic and passing vehicles fill the background.",
+      "envelope": [
+        0.360078,
+        0.470292,
+        1.0,
+        0.969937,
+        0.965569,
+        0.872955,
+        0.681207,
+        0.577406,
+        0.64192,
+        0.493384,
+        0.586153,
+        0.313674,
+        0.274861,
+        0.222983,
+        0.258148,
+        0.23554,
+        0.24131,
+        0.339448,
+        0.356566,
+        0.454864,
+        0.612954,
+        0.601186,
+        0.48811,
+        0.588422,
+        0.472701
+      ],
+      "sha256Before": "58d9fe0301e27565be93e54ba16134404789bf0f26a67066ab84f49caad466c6",
+      "sha256After": "1d18247ebb135e2973b907d337082ecbd4cd99ee70f18cb21c07a8dc13fb4700",
+      "rawLUFS": [
+        -25.74,
+        -22.01
+      ],
+      "listeningLUFS": [
+        -22.0,
+        -21.99
+      ],
+      "pretrained": {
+        "r": 0.9581,
+        "RMSE_dB": 1.254,
+        "fullScaleFraction": 0.0,
+        "rawMean": -0.095846,
+        "rawFullScaleFraction": 0.0
+      },
+      "eigenscape": {
+        "r": 0.9621,
+        "RMSE_dB": 1.065,
+        "fullScaleFraction": 0.0,
+        "rawMean": -0.084925,
+        "rawFullScaleFraction": 0.0
+      }
+    },
+    {
+      "scene": "station",
+      "referenceId": "firealarm",
+      "referenceVA": [
+        -0.4025,
+        0.4475
+      ],
+      "requestedVA": [
+        -0.4,
+        0.447
+      ],
+      "seed": 271828,
+      "steps": 35,
+      "prompt": "A field recording at a railway station. Trains and platform activity can be heard.",
+      "envelope": [
+        0.360078,
+        0.470292,
+        1.0,
+        0.969937,
+        0.965569,
+        0.872955,
+        0.681207,
+        0.577406,
+        0.64192,
+        0.493384,
+        0.586153,
+        0.313674,
+        0.274861,
+        0.222983,
+        0.258148,
+        0.23554,
+        0.24131,
+        0.339448,
+        0.356566,
+        0.454864,
+        0.612954,
+        0.601186,
+        0.48811,
+        0.588422,
+        0.472701
+      ],
+      "sha256Before": "0d622a0f3157844e441d18dd5e05c946ae3b8488a52aa2e37b84da8dd4bf2d91",
+      "sha256After": "f82b7477d64bcb2e7952f23d80d7e18c235b1c8f08e2b859adf92ce64d2e2170",
+      "rawLUFS": [
+        -24.16,
+        -23.75
+      ],
+      "listeningLUFS": [
+        -22.0,
+        -22.0
+      ],
+      "pretrained": {
+        "r": 0.9419,
+        "RMSE_dB": 1.983,
+        "fullScaleFraction": 0.0,
+        "rawMean": -0.13239,
+        "rawFullScaleFraction": 0.0
+      },
+      "eigenscape": {
+        "r": 0.9563,
+        "RMSE_dB": 1.568,
+        "fullScaleFraction": 0.0,
+        "rawMean": -0.090428,
+        "rawFullScaleFraction": 0.0
+      }
+    },
+    {
+      "scene": "coast",
+      "referenceId": "musicbox",
+      "referenceVA": [
+        0.475,
+        -0.4
+      ],
+      "requestedVA": [
+        0.42,
+        -0.4
+      ],
+      "seed": 271828,
+      "steps": 35,
+      "prompt": "A field recording on a beach. Sea waves wash onto the shore with wind in the background.",
+      "envelope": [
+        0.271113,
+        0.513868,
+        0.490373,
+        0.440713,
+        0.393474,
+        0.344559,
+        0.292065,
+        0.268442,
+        0.239399,
+        0.207955,
+        0.634547,
+        0.683194,
+        0.60419,
+        0.849585,
+        1.0,
+        0.904133,
+        0.730122,
+        0.540345,
+        0.471857,
+        0.499653,
+        0.481074,
+        0.407895,
+        0.358152,
+        0.321222,
+        0.290558
+      ],
+      "sha256Before": "7dfe59c83af1671a9db311155815fe673c37eb47be6fa5a8a57aaf56486dcc8a",
+      "sha256After": "74ab25a7745f7c1e4b39b98f4532453b1cdd79016069f376cd2c9e1b07017414",
+      "rawLUFS": [
+        -21.28,
+        -26.02
+      ],
+      "listeningLUFS": [
+        -21.98,
+        -22.01
+      ],
+      "pretrained": {
+        "r": 0.9708,
+        "RMSE_dB": 1.43,
+        "fullScaleFraction": 0.0,
+        "rawMean": -0.015957,
+        "rawFullScaleFraction": 0.0
+      },
+      "eigenscape": {
+        "r": 0.9692,
+        "RMSE_dB": 1.854,
+        "fullScaleFraction": 0.0,
+        "rawMean": -0.017187,
+        "rawFullScaleFraction": 0.0
+      }
+    },
+    {
+      "scene": "forest",
+      "referenceId": "musicbox",
+      "referenceVA": [
+        0.475,
+        -0.4
+      ],
+      "requestedVA": [
+        0.42,
+        -0.4
+      ],
+      "seed": 271828,
+      "steps": 35,
+      "prompt": "A field recording in woodland. Birds call in the distance and leaves rustle in the breeze.",
+      "envelope": [
+        0.271113,
+        0.513868,
+        0.490373,
+        0.440713,
+        0.393474,
+        0.344559,
+        0.292065,
+        0.268442,
+        0.239399,
+        0.207955,
+        0.634547,
+        0.683194,
+        0.60419,
+        0.849585,
+        1.0,
+        0.904133,
+        0.730122,
+        0.540345,
+        0.471857,
+        0.499653,
+        0.481074,
+        0.407895,
+        0.358152,
+        0.321222,
+        0.290558
+      ],
+      "sha256Before": "ac577449c3eacb5f97c3e9f702f27aa12b9aaa655a732dddd5897de1df04d700",
+      "sha256After": "033e942b72fee9c6034d972b7b4f3e4b324ac7cbb65384e3ac67d980c2e94cd9",
+      "rawLUFS": [
+        -33.35,
+        -34.5
+      ],
+      "listeningLUFS": [
+        -21.98,
+        -22.0
+      ],
+      "pretrained": {
+        "r": 0.6725,
+        "RMSE_dB": 2.749,
+        "fullScaleFraction": 0.0,
+        "rawMean": -0.088749,
+        "rawFullScaleFraction": 0.0
+      },
+      "eigenscape": {
+        "r": 0.4952,
+        "RMSE_dB": 3.158,
+        "fullScaleFraction": 0.0,
+        "rawMean": -0.076955,
+        "rawFullScaleFraction": 0.0
+      }
+    },
+    {
+      "scene": "street",
+      "referenceId": "musicbox",
+      "referenceVA": [
+        0.475,
+        -0.4
+      ],
+      "requestedVA": [
+        0.42,
+        -0.4
+      ],
+      "seed": 271828,
+      "steps": 35,
+      "prompt": "A field recording on a busy city street. Road traffic and passing vehicles fill the background.",
+      "envelope": [
+        0.271113,
+        0.513868,
+        0.490373,
+        0.440713,
+        0.393474,
+        0.344559,
+        0.292065,
+        0.268442,
+        0.239399,
+        0.207955,
+        0.634547,
+        0.683194,
+        0.60419,
+        0.849585,
+        1.0,
+        0.904133,
+        0.730122,
+        0.540345,
+        0.471857,
+        0.499653,
+        0.481074,
+        0.407895,
+        0.358152,
+        0.321222,
+        0.290558
+      ],
+      "sha256Before": "20dd3ad1012079ce91d8ee0b97cdce6407780da47cf6ec90f8b77e71aa0f999c",
+      "sha256After": "1c27afdb9da25843c3602330c098a021daf51786144231a94177217320a2292a",
+      "rawLUFS": [
+        -23.69,
+        -21.4
+      ],
+      "listeningLUFS": [
+        -22.0,
+        -22.0
+      ],
+      "pretrained": {
+        "r": 0.8231,
+        "RMSE_dB": 2.181,
+        "fullScaleFraction": 0.0,
+        "rawMean": -0.100869,
+        "rawFullScaleFraction": 0.0
+      },
+      "eigenscape": {
+        "r": 0.897,
+        "RMSE_dB": 1.613,
+        "fullScaleFraction": 0.0,
+        "rawMean": -0.082968,
+        "rawFullScaleFraction": 0.0
+      }
+    },
+    {
+      "scene": "station",
+      "referenceId": "musicbox",
+      "referenceVA": [
+        0.475,
+        -0.4
+      ],
+      "requestedVA": [
+        0.42,
+        -0.4
+      ],
+      "seed": 271828,
+      "steps": 35,
+      "prompt": "A field recording at a railway station. Trains and platform activity can be heard.",
+      "envelope": [
+        0.271113,
+        0.513868,
+        0.490373,
+        0.440713,
+        0.393474,
+        0.344559,
+        0.292065,
+        0.268442,
+        0.239399,
+        0.207955,
+        0.634547,
+        0.683194,
+        0.60419,
+        0.849585,
+        1.0,
+        0.904133,
+        0.730122,
+        0.540345,
+        0.471857,
+        0.499653,
+        0.481074,
+        0.407895,
+        0.358152,
+        0.321222,
+        0.290558
+      ],
+      "sha256Before": "ceeef1afb7d198081f1b20f092f9c9b34c5920142c4cc401fc8543d0c7ae3c7b",
+      "sha256After": "1af5dc2868439297d24737a191c9209ea976a77f4a0788e736f0018d38ce299b",
+      "rawLUFS": [
+        -18.59,
+        -22.91
+      ],
+      "listeningLUFS": [
+        -22.0,
+        -21.99
+      ],
+      "pretrained": {
+        "r": 0.9773,
+        "RMSE_dB": 1.18,
+        "fullScaleFraction": 0.0,
+        "rawMean": -0.149524,
+        "rawFullScaleFraction": 8e-06
+      },
+      "eigenscape": {
+        "r": 0.9816,
+        "RMSE_dB": 1.516,
+        "fullScaleFraction": 0.0,
+        "rawMean": -0.087258,
+        "rawFullScaleFraction": 0.0
+      }
+    }
+  ]
+}

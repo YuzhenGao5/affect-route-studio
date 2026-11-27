@@ -1,0 +1,5 @@
+# YAMNet candidate scorer
+
+YAMNet is copyright The TensorFlow Authors and is distributed under the bundled Apache 2.0 license. This release bundles an ONNX conversion of Google's Keras weights with the original front end represented inside the graph. Arnold Tse published the conversion. The conversion repository reports checking probabilities against the TensorFlow model. [Original model](https://github.com/tensorflow/models/tree/master/research/audioset/yamnet) · [ONNX release and provenance](https://huggingface.co/arnoldatse/volutora-sound-models/tree/12b86f024448c27891ea76a0cd52532f7b4a69f2) · [License](LICENSE.txt)
+
+The graph accepts a batch of mono 15,600-sample 16 kHz waveforms and predicts 521 AudioSet tag scores. The class order comes from the Google YAMNet release. SHA-256 checks for both files are in the scorer. [Original vocabulary](https://github.com/tensorflow/models/blob/dfffd623b6be8d1d9744b8e261fbac370d17c46d/research/audioset/yamnet/yamnet_class_map.csv) · [Scorer](../solo_rank.py)

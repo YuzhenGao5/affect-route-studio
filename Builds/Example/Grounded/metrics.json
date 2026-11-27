@@ -1,0 +1,593 @@
+{
+  "audioRate": 16000,
+  "routeSeconds": 11,
+  "pairSecondRouteAtSeconds": 11.7,
+  "protocol": {
+    "endpointIntervalsSeconds": [
+      [
+        0.5,
+        2.5
+      ],
+      [
+        8.5,
+        10.5
+      ]
+    ],
+    "bodyIntervalSeconds": [
+      0.75,
+      10.25
+    ],
+    "midpointIntervalSeconds": [
+      5,
+      6
+    ],
+    "highband": "4–7.6 kHz Welch power relative to 30 Hz–7.6 kHz, dB, 1024-sample Hann windows",
+    "pairLevel": "Constant gain per full track, matched integrated LUFS; true peak <= -1 dBTP."
+  },
+  "scenes": {
+    "coast": {
+      "routes": {
+        "old_down": {
+          "endMinusStartRmsDb": 0.488,
+          "bodyRelativeHighbandDb": -13.22,
+          "endMinusStartRelativeHighbandDb": -0.236,
+          "sha256": {
+            "soundscape": "a01396bf3fea9282effeb61a2183a304074884aca3435b40c95a8a2c119aa5bc",
+            "haptic": "bb06387342c75797a0cc8534ca8a04022ef9107b865e7751e561c9d506040897"
+          },
+          "references": [
+            "firealarm",
+            "cat",
+            "musicbox"
+          ]
+        },
+        "old_up": {
+          "endMinusStartRmsDb": -1.057,
+          "bodyRelativeHighbandDb": -12.196,
+          "endMinusStartRelativeHighbandDb": 0.516,
+          "sha256": {
+            "soundscape": "2c479568bc7fe799b0c273762fbf7bdb019459a596b8aad780d5b15d67a11a5c",
+            "haptic": "82b0fb4e812a60a7c0b9e461ff0cbc25c535329bfc4d636ea3647b96ed845fae"
+          },
+          "references": [
+            "musicbox",
+            "cat",
+            "firealarm"
+          ]
+        },
+        "new_down": {
+          "endMinusStartRmsDb": -12.345,
+          "bodyRelativeHighbandDb": -28.758,
+          "endMinusStartRelativeHighbandDb": -4.744,
+          "sha256": {
+            "soundscape": "5da2d8673b56ffdcc7b05248dc7d25345be8a2cf772885b602d65c4567166621",
+            "haptic": "14c7a3e8ac7f833a199a6c7df42c18e8ba88c8af4d9afca9248a0c128c9c7661"
+          },
+          "references": [
+            "firealarm",
+            "cat",
+            "musicbox"
+          ],
+          "recordingSources": [
+            "Beach-02.flac",
+            "Beach-03.flac",
+            "Beach-05.flac",
+            "Beach-06.flac"
+          ],
+          "groundedReferences": [
+            "firealarm",
+            "car",
+            "lion",
+            "wolf",
+            "cat",
+            "seal",
+            "duck",
+            "frog",
+            "cricket",
+            "musicbox"
+          ]
+        },
+        "new_up": {
+          "endMinusStartRmsDb": 12.834,
+          "bodyRelativeHighbandDb": -28.388,
+          "endMinusStartRelativeHighbandDb": 3.698,
+          "sha256": {
+            "soundscape": "1a09883696bf4f9a9c5f6ff1f2b46fd82190f7e9d8ab5139646797397da52c15",
+            "haptic": "19812095eef2a218b6bb27106afa78c58afb3c7e7afbf6de26f766b44f2ab402"
+          },
+          "references": [
+            "musicbox",
+            "cat",
+            "firealarm"
+          ],
+          "recordingSources": [
+            "Beach-02.flac",
+            "Beach-03.flac",
+            "Beach-05.flac",
+            "Beach-06.flac"
+          ],
+          "groundedReferences": [
+            "musicbox",
+            "cricket",
+            "frog",
+            "duck",
+            "seal",
+            "cat",
+            "wolf",
+            "lion",
+            "car",
+            "firealarm"
+          ]
+        }
+      },
+      "comparisons": {
+        "old-down_vs_new-down": {
+          "rawLUFS": [
+            -20.32,
+            -20.26
+          ],
+          "listeningLUFS": [
+            -22.0,
+            -22.01
+          ],
+          "sha256": "9aef6c56694ff21ff358edae098fdc841d723320d5a07242139497328b5c019b"
+        },
+        "new-down_vs_new-up": {
+          "rawLUFS": [
+            -20.26,
+            -17.99
+          ],
+          "listeningLUFS": [
+            -22.01,
+            -22.0
+          ],
+          "sha256": "2d0d2d7e153d61abe02340a14b1fea8625b43baf18afb350bb46a1fb4379da39"
+        }
+      },
+      "directionAgreement": {
+        "old": {
+          "midpointEqualPcmSamples": 16000,
+          "midpointSamples": 16000
+        },
+        "new": {
+          "midpointEqualPcmSamples": 17,
+          "midpointSamples": 16000
+        }
+      },
+      "downStart": {
+        "x": -0.3499999940395355,
+        "y": 0.7200000286102295
+      },
+      "downEnd": {
+        "x": 0.41999998688697815,
+        "y": -0.6499999761581421
+      },
+      "seed": 271828,
+      "recordingBankSha256": "db95966dc61fd806b33faffed1d46a3d97a5dab8510c2cfa113e88868e7ec33f",
+      "adapterSha256": "e20be5fb565464eb63f699256fabcb7eb3f35ab0c0dcfeee516993cae344b79c"
+    },
+    "forest": {
+      "routes": {
+        "old_down": {
+          "endMinusStartRmsDb": -0.84,
+          "bodyRelativeHighbandDb": -14.364,
+          "endMinusStartRelativeHighbandDb": -7.359,
+          "sha256": {
+            "soundscape": "7696966647dd084bd5d0b515c2255b2502421dc8b07a878d9cb70b3e5e0930b2",
+            "haptic": "f979ea06bf7da86e16d5a1de92c7157127d5fc12ac1e1bee92535dd6761d123b"
+          },
+          "references": [
+            "firealarm",
+            "cat",
+            "musicbox"
+          ]
+        },
+        "old_up": {
+          "endMinusStartRmsDb": -1.497,
+          "bodyRelativeHighbandDb": -13.974,
+          "endMinusStartRelativeHighbandDb": -4.526,
+          "sha256": {
+            "soundscape": "7b5b227acee4c61b9bac3e50901fadf92e3ce4abada428ed65ee5daf27c277c9",
+            "haptic": "199e96b5b6d560d2bc92a62756fc00bf799aabcd512d4727a80172695fa214df"
+          },
+          "references": [
+            "musicbox",
+            "cat",
+            "firealarm"
+          ]
+        },
+        "new_down": {
+          "endMinusStartRmsDb": -8.573,
+          "bodyRelativeHighbandDb": -11.649,
+          "endMinusStartRelativeHighbandDb": -9.195,
+          "sha256": {
+            "soundscape": "278e0cfa73feaef83dbddb694916a53ea7db4cf8b685c4f8764923e055ea6cd5",
+            "haptic": "04c9f9e7555ca6bd709ae3f63a618ff216bea190e4b595c4dd6d821ee6e98441"
+          },
+          "references": [
+            "firealarm",
+            "cat",
+            "musicbox"
+          ],
+          "recordingSources": [
+            "Woodland-02.flac",
+            "Woodland-03.flac",
+            "Woodland-05.flac",
+            "Woodland-06.flac"
+          ],
+          "groundedReferences": [
+            "firealarm",
+            "car",
+            "lion",
+            "wolf",
+            "cat",
+            "seal",
+            "duck",
+            "frog",
+            "cricket",
+            "musicbox"
+          ]
+        },
+        "new_up": {
+          "endMinusStartRmsDb": 12.151,
+          "bodyRelativeHighbandDb": -11.601,
+          "endMinusStartRelativeHighbandDb": 14.958,
+          "sha256": {
+            "soundscape": "efbc2d59a7a64bb7a70f27a2b8e22ce4d258ae202698f73384d03b996e7bc7e8",
+            "haptic": "cd8fc55bff89fbbc686e36f0ff725b5d8f5fdb30b52c3a320904643eef0b4621"
+          },
+          "references": [
+            "musicbox",
+            "cat",
+            "firealarm"
+          ],
+          "recordingSources": [
+            "Woodland-02.flac",
+            "Woodland-03.flac",
+            "Woodland-05.flac",
+            "Woodland-06.flac"
+          ],
+          "groundedReferences": [
+            "musicbox",
+            "cricket",
+            "frog",
+            "duck",
+            "seal",
+            "cat",
+            "wolf",
+            "lion",
+            "car",
+            "firealarm"
+          ]
+        }
+      },
+      "comparisons": {
+        "old-down_vs_new-down": {
+          "rawLUFS": [
+            -24.7,
+            -21.19
+          ],
+          "listeningLUFS": [
+            -22.0,
+            -22.0
+          ],
+          "sha256": "c95b2a7ee42687522c7064cde029714d26682d2b98ef66ef20d19e8675b2dada"
+        },
+        "new-down_vs_new-up": {
+          "rawLUFS": [
+            -21.19,
+            -16.53
+          ],
+          "listeningLUFS": [
+            -22.0,
+            -22.01
+          ],
+          "sha256": "51dd429e3df3b8289e59904e33e0e0835967ae1e606cdee85a94ba9eada83a73"
+        }
+      },
+      "directionAgreement": {
+        "old": {
+          "midpointEqualPcmSamples": 16000,
+          "midpointSamples": 16000
+        },
+        "new": {
+          "midpointEqualPcmSamples": 36,
+          "midpointSamples": 16000
+        }
+      },
+      "downStart": {
+        "x": -0.3499999940395355,
+        "y": 0.7200000286102295
+      },
+      "downEnd": {
+        "x": 0.41999998688697815,
+        "y": -0.6499999761581421
+      },
+      "seed": 271828,
+      "recordingBankSha256": "db95966dc61fd806b33faffed1d46a3d97a5dab8510c2cfa113e88868e7ec33f",
+      "adapterSha256": "e20be5fb565464eb63f699256fabcb7eb3f35ab0c0dcfeee516993cae344b79c"
+    },
+    "street": {
+      "routes": {
+        "old_down": {
+          "endMinusStartRmsDb": 2.042,
+          "bodyRelativeHighbandDb": -23.349,
+          "endMinusStartRelativeHighbandDb": -5.872,
+          "sha256": {
+            "soundscape": "791861b7572a25404393299c66a0c5bea791218230788c0ee7b2ebdfef81bd72",
+            "haptic": "6d38b6e7cf13edbde74a08211d9be66750d0523b07ebe75c1d26d941f96dac9e"
+          },
+          "references": [
+            "firealarm",
+            "cat",
+            "musicbox"
+          ]
+        },
+        "old_up": {
+          "endMinusStartRmsDb": 1.964,
+          "bodyRelativeHighbandDb": -22.418,
+          "endMinusStartRelativeHighbandDb": -8.581,
+          "sha256": {
+            "soundscape": "876847b4b4606f9b32623d1d952a9dc826cbf46a1e065ee8f6cc625e5b1ca2f3",
+            "haptic": "3a5b2a33b86a00e806f88292ab16a9dce191228b6268704f213102f744697fd5"
+          },
+          "references": [
+            "musicbox",
+            "cat",
+            "firealarm"
+          ]
+        },
+        "new_down": {
+          "endMinusStartRmsDb": -13.648,
+          "bodyRelativeHighbandDb": -27.718,
+          "endMinusStartRelativeHighbandDb": -1.042,
+          "sha256": {
+            "soundscape": "e07aef9a1a9d07e5f0ea02ed542de21ff65d62d0ea34c721422135e505f700cd",
+            "haptic": "a7f3ac82d0870557fd75b3af0087e5b57cfbbb97403574f3aebc2b9c7d025474"
+          },
+          "references": [
+            "firealarm",
+            "cat",
+            "musicbox"
+          ],
+          "recordingSources": [
+            "BusyStreet-05.flac",
+            "BusyStreet-03.flac",
+            "BusyStreet-02.flac",
+            "BusyStreet-06.flac"
+          ],
+          "groundedReferences": [
+            "firealarm",
+            "car",
+            "lion",
+            "wolf",
+            "cat",
+            "seal",
+            "duck",
+            "frog",
+            "cricket",
+            "musicbox"
+          ]
+        },
+        "new_up": {
+          "endMinusStartRmsDb": 8.636,
+          "bodyRelativeHighbandDb": -23.523,
+          "endMinusStartRelativeHighbandDb": 7.139,
+          "sha256": {
+            "soundscape": "58aa692c866ab8be4d5757e868998f89c2906a9c14e86f467c8fc94c9b1789fb",
+            "haptic": "3e837adaa05193ffbc8e0ac2995e9e36bb80828574cf83923bc76c9951199075"
+          },
+          "references": [
+            "musicbox",
+            "cat",
+            "firealarm"
+          ],
+          "recordingSources": [
+            "BusyStreet-05.flac",
+            "BusyStreet-03.flac",
+            "BusyStreet-02.flac",
+            "BusyStreet-06.flac"
+          ],
+          "groundedReferences": [
+            "musicbox",
+            "cricket",
+            "frog",
+            "duck",
+            "seal",
+            "cat",
+            "wolf",
+            "lion",
+            "car",
+            "firealarm"
+          ]
+        }
+      },
+      "comparisons": {
+        "old-down_vs_new-down": {
+          "rawLUFS": [
+            -19.04,
+            -21.07
+          ],
+          "listeningLUFS": [
+            -22.0,
+            -22.01
+          ],
+          "sha256": "97873d9b883c73d1288b835a7e72ceec1b13022f901f4467cc70286bdf0ead48"
+        },
+        "new-down_vs_new-up": {
+          "rawLUFS": [
+            -21.07,
+            -22.25
+          ],
+          "listeningLUFS": [
+            -22.01,
+            -22.01
+          ],
+          "sha256": "e9f0ef3035d961adafd2cf0921f1bb4ffd010e15cec414b9ecc6c2d518fb8469"
+        }
+      },
+      "directionAgreement": {
+        "old": {
+          "midpointEqualPcmSamples": 16000,
+          "midpointSamples": 16000
+        },
+        "new": {
+          "midpointEqualPcmSamples": 34,
+          "midpointSamples": 16000
+        }
+      },
+      "downStart": {
+        "x": -0.3499999940395355,
+        "y": 0.7200000286102295
+      },
+      "downEnd": {
+        "x": 0.41999998688697815,
+        "y": -0.6499999761581421
+      },
+      "seed": 271828,
+      "recordingBankSha256": "db95966dc61fd806b33faffed1d46a3d97a5dab8510c2cfa113e88868e7ec33f",
+      "adapterSha256": "e20be5fb565464eb63f699256fabcb7eb3f35ab0c0dcfeee516993cae344b79c"
+    },
+    "station": {
+      "routes": {
+        "old_down": {
+          "endMinusStartRmsDb": 0.752,
+          "bodyRelativeHighbandDb": -16.836,
+          "endMinusStartRelativeHighbandDb": -4.537,
+          "sha256": {
+            "soundscape": "6a9dc6c1e30538cc5523772e2dae5c2d5fe612a1b1927fe171097acf20b04fd4",
+            "haptic": "ce4e5284bead7c216aad87129a6867d18943bb4cf9bdb200a2f0985b3af1bb83"
+          },
+          "references": [
+            "firealarm",
+            "cat",
+            "musicbox"
+          ]
+        },
+        "old_up": {
+          "endMinusStartRmsDb": -0.094,
+          "bodyRelativeHighbandDb": -16.229,
+          "endMinusStartRelativeHighbandDb": -5.6,
+          "sha256": {
+            "soundscape": "087dcf66001973b46c50f30cbb75476713a386c7daa82cbe7c935759fc6c110e",
+            "haptic": "34df1f073ed34e83f958a0b9e7774bf3e52e138933290b4f59a4d56d78999646"
+          },
+          "references": [
+            "musicbox",
+            "cat",
+            "firealarm"
+          ]
+        },
+        "new_down": {
+          "endMinusStartRmsDb": -10.906,
+          "bodyRelativeHighbandDb": -30.214,
+          "endMinusStartRelativeHighbandDb": -1.372,
+          "sha256": {
+            "soundscape": "a21e9ef1a0a2c45dafe1488a9dba0123867dda57f94d1495d8084e2f1c367ed6",
+            "haptic": "4e8529ca0e7edca895d32e3698a9a2b167670ffcb6f17fe442755b0a425c9fa2"
+          },
+          "references": [
+            "firealarm",
+            "cat",
+            "musicbox"
+          ],
+          "recordingSources": [
+            "TrainStation-05.flac",
+            "TrainStation-01.flac",
+            "TrainStation-02.flac",
+            "TrainStation-06.flac"
+          ],
+          "groundedReferences": [
+            "firealarm",
+            "car",
+            "lion",
+            "wolf",
+            "cat",
+            "seal",
+            "duck",
+            "frog",
+            "cricket",
+            "musicbox"
+          ]
+        },
+        "new_up": {
+          "endMinusStartRmsDb": 11.681,
+          "bodyRelativeHighbandDb": -29.966,
+          "endMinusStartRelativeHighbandDb": -0.51,
+          "sha256": {
+            "soundscape": "4a081ab7f2d495572dde961a195360e217548e1ec82e68a6f0eacdab7cdd5e86",
+            "haptic": "4258e02090bd751d026f0f5c7143253b563b8ce88e98bfbf0d0adb3105cb96ff"
+          },
+          "references": [
+            "musicbox",
+            "cat",
+            "firealarm"
+          ],
+          "recordingSources": [
+            "TrainStation-05.flac",
+            "TrainStation-01.flac",
+            "TrainStation-02.flac",
+            "TrainStation-06.flac"
+          ],
+          "groundedReferences": [
+            "musicbox",
+            "cricket",
+            "frog",
+            "duck",
+            "seal",
+            "cat",
+            "wolf",
+            "lion",
+            "car",
+            "firealarm"
+          ]
+        }
+      },
+      "comparisons": {
+        "old-down_vs_new-down": {
+          "rawLUFS": [
+            -18.91,
+            -22.19
+          ],
+          "listeningLUFS": [
+            -22.75,
+            -22.74
+          ],
+          "sha256": "bc63cc7265ef444b921192d4527b07ed3e704277d096b3815ce4e907dafe1f57"
+        },
+        "new-down_vs_new-up": {
+          "rawLUFS": [
+            -22.19,
+            -21.2
+          ],
+          "listeningLUFS": [
+            -22.74,
+            -22.76
+          ],
+          "sha256": "61bbe537308b5d2e8257179ee4ecbb20b280fec7c1b3e776b470914fe031a9b4"
+        }
+      },
+      "directionAgreement": {
+        "old": {
+          "midpointEqualPcmSamples": 16000,
+          "midpointSamples": 16000
+        },
+        "new": {
+          "midpointEqualPcmSamples": 34,
+          "midpointSamples": 16000
+        }
+      },
+      "downStart": {
+        "x": -0.3499999940395355,
+        "y": 0.7200000286102295
+      },
+      "downEnd": {
+        "x": 0.41999998688697815,
+        "y": -0.6499999761581421
+      },
+      "seed": 271828,
+      "recordingBankSha256": "db95966dc61fd806b33faffed1d46a3d97a5dab8510c2cfa113e88868e7ec33f",
+      "adapterSha256": "e20be5fb565464eb63f699256fabcb7eb3f35ab0c0dcfeee516993cae344b79c"
+    }
+  }
+}

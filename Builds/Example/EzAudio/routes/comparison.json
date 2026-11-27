@@ -1,0 +1,614 @@
+{
+  "adapterSHA256": "e20be5fb565464eb63f699256fabcb7eb3f35ab0c0dcfeee516993cae344b79c",
+  "secondVersionAt": 11.7,
+  "pairs": [
+    {
+      "scene": "coast",
+      "direction": "down",
+      "start": {
+        "x": -0.3499999940395355,
+        "y": 0.7200000286102295
+      },
+      "end": {
+        "x": 0.41999998688697815,
+        "y": -0.6499999761581421
+      },
+      "windows": [
+        {
+          "startSeconds": 0.0,
+          "targetTimeSeconds": 0.0,
+          "target": {
+            "x": -0.3499999940395355,
+            "y": 0.7200000286102295
+          },
+          "referenceId": "firealarm",
+          "referenceVA": {
+            "x": -0.4025000035762787,
+            "y": 0.44749999046325684
+          },
+          "soundSeed": 1930356246
+        },
+        {
+          "startSeconds": 3.0,
+          "targetTimeSeconds": 5.5,
+          "target": {
+            "x": 0.034999996423721313,
+            "y": 0.0350000262260437
+          },
+          "referenceId": "cat",
+          "referenceVA": {
+            "x": 0.054999999701976776,
+            "y": 0.05000000074505806
+          },
+          "soundSeed": -1789989393
+        },
+        {
+          "startSeconds": 6.0,
+          "targetTimeSeconds": 11.0,
+          "target": {
+            "x": 0.41999998688697815,
+            "y": -0.6499999761581421
+          },
+          "referenceId": "musicbox",
+          "referenceVA": {
+            "x": 0.4749999940395355,
+            "y": -0.4000000059604645
+          },
+          "soundSeed": -1730885971
+        }
+      ],
+      "seconds": 11,
+      "seed": 271828,
+      "rawLUFS": [
+        -16.22,
+        -20.32
+      ],
+      "listeningLUFS": [
+        -22.0,
+        -22.0
+      ],
+      "sha256": [
+        {
+          "soundscape": "a5977f69b79ea9fdff9a65c03ee523654c836857a5acca61baa09c4fee21eebf",
+          "haptic": "90e9cded2eca548ee409edc8990235fa17573b3fd3296600ff233d01cb04e7cb"
+        },
+        {
+          "soundscape": "a01396bf3fea9282effeb61a2183a304074884aca3435b40c95a8a2c119aa5bc",
+          "haptic": "bb06387342c75797a0cc8534ca8a04022ef9107b865e7751e561c9d506040897"
+        }
+      ]
+    },
+    {
+      "scene": "coast",
+      "direction": "up",
+      "start": {
+        "x": 0.41999998688697815,
+        "y": -0.6499999761581421
+      },
+      "end": {
+        "x": -0.3499999940395355,
+        "y": 0.7200000286102295
+      },
+      "windows": [
+        {
+          "startSeconds": 0.0,
+          "targetTimeSeconds": 0.0,
+          "target": {
+            "x": 0.41999998688697815,
+            "y": -0.6499999761581421
+          },
+          "referenceId": "musicbox",
+          "referenceVA": {
+            "x": 0.4749999940395355,
+            "y": -0.4000000059604645
+          },
+          "soundSeed": 1930356246
+        },
+        {
+          "startSeconds": 3.0,
+          "targetTimeSeconds": 5.5,
+          "target": {
+            "x": 0.034999996423721313,
+            "y": 0.0350000262260437
+          },
+          "referenceId": "cat",
+          "referenceVA": {
+            "x": 0.054999999701976776,
+            "y": 0.05000000074505806
+          },
+          "soundSeed": -1789989393
+        },
+        {
+          "startSeconds": 6.0,
+          "targetTimeSeconds": 11.0,
+          "target": {
+            "x": -0.3499999940395355,
+            "y": 0.7200000286102295
+          },
+          "referenceId": "firealarm",
+          "referenceVA": {
+            "x": -0.4025000035762787,
+            "y": 0.44749999046325684
+          },
+          "soundSeed": -1730885971
+        }
+      ],
+      "seconds": 11,
+      "seed": 271828,
+      "rawLUFS": [
+        -16.91,
+        -21.5
+      ],
+      "listeningLUFS": [
+        -22.0,
+        -22.0
+      ],
+      "sha256": [
+        {
+          "soundscape": "306bdf81ec2d75e1f99ac03d4a61bee2aa858f9b4d8e49f2bdc3ce8dca362244",
+          "haptic": "5dfd7ab9aba3c6272d47968083c6a973e45a399289f99fe7cc8bafeaf49ef4d6"
+        },
+        {
+          "soundscape": "2c479568bc7fe799b0c273762fbf7bdb019459a596b8aad780d5b15d67a11a5c",
+          "haptic": "82b0fb4e812a60a7c0b9e461ff0cbc25c535329bfc4d636ea3647b96ed845fae"
+        }
+      ]
+    },
+    {
+      "scene": "forest",
+      "direction": "down",
+      "start": {
+        "x": -0.3499999940395355,
+        "y": 0.7200000286102295
+      },
+      "end": {
+        "x": 0.41999998688697815,
+        "y": -0.6499999761581421
+      },
+      "windows": [
+        {
+          "startSeconds": 0.0,
+          "targetTimeSeconds": 0.0,
+          "target": {
+            "x": -0.3499999940395355,
+            "y": 0.7200000286102295
+          },
+          "referenceId": "firealarm",
+          "referenceVA": {
+            "x": -0.4025000035762787,
+            "y": 0.44749999046325684
+          },
+          "soundSeed": 1930356246
+        },
+        {
+          "startSeconds": 3.0,
+          "targetTimeSeconds": 5.5,
+          "target": {
+            "x": 0.034999996423721313,
+            "y": 0.0350000262260437
+          },
+          "referenceId": "cat",
+          "referenceVA": {
+            "x": 0.054999999701976776,
+            "y": 0.05000000074505806
+          },
+          "soundSeed": -1789989393
+        },
+        {
+          "startSeconds": 6.0,
+          "targetTimeSeconds": 11.0,
+          "target": {
+            "x": 0.41999998688697815,
+            "y": -0.6499999761581421
+          },
+          "referenceId": "musicbox",
+          "referenceVA": {
+            "x": 0.4749999940395355,
+            "y": -0.4000000059604645
+          },
+          "soundSeed": -1730885971
+        }
+      ],
+      "seconds": 11,
+      "seed": 271828,
+      "rawLUFS": [
+        -16.7,
+        -24.7
+      ],
+      "listeningLUFS": [
+        -22.0,
+        -22.0
+      ],
+      "sha256": [
+        {
+          "soundscape": "1eb8686d333c0a8283590bd43cba642be8d8c85c24a14f26bb36e2117f69da26",
+          "haptic": "62e3623d59ce795d569609c681d622bb6b8928a7ff939a5999d31400647732ef"
+        },
+        {
+          "soundscape": "7696966647dd084bd5d0b515c2255b2502421dc8b07a878d9cb70b3e5e0930b2",
+          "haptic": "f979ea06bf7da86e16d5a1de92c7157127d5fc12ac1e1bee92535dd6761d123b"
+        }
+      ]
+    },
+    {
+      "scene": "forest",
+      "direction": "up",
+      "start": {
+        "x": 0.41999998688697815,
+        "y": -0.6499999761581421
+      },
+      "end": {
+        "x": -0.3499999940395355,
+        "y": 0.7200000286102295
+      },
+      "windows": [
+        {
+          "startSeconds": 0.0,
+          "targetTimeSeconds": 0.0,
+          "target": {
+            "x": 0.41999998688697815,
+            "y": -0.6499999761581421
+          },
+          "referenceId": "musicbox",
+          "referenceVA": {
+            "x": 0.4749999940395355,
+            "y": -0.4000000059604645
+          },
+          "soundSeed": 1930356246
+        },
+        {
+          "startSeconds": 3.0,
+          "targetTimeSeconds": 5.5,
+          "target": {
+            "x": 0.034999996423721313,
+            "y": 0.0350000262260437
+          },
+          "referenceId": "cat",
+          "referenceVA": {
+            "x": 0.054999999701976776,
+            "y": 0.05000000074505806
+          },
+          "soundSeed": -1789989393
+        },
+        {
+          "startSeconds": 6.0,
+          "targetTimeSeconds": 11.0,
+          "target": {
+            "x": -0.3499999940395355,
+            "y": 0.7200000286102295
+          },
+          "referenceId": "firealarm",
+          "referenceVA": {
+            "x": -0.4025000035762787,
+            "y": 0.44749999046325684
+          },
+          "soundSeed": -1730885971
+        }
+      ],
+      "seconds": 11,
+      "seed": 271828,
+      "rawLUFS": [
+        -16.34,
+        -26.01
+      ],
+      "listeningLUFS": [
+        -22.01,
+        -22.0
+      ],
+      "sha256": [
+        {
+          "soundscape": "81ce257d645ec25ee493627839d306a87d8dc6ca420d5345df4ab320bd3179fa",
+          "haptic": "3fb960f42d81ee4e25996e8687d45253f3d4bf5707abf627cb990387348ceec5"
+        },
+        {
+          "soundscape": "7b5b227acee4c61b9bac3e50901fadf92e3ce4abada428ed65ee5daf27c277c9",
+          "haptic": "199e96b5b6d560d2bc92a62756fc00bf799aabcd512d4727a80172695fa214df"
+        }
+      ]
+    },
+    {
+      "scene": "street",
+      "direction": "down",
+      "start": {
+        "x": -0.3499999940395355,
+        "y": 0.7200000286102295
+      },
+      "end": {
+        "x": 0.41999998688697815,
+        "y": -0.6499999761581421
+      },
+      "windows": [
+        {
+          "startSeconds": 0.0,
+          "targetTimeSeconds": 0.0,
+          "target": {
+            "x": -0.3499999940395355,
+            "y": 0.7200000286102295
+          },
+          "referenceId": "firealarm",
+          "referenceVA": {
+            "x": -0.4025000035762787,
+            "y": 0.44749999046325684
+          },
+          "soundSeed": 1930356246
+        },
+        {
+          "startSeconds": 3.0,
+          "targetTimeSeconds": 5.5,
+          "target": {
+            "x": 0.034999996423721313,
+            "y": 0.0350000262260437
+          },
+          "referenceId": "cat",
+          "referenceVA": {
+            "x": 0.054999999701976776,
+            "y": 0.05000000074505806
+          },
+          "soundSeed": -1789989393
+        },
+        {
+          "startSeconds": 6.0,
+          "targetTimeSeconds": 11.0,
+          "target": {
+            "x": 0.41999998688697815,
+            "y": -0.6499999761581421
+          },
+          "referenceId": "musicbox",
+          "referenceVA": {
+            "x": 0.4749999940395355,
+            "y": -0.4000000059604645
+          },
+          "soundSeed": -1730885971
+        }
+      ],
+      "seconds": 11,
+      "seed": 271828,
+      "rawLUFS": [
+        -17.76,
+        -19.04
+      ],
+      "listeningLUFS": [
+        -22.03,
+        -22.0
+      ],
+      "sha256": [
+        {
+          "soundscape": "cec554e626f1c40a7b6e5e221bcab55d3aae29cfec9c7fd0bcf1b6b0c97a3f8f",
+          "haptic": "0847d585b37660fa675c51cb11189732f0c9145195d326f72cf984406c7a901b"
+        },
+        {
+          "soundscape": "791861b7572a25404393299c66a0c5bea791218230788c0ee7b2ebdfef81bd72",
+          "haptic": "6d38b6e7cf13edbde74a08211d9be66750d0523b07ebe75c1d26d941f96dac9e"
+        }
+      ]
+    },
+    {
+      "scene": "street",
+      "direction": "up",
+      "start": {
+        "x": 0.41999998688697815,
+        "y": -0.6499999761581421
+      },
+      "end": {
+        "x": -0.3499999940395355,
+        "y": 0.7200000286102295
+      },
+      "windows": [
+        {
+          "startSeconds": 0.0,
+          "targetTimeSeconds": 0.0,
+          "target": {
+            "x": 0.41999998688697815,
+            "y": -0.6499999761581421
+          },
+          "referenceId": "musicbox",
+          "referenceVA": {
+            "x": 0.4749999940395355,
+            "y": -0.4000000059604645
+          },
+          "soundSeed": 1930356246
+        },
+        {
+          "startSeconds": 3.0,
+          "targetTimeSeconds": 5.5,
+          "target": {
+            "x": 0.034999996423721313,
+            "y": 0.0350000262260437
+          },
+          "referenceId": "cat",
+          "referenceVA": {
+            "x": 0.054999999701976776,
+            "y": 0.05000000074505806
+          },
+          "soundSeed": -1789989393
+        },
+        {
+          "startSeconds": 6.0,
+          "targetTimeSeconds": 11.0,
+          "target": {
+            "x": -0.3499999940395355,
+            "y": 0.7200000286102295
+          },
+          "referenceId": "firealarm",
+          "referenceVA": {
+            "x": -0.4025000035762787,
+            "y": 0.44749999046325684
+          },
+          "soundSeed": -1730885971
+        }
+      ],
+      "seconds": 11,
+      "seed": 271828,
+      "rawLUFS": [
+        -18.2,
+        -20.49
+      ],
+      "listeningLUFS": [
+        -22.0,
+        -22.01
+      ],
+      "sha256": [
+        {
+          "soundscape": "6d35ecbeb40f0bb033ac5d0fe50df596e50b2adeca0d54a76eb4f2c26c880dac",
+          "haptic": "3806f55be1b2d9deaebf1d455aa28164c55081400700003e66dcd4365bbdec3c"
+        },
+        {
+          "soundscape": "876847b4b4606f9b32623d1d952a9dc826cbf46a1e065ee8f6cc625e5b1ca2f3",
+          "haptic": "3a5b2a33b86a00e806f88292ab16a9dce191228b6268704f213102f744697fd5"
+        }
+      ]
+    },
+    {
+      "scene": "station",
+      "direction": "down",
+      "start": {
+        "x": -0.3499999940395355,
+        "y": 0.7200000286102295
+      },
+      "end": {
+        "x": 0.41999998688697815,
+        "y": -0.6499999761581421
+      },
+      "windows": [
+        {
+          "startSeconds": 0.0,
+          "targetTimeSeconds": 0.0,
+          "target": {
+            "x": -0.3499999940395355,
+            "y": 0.7200000286102295
+          },
+          "referenceId": "firealarm",
+          "referenceVA": {
+            "x": -0.4025000035762787,
+            "y": 0.44749999046325684
+          },
+          "soundSeed": 1930356246
+        },
+        {
+          "startSeconds": 3.0,
+          "targetTimeSeconds": 5.5,
+          "target": {
+            "x": 0.034999996423721313,
+            "y": 0.0350000262260437
+          },
+          "referenceId": "cat",
+          "referenceVA": {
+            "x": 0.054999999701976776,
+            "y": 0.05000000074505806
+          },
+          "soundSeed": -1789989393
+        },
+        {
+          "startSeconds": 6.0,
+          "targetTimeSeconds": 11.0,
+          "target": {
+            "x": 0.41999998688697815,
+            "y": -0.6499999761581421
+          },
+          "referenceId": "musicbox",
+          "referenceVA": {
+            "x": 0.4749999940395355,
+            "y": -0.4000000059604645
+          },
+          "soundSeed": -1730885971
+        }
+      ],
+      "seconds": 11,
+      "seed": 271828,
+      "rawLUFS": [
+        -16.55,
+        -18.91
+      ],
+      "listeningLUFS": [
+        -22.0,
+        -22.0
+      ],
+      "sha256": [
+        {
+          "soundscape": "a58c8e13a96ca0db712f34c05ea0d797bbf8774e20cdf3233c85444717bb1080",
+          "haptic": "8d65fec7560ff572f2f00e1f94eb855659eb580d83e65315f3a3eab34569f760"
+        },
+        {
+          "soundscape": "6a9dc6c1e30538cc5523772e2dae5c2d5fe612a1b1927fe171097acf20b04fd4",
+          "haptic": "ce4e5284bead7c216aad87129a6867d18943bb4cf9bdb200a2f0985b3af1bb83"
+        }
+      ]
+    },
+    {
+      "scene": "station",
+      "direction": "up",
+      "start": {
+        "x": 0.41999998688697815,
+        "y": -0.6499999761581421
+      },
+      "end": {
+        "x": -0.3499999940395355,
+        "y": 0.7200000286102295
+      },
+      "windows": [
+        {
+          "startSeconds": 0.0,
+          "targetTimeSeconds": 0.0,
+          "target": {
+            "x": 0.41999998688697815,
+            "y": -0.6499999761581421
+          },
+          "referenceId": "musicbox",
+          "referenceVA": {
+            "x": 0.4749999940395355,
+            "y": -0.4000000059604645
+          },
+          "soundSeed": 1930356246
+        },
+        {
+          "startSeconds": 3.0,
+          "targetTimeSeconds": 5.5,
+          "target": {
+            "x": 0.034999996423721313,
+            "y": 0.0350000262260437
+          },
+          "referenceId": "cat",
+          "referenceVA": {
+            "x": 0.054999999701976776,
+            "y": 0.05000000074505806
+          },
+          "soundSeed": -1789989393
+        },
+        {
+          "startSeconds": 6.0,
+          "targetTimeSeconds": 11.0,
+          "target": {
+            "x": -0.3499999940395355,
+            "y": 0.7200000286102295
+          },
+          "referenceId": "firealarm",
+          "referenceVA": {
+            "x": -0.4025000035762787,
+            "y": 0.44749999046325684
+          },
+          "soundSeed": -1730885971
+        }
+      ],
+      "seconds": 11,
+      "seed": 271828,
+      "rawLUFS": [
+        -16.87,
+        -19.71
+      ],
+      "listeningLUFS": [
+        -22.0,
+        -22.0
+      ],
+      "sha256": [
+        {
+          "soundscape": "04a346b4a65e44327d7f1fcdae1e5c455198e751c1edfc2a74e0d1f391caf2c8",
+          "haptic": "2b93be109e1e83be4d1a0392f3f70238867e79267018f5b582787cd517e74e6d"
+        },
+        {
+          "soundscape": "087dcf66001973b46c50f30cbb75476713a386c7daa82cbe7c935759fc6c110e",
+          "haptic": "34df1f073ed34e83f958a0b9e7774bf3e52e138933290b4f59a4d56d78999646"
+        }
+      ]
+    }
+  ]
+}

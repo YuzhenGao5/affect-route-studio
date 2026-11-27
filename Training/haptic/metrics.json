@@ -1,0 +1,44 @@
+{
+  "datasetDoi": "10.5523/bris.1vj7fcw8m7gzl2uo35fsb3l4zn",
+  "filesSHA256": {
+    "Stimuli/STIMULIpart1.mat": "75ef5930d6f4c17cb27d8eea663fb3836a28a0f8273cbec668b4d66930b05651",
+    "Participant%20Responses/Participant_Responses_Part1.mat": "d09d806d65d62cd0994aab7fc340a50c6dd91891450821dbe8693d1ef4ea3030"
+  },
+  "participants": 20,
+  "conditions": 42,
+  "usableRatings": 839,
+  "outOfWindowRatingsExcluded": 1,
+  "ridgeAlpha": 1,
+  "evaluation": {
+    "leaveOneStimulusOutGroupMean": {
+      "modelMAE": {
+        "valence": 0.079242,
+        "arousalProxy": 0.112945
+      },
+      "trainingMeanMAE": {
+        "valence": 0.181296,
+        "arousalProxy": 0.46567
+      }
+    },
+    "leaveOneParticipantOutIndividual": {
+      "modelMAE": {
+        "valence": 0.457569,
+        "arousalProxy": 0.315558
+      },
+      "trainingMeanMAE": {
+        "valence": 0.484369,
+        "arousalProxy": 0.573451
+      }
+    }
+  },
+  "candidateRanges": {
+    "valence": [
+      -0.474336,
+      0.32709
+    ],
+    "arousal": [
+      -0.824527,
+      1.0
+    ]
+  }
+}

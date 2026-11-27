@@ -1,0 +1,1390 @@
+{
+  "objective": "EzAudio-L conditioned latent v-prediction MSE",
+  "seed": 1627,
+  "data_source": "https://zenodo.org/records/2628463",
+  "dataset_manifest_sha256": "aaeaa95fa8038a59ae0abbfb336d162dece5a82f1aed8a4941bf6c3f14f1a8fa",
+  "locations": {
+    "train": 20,
+    "val": 4,
+    "test": 8
+  },
+  "examples": {
+    "train": 120,
+    "val": 24,
+    "test": 48
+  },
+  "window_seconds": 5,
+  "seen_train_examples": {
+    "coast": 30,
+    "street": 30,
+    "forest": 30,
+    "station": 30
+  },
+  "optimizer": "AdamW",
+  "batch_size": 1,
+  "learning_rate": 0.00035,
+  "planned_steps": 120,
+  "selection": "lowest validation MSE among learned checkpoints",
+  "selected_checkpoint": {
+    "step": 120,
+    "base": "EzAudio-L",
+    "dataset_sha256": "aaeaa95fa8038a59ae0abbfb336d162dece5a82f1aed8a4941bf6c3f14f1a8fa",
+    "trainable_parameters": 393216,
+    "validation_mse": 0.9217434177796046,
+    "seed": 1627
+  },
+  "checkpoint_sha256": "e20be5fb565464eb63f699256fabcb7eb3f35ab0c0dcfeee516993cae344b79c",
+  "baseline_validation": {
+    "mse": 0.9354127446810404,
+    "by_scene": {
+      "coast": 1.0513987839221954,
+      "street": 0.8546259800593058,
+      "station": 1.0188569923241932,
+      "forest": 0.8167692224184672
+    },
+    "windows": [
+      {
+        "scene": "coast",
+        "recording": "Beach-04.wav",
+        "start": 0,
+        "t": 83,
+        "seed": 21151,
+        "mse": 0.9146808981895447
+      },
+      {
+        "scene": "coast",
+        "recording": "Beach-04.wav",
+        "start": 5,
+        "t": 250,
+        "seed": 21152,
+        "mse": 0.9261517524719238
+      },
+      {
+        "scene": "coast",
+        "recording": "Beach-04.wav",
+        "start": 10,
+        "t": 417,
+        "seed": 21153,
+        "mse": 0.9455442428588867
+      },
+      {
+        "scene": "coast",
+        "recording": "Beach-04.wav",
+        "start": 15,
+        "t": 584,
+        "seed": 21154,
+        "mse": 1.0675846338272095
+      },
+      {
+        "scene": "coast",
+        "recording": "Beach-04.wav",
+        "start": 20,
+        "t": 751,
+        "seed": 21155,
+        "mse": 1.153528094291687
+      },
+      {
+        "scene": "coast",
+        "recording": "Beach-04.wav",
+        "start": 25,
+        "t": 918,
+        "seed": 21156,
+        "mse": 1.300903081893921
+      },
+      {
+        "scene": "street",
+        "recording": "BusyStreet-04.wav",
+        "start": 0,
+        "t": 83,
+        "seed": 21157,
+        "mse": 0.8973132371902466
+      },
+      {
+        "scene": "street",
+        "recording": "BusyStreet-04.wav",
+        "start": 5,
+        "t": 250,
+        "seed": 21158,
+        "mse": 0.808255136013031
+      },
+      {
+        "scene": "street",
+        "recording": "BusyStreet-04.wav",
+        "start": 10,
+        "t": 417,
+        "seed": 21159,
+        "mse": 0.8443608283996582
+      },
+      {
+        "scene": "street",
+        "recording": "BusyStreet-04.wav",
+        "start": 15,
+        "t": 584,
+        "seed": 21160,
+        "mse": 0.5532291531562805
+      },
+      {
+        "scene": "street",
+        "recording": "BusyStreet-04.wav",
+        "start": 20,
+        "t": 751,
+        "seed": 21161,
+        "mse": 0.9398708343505859
+      },
+      {
+        "scene": "street",
+        "recording": "BusyStreet-04.wav",
+        "start": 25,
+        "t": 918,
+        "seed": 21162,
+        "mse": 1.0847266912460327
+      },
+      {
+        "scene": "station",
+        "recording": "TrainStation-04.wav",
+        "start": 0,
+        "t": 83,
+        "seed": 21163,
+        "mse": 0.9292148351669312
+      },
+      {
+        "scene": "station",
+        "recording": "TrainStation-04.wav",
+        "start": 5,
+        "t": 250,
+        "seed": 21164,
+        "mse": 0.8939746618270874
+      },
+      {
+        "scene": "station",
+        "recording": "TrainStation-04.wav",
+        "start": 10,
+        "t": 417,
+        "seed": 21165,
+        "mse": 0.853624701499939
+      },
+      {
+        "scene": "station",
+        "recording": "TrainStation-04.wav",
+        "start": 15,
+        "t": 584,
+        "seed": 21166,
+        "mse": 0.9799342751502991
+      },
+      {
+        "scene": "station",
+        "recording": "TrainStation-04.wav",
+        "start": 20,
+        "t": 751,
+        "seed": 21167,
+        "mse": 1.2703977823257446
+      },
+      {
+        "scene": "station",
+        "recording": "TrainStation-04.wav",
+        "start": 25,
+        "t": 918,
+        "seed": 21168,
+        "mse": 1.1859956979751587
+      },
+      {
+        "scene": "forest",
+        "recording": "Woodland-04.wav",
+        "start": 0,
+        "t": 83,
+        "seed": 21169,
+        "mse": 0.8837350606918335
+      },
+      {
+        "scene": "forest",
+        "recording": "Woodland-04.wav",
+        "start": 5,
+        "t": 250,
+        "seed": 21170,
+        "mse": 0.7704545855522156
+      },
+      {
+        "scene": "forest",
+        "recording": "Woodland-04.wav",
+        "start": 10,
+        "t": 417,
+        "seed": 21171,
+        "mse": 0.5934455990791321
+      },
+      {
+        "scene": "forest",
+        "recording": "Woodland-04.wav",
+        "start": 15,
+        "t": 584,
+        "seed": 21172,
+        "mse": 0.7253056764602661
+      },
+      {
+        "scene": "forest",
+        "recording": "Woodland-04.wav",
+        "start": 20,
+        "t": 751,
+        "seed": 21173,
+        "mse": 0.9367007613182068
+      },
+      {
+        "scene": "forest",
+        "recording": "Woodland-04.wav",
+        "start": 25,
+        "t": 918,
+        "seed": 21174,
+        "mse": 0.9909736514091492
+      }
+    ]
+  },
+  "validation": {
+    "mse": 0.9217434177796046,
+    "by_scene": {
+      "coast": 1.0474655032157898,
+      "street": 0.8263303637504578,
+      "station": 1.0101831257343292,
+      "forest": 0.8029946784178416
+    },
+    "windows": [
+      {
+        "scene": "coast",
+        "recording": "Beach-04.wav",
+        "start": 0,
+        "t": 83,
+        "seed": 21151,
+        "mse": 0.9129737615585327
+      },
+      {
+        "scene": "coast",
+        "recording": "Beach-04.wav",
+        "start": 5,
+        "t": 250,
+        "seed": 21152,
+        "mse": 0.9223959445953369
+      },
+      {
+        "scene": "coast",
+        "recording": "Beach-04.wav",
+        "start": 10,
+        "t": 417,
+        "seed": 21153,
+        "mse": 0.9416513442993164
+      },
+      {
+        "scene": "coast",
+        "recording": "Beach-04.wav",
+        "start": 15,
+        "t": 584,
+        "seed": 21154,
+        "mse": 1.0652198791503906
+      },
+      {
+        "scene": "coast",
+        "recording": "Beach-04.wav",
+        "start": 20,
+        "t": 751,
+        "seed": 21155,
+        "mse": 1.150067925453186
+      },
+      {
+        "scene": "coast",
+        "recording": "Beach-04.wav",
+        "start": 25,
+        "t": 918,
+        "seed": 21156,
+        "mse": 1.292484164237976
+      },
+      {
+        "scene": "street",
+        "recording": "BusyStreet-04.wav",
+        "start": 0,
+        "t": 83,
+        "seed": 21157,
+        "mse": 0.8962829113006592
+      },
+      {
+        "scene": "street",
+        "recording": "BusyStreet-04.wav",
+        "start": 5,
+        "t": 250,
+        "seed": 21158,
+        "mse": 0.8061837553977966
+      },
+      {
+        "scene": "street",
+        "recording": "BusyStreet-04.wav",
+        "start": 10,
+        "t": 417,
+        "seed": 21159,
+        "mse": 0.8414080142974854
+      },
+      {
+        "scene": "street",
+        "recording": "BusyStreet-04.wav",
+        "start": 15,
+        "t": 584,
+        "seed": 21160,
+        "mse": 0.5464693903923035
+      },
+      {
+        "scene": "street",
+        "recording": "BusyStreet-04.wav",
+        "start": 20,
+        "t": 751,
+        "seed": 21161,
+        "mse": 0.9330561757087708
+      },
+      {
+        "scene": "street",
+        "recording": "BusyStreet-04.wav",
+        "start": 25,
+        "t": 918,
+        "seed": 21162,
+        "mse": 0.9345819354057312
+      },
+      {
+        "scene": "station",
+        "recording": "TrainStation-04.wav",
+        "start": 0,
+        "t": 83,
+        "seed": 21163,
+        "mse": 0.9274797439575195
+      },
+      {
+        "scene": "station",
+        "recording": "TrainStation-04.wav",
+        "start": 5,
+        "t": 250,
+        "seed": 21164,
+        "mse": 0.8925088047981262
+      },
+      {
+        "scene": "station",
+        "recording": "TrainStation-04.wav",
+        "start": 10,
+        "t": 417,
+        "seed": 21165,
+        "mse": 0.8535224199295044
+      },
+      {
+        "scene": "station",
+        "recording": "TrainStation-04.wav",
+        "start": 15,
+        "t": 584,
+        "seed": 21166,
+        "mse": 0.9750598669052124
+      },
+      {
+        "scene": "station",
+        "recording": "TrainStation-04.wav",
+        "start": 20,
+        "t": 751,
+        "seed": 21167,
+        "mse": 1.2403823137283325
+      },
+      {
+        "scene": "station",
+        "recording": "TrainStation-04.wav",
+        "start": 25,
+        "t": 918,
+        "seed": 21168,
+        "mse": 1.1721456050872803
+      },
+      {
+        "scene": "forest",
+        "recording": "Woodland-04.wav",
+        "start": 0,
+        "t": 83,
+        "seed": 21169,
+        "mse": 0.8799176216125488
+      },
+      {
+        "scene": "forest",
+        "recording": "Woodland-04.wav",
+        "start": 5,
+        "t": 250,
+        "seed": 21170,
+        "mse": 0.7681848406791687
+      },
+      {
+        "scene": "forest",
+        "recording": "Woodland-04.wav",
+        "start": 10,
+        "t": 417,
+        "seed": 21171,
+        "mse": 0.5921354293823242
+      },
+      {
+        "scene": "forest",
+        "recording": "Woodland-04.wav",
+        "start": 15,
+        "t": 584,
+        "seed": 21172,
+        "mse": 0.7214751243591309
+      },
+      {
+        "scene": "forest",
+        "recording": "Woodland-04.wav",
+        "start": 20,
+        "t": 751,
+        "seed": 21173,
+        "mse": 0.9053599238395691
+      },
+      {
+        "scene": "forest",
+        "recording": "Woodland-04.wav",
+        "start": 25,
+        "t": 918,
+        "seed": 21174,
+        "mse": 0.9508951306343079
+      }
+    ]
+  },
+  "baseline_test": {
+    "mse": 0.8519729928423961,
+    "by_scene": {
+      "coast": 0.8968031108379364,
+      "street": 0.9342335313558578,
+      "station": 0.8301806996266047,
+      "forest": 0.7466746295491854
+    },
+    "windows": [
+      {
+        "scene": "coast",
+        "recording": "Beach-07.wav",
+        "start": 0,
+        "t": 83,
+        "seed": 31151,
+        "mse": 0.9311522245407104
+      },
+      {
+        "scene": "coast",
+        "recording": "Beach-07.wav",
+        "start": 5,
+        "t": 250,
+        "seed": 31152,
+        "mse": 0.8955700993537903
+      },
+      {
+        "scene": "coast",
+        "recording": "Beach-07.wav",
+        "start": 10,
+        "t": 417,
+        "seed": 31153,
+        "mse": 0.8471506237983704
+      },
+      {
+        "scene": "coast",
+        "recording": "Beach-07.wav",
+        "start": 15,
+        "t": 584,
+        "seed": 31154,
+        "mse": 0.7105116248130798
+      },
+      {
+        "scene": "coast",
+        "recording": "Beach-07.wav",
+        "start": 20,
+        "t": 751,
+        "seed": 31155,
+        "mse": 0.6628703474998474
+      },
+      {
+        "scene": "coast",
+        "recording": "Beach-07.wav",
+        "start": 25,
+        "t": 918,
+        "seed": 31156,
+        "mse": 1.0058907270431519
+      },
+      {
+        "scene": "coast",
+        "recording": "Beach-08.wav",
+        "start": 0,
+        "t": 83,
+        "seed": 31157,
+        "mse": 0.9217773675918579
+      },
+      {
+        "scene": "coast",
+        "recording": "Beach-08.wav",
+        "start": 5,
+        "t": 250,
+        "seed": 31158,
+        "mse": 0.8914653062820435
+      },
+      {
+        "scene": "coast",
+        "recording": "Beach-08.wav",
+        "start": 10,
+        "t": 417,
+        "seed": 31159,
+        "mse": 0.9194008111953735
+      },
+      {
+        "scene": "coast",
+        "recording": "Beach-08.wav",
+        "start": 15,
+        "t": 584,
+        "seed": 31160,
+        "mse": 0.9473124146461487
+      },
+      {
+        "scene": "coast",
+        "recording": "Beach-08.wav",
+        "start": 20,
+        "t": 751,
+        "seed": 31161,
+        "mse": 0.9812527298927307
+      },
+      {
+        "scene": "coast",
+        "recording": "Beach-08.wav",
+        "start": 25,
+        "t": 918,
+        "seed": 31162,
+        "mse": 1.0472830533981323
+      },
+      {
+        "scene": "street",
+        "recording": "BusyStreet-07.wav",
+        "start": 0,
+        "t": 83,
+        "seed": 31163,
+        "mse": 0.9225926995277405
+      },
+      {
+        "scene": "street",
+        "recording": "BusyStreet-07.wav",
+        "start": 5,
+        "t": 250,
+        "seed": 31164,
+        "mse": 0.8380346894264221
+      },
+      {
+        "scene": "street",
+        "recording": "BusyStreet-07.wav",
+        "start": 10,
+        "t": 417,
+        "seed": 31165,
+        "mse": 0.7644615173339844
+      },
+      {
+        "scene": "street",
+        "recording": "BusyStreet-07.wav",
+        "start": 15,
+        "t": 584,
+        "seed": 31166,
+        "mse": 1.0188851356506348
+      },
+      {
+        "scene": "street",
+        "recording": "BusyStreet-07.wav",
+        "start": 20,
+        "t": 751,
+        "seed": 31167,
+        "mse": 1.0109143257141113
+      },
+      {
+        "scene": "street",
+        "recording": "BusyStreet-07.wav",
+        "start": 25,
+        "t": 918,
+        "seed": 31168,
+        "mse": 1.1453496217727661
+      },
+      {
+        "scene": "street",
+        "recording": "BusyStreet-08.wav",
+        "start": 0,
+        "t": 83,
+        "seed": 31169,
+        "mse": 0.9136503338813782
+      },
+      {
+        "scene": "street",
+        "recording": "BusyStreet-08.wav",
+        "start": 5,
+        "t": 250,
+        "seed": 31170,
+        "mse": 0.8661771416664124
+      },
+      {
+        "scene": "street",
+        "recording": "BusyStreet-08.wav",
+        "start": 10,
+        "t": 417,
+        "seed": 31171,
+        "mse": 0.795124888420105
+      },
+      {
+        "scene": "street",
+        "recording": "BusyStreet-08.wav",
+        "start": 15,
+        "t": 584,
+        "seed": 31172,
+        "mse": 0.8383899927139282
+      },
+      {
+        "scene": "street",
+        "recording": "BusyStreet-08.wav",
+        "start": 20,
+        "t": 751,
+        "seed": 31173,
+        "mse": 0.9066950678825378
+      },
+      {
+        "scene": "street",
+        "recording": "BusyStreet-08.wav",
+        "start": 25,
+        "t": 918,
+        "seed": 31174,
+        "mse": 1.1905269622802734
+      },
+      {
+        "scene": "station",
+        "recording": "TrainStation-07.wav",
+        "start": 0,
+        "t": 83,
+        "seed": 31175,
+        "mse": 0.8885806202888489
+      },
+      {
+        "scene": "station",
+        "recording": "TrainStation-07.wav",
+        "start": 5,
+        "t": 250,
+        "seed": 31176,
+        "mse": 0.7747624516487122
+      },
+      {
+        "scene": "station",
+        "recording": "TrainStation-07.wav",
+        "start": 10,
+        "t": 417,
+        "seed": 31177,
+        "mse": 0.7443138360977173
+      },
+      {
+        "scene": "station",
+        "recording": "TrainStation-07.wav",
+        "start": 15,
+        "t": 584,
+        "seed": 31178,
+        "mse": 0.9471949934959412
+      },
+      {
+        "scene": "station",
+        "recording": "TrainStation-07.wav",
+        "start": 20,
+        "t": 751,
+        "seed": 31179,
+        "mse": 1.0942000150680542
+      },
+      {
+        "scene": "station",
+        "recording": "TrainStation-07.wav",
+        "start": 25,
+        "t": 918,
+        "seed": 31180,
+        "mse": 1.2910982370376587
+      },
+      {
+        "scene": "station",
+        "recording": "TrainStation-08.wav",
+        "start": 0,
+        "t": 83,
+        "seed": 31181,
+        "mse": 0.8002216219902039
+      },
+      {
+        "scene": "station",
+        "recording": "TrainStation-08.wav",
+        "start": 5,
+        "t": 250,
+        "seed": 31182,
+        "mse": 0.6024301648139954
+      },
+      {
+        "scene": "station",
+        "recording": "TrainStation-08.wav",
+        "start": 10,
+        "t": 417,
+        "seed": 31183,
+        "mse": 0.5144241452217102
+      },
+      {
+        "scene": "station",
+        "recording": "TrainStation-08.wav",
+        "start": 15,
+        "t": 584,
+        "seed": 31184,
+        "mse": 0.4976382851600647
+      },
+      {
+        "scene": "station",
+        "recording": "TrainStation-08.wav",
+        "start": 20,
+        "t": 751,
+        "seed": 31185,
+        "mse": 0.5862524509429932
+      },
+      {
+        "scene": "station",
+        "recording": "TrainStation-08.wav",
+        "start": 25,
+        "t": 918,
+        "seed": 31186,
+        "mse": 1.221051573753357
+      },
+      {
+        "scene": "forest",
+        "recording": "Woodland-07.wav",
+        "start": 0,
+        "t": 83,
+        "seed": 31187,
+        "mse": 0.8108575940132141
+      },
+      {
+        "scene": "forest",
+        "recording": "Woodland-07.wav",
+        "start": 5,
+        "t": 250,
+        "seed": 31188,
+        "mse": 0.7435755729675293
+      },
+      {
+        "scene": "forest",
+        "recording": "Woodland-07.wav",
+        "start": 10,
+        "t": 417,
+        "seed": 31189,
+        "mse": 0.7630246877670288
+      },
+      {
+        "scene": "forest",
+        "recording": "Woodland-07.wav",
+        "start": 15,
+        "t": 584,
+        "seed": 31190,
+        "mse": 0.7896222472190857
+      },
+      {
+        "scene": "forest",
+        "recording": "Woodland-07.wav",
+        "start": 20,
+        "t": 751,
+        "seed": 31191,
+        "mse": 0.6706787347793579
+      },
+      {
+        "scene": "forest",
+        "recording": "Woodland-07.wav",
+        "start": 25,
+        "t": 918,
+        "seed": 31192,
+        "mse": 1.0218018293380737
+      },
+      {
+        "scene": "forest",
+        "recording": "Woodland-08.wav",
+        "start": 0,
+        "t": 83,
+        "seed": 31193,
+        "mse": 0.7895355820655823
+      },
+      {
+        "scene": "forest",
+        "recording": "Woodland-08.wav",
+        "start": 5,
+        "t": 250,
+        "seed": 31194,
+        "mse": 0.6833143830299377
+      },
+      {
+        "scene": "forest",
+        "recording": "Woodland-08.wav",
+        "start": 10,
+        "t": 417,
+        "seed": 31195,
+        "mse": 0.49097517132759094
+      },
+      {
+        "scene": "forest",
+        "recording": "Woodland-08.wav",
+        "start": 15,
+        "t": 584,
+        "seed": 31196,
+        "mse": 0.6083285808563232
+      },
+      {
+        "scene": "forest",
+        "recording": "Woodland-08.wav",
+        "start": 20,
+        "t": 751,
+        "seed": 31197,
+        "mse": 0.728684663772583
+      },
+      {
+        "scene": "forest",
+        "recording": "Woodland-08.wav",
+        "start": 25,
+        "t": 918,
+        "seed": 31198,
+        "mse": 0.8596965074539185
+      }
+    ]
+  },
+  "test": {
+    "mse": 0.8424454753597578,
+    "by_scene": {
+      "coast": 0.8839328289031982,
+      "street": 0.9267285615205765,
+      "station": 0.8175857042272886,
+      "forest": 0.7415348067879677
+    },
+    "windows": [
+      {
+        "scene": "coast",
+        "recording": "Beach-07.wav",
+        "start": 0,
+        "t": 83,
+        "seed": 31151,
+        "mse": 0.918863832950592
+      },
+      {
+        "scene": "coast",
+        "recording": "Beach-07.wav",
+        "start": 5,
+        "t": 250,
+        "seed": 31152,
+        "mse": 0.8712842464447021
+      },
+      {
+        "scene": "coast",
+        "recording": "Beach-07.wav",
+        "start": 10,
+        "t": 417,
+        "seed": 31153,
+        "mse": 0.84416264295578
+      },
+      {
+        "scene": "coast",
+        "recording": "Beach-07.wav",
+        "start": 15,
+        "t": 584,
+        "seed": 31154,
+        "mse": 0.7080668807029724
+      },
+      {
+        "scene": "coast",
+        "recording": "Beach-07.wav",
+        "start": 20,
+        "t": 751,
+        "seed": 31155,
+        "mse": 0.6487590074539185
+      },
+      {
+        "scene": "coast",
+        "recording": "Beach-07.wav",
+        "start": 25,
+        "t": 918,
+        "seed": 31156,
+        "mse": 1.001382827758789
+      },
+      {
+        "scene": "coast",
+        "recording": "Beach-08.wav",
+        "start": 0,
+        "t": 83,
+        "seed": 31157,
+        "mse": 0.9123339056968689
+      },
+      {
+        "scene": "coast",
+        "recording": "Beach-08.wav",
+        "start": 5,
+        "t": 250,
+        "seed": 31158,
+        "mse": 0.8741262555122375
+      },
+      {
+        "scene": "coast",
+        "recording": "Beach-08.wav",
+        "start": 10,
+        "t": 417,
+        "seed": 31159,
+        "mse": 0.9147831797599792
+      },
+      {
+        "scene": "coast",
+        "recording": "Beach-08.wav",
+        "start": 15,
+        "t": 584,
+        "seed": 31160,
+        "mse": 0.9451307654380798
+      },
+      {
+        "scene": "coast",
+        "recording": "Beach-08.wav",
+        "start": 20,
+        "t": 751,
+        "seed": 31161,
+        "mse": 0.9630977511405945
+      },
+      {
+        "scene": "coast",
+        "recording": "Beach-08.wav",
+        "start": 25,
+        "t": 918,
+        "seed": 31162,
+        "mse": 1.0052026510238647
+      },
+      {
+        "scene": "street",
+        "recording": "BusyStreet-07.wav",
+        "start": 0,
+        "t": 83,
+        "seed": 31163,
+        "mse": 0.918769359588623
+      },
+      {
+        "scene": "street",
+        "recording": "BusyStreet-07.wav",
+        "start": 5,
+        "t": 250,
+        "seed": 31164,
+        "mse": 0.8369086980819702
+      },
+      {
+        "scene": "street",
+        "recording": "BusyStreet-07.wav",
+        "start": 10,
+        "t": 417,
+        "seed": 31165,
+        "mse": 0.7613402009010315
+      },
+      {
+        "scene": "street",
+        "recording": "BusyStreet-07.wav",
+        "start": 15,
+        "t": 584,
+        "seed": 31166,
+        "mse": 1.0187184810638428
+      },
+      {
+        "scene": "street",
+        "recording": "BusyStreet-07.wav",
+        "start": 20,
+        "t": 751,
+        "seed": 31167,
+        "mse": 1.008110523223877
+      },
+      {
+        "scene": "street",
+        "recording": "BusyStreet-07.wav",
+        "start": 25,
+        "t": 918,
+        "seed": 31168,
+        "mse": 1.1212048530578613
+      },
+      {
+        "scene": "street",
+        "recording": "BusyStreet-08.wav",
+        "start": 0,
+        "t": 83,
+        "seed": 31169,
+        "mse": 0.9126324653625488
+      },
+      {
+        "scene": "street",
+        "recording": "BusyStreet-08.wav",
+        "start": 5,
+        "t": 250,
+        "seed": 31170,
+        "mse": 0.8575085401535034
+      },
+      {
+        "scene": "street",
+        "recording": "BusyStreet-08.wav",
+        "start": 10,
+        "t": 417,
+        "seed": 31171,
+        "mse": 0.7944267988204956
+      },
+      {
+        "scene": "street",
+        "recording": "BusyStreet-08.wav",
+        "start": 15,
+        "t": 584,
+        "seed": 31172,
+        "mse": 0.833008885383606
+      },
+      {
+        "scene": "street",
+        "recording": "BusyStreet-08.wav",
+        "start": 20,
+        "t": 751,
+        "seed": 31173,
+        "mse": 0.8921431303024292
+      },
+      {
+        "scene": "street",
+        "recording": "BusyStreet-08.wav",
+        "start": 25,
+        "t": 918,
+        "seed": 31174,
+        "mse": 1.165970802307129
+      },
+      {
+        "scene": "station",
+        "recording": "TrainStation-07.wav",
+        "start": 0,
+        "t": 83,
+        "seed": 31175,
+        "mse": 0.885551929473877
+      },
+      {
+        "scene": "station",
+        "recording": "TrainStation-07.wav",
+        "start": 5,
+        "t": 250,
+        "seed": 31176,
+        "mse": 0.7735926508903503
+      },
+      {
+        "scene": "station",
+        "recording": "TrainStation-07.wav",
+        "start": 10,
+        "t": 417,
+        "seed": 31177,
+        "mse": 0.739901065826416
+      },
+      {
+        "scene": "station",
+        "recording": "TrainStation-07.wav",
+        "start": 15,
+        "t": 584,
+        "seed": 31178,
+        "mse": 0.9449759721755981
+      },
+      {
+        "scene": "station",
+        "recording": "TrainStation-07.wav",
+        "start": 20,
+        "t": 751,
+        "seed": 31179,
+        "mse": 1.0849906206130981
+      },
+      {
+        "scene": "station",
+        "recording": "TrainStation-07.wav",
+        "start": 25,
+        "t": 918,
+        "seed": 31180,
+        "mse": 1.2492339611053467
+      },
+      {
+        "scene": "station",
+        "recording": "TrainStation-08.wav",
+        "start": 0,
+        "t": 83,
+        "seed": 31181,
+        "mse": 0.7981696128845215
+      },
+      {
+        "scene": "station",
+        "recording": "TrainStation-08.wav",
+        "start": 5,
+        "t": 250,
+        "seed": 31182,
+        "mse": 0.5974622964859009
+      },
+      {
+        "scene": "station",
+        "recording": "TrainStation-08.wav",
+        "start": 10,
+        "t": 417,
+        "seed": 31183,
+        "mse": 0.5093307495117188
+      },
+      {
+        "scene": "station",
+        "recording": "TrainStation-08.wav",
+        "start": 15,
+        "t": 584,
+        "seed": 31184,
+        "mse": 0.48624828457832336
+      },
+      {
+        "scene": "station",
+        "recording": "TrainStation-08.wav",
+        "start": 20,
+        "t": 751,
+        "seed": 31185,
+        "mse": 0.5684994459152222
+      },
+      {
+        "scene": "station",
+        "recording": "TrainStation-08.wav",
+        "start": 25,
+        "t": 918,
+        "seed": 31186,
+        "mse": 1.1730718612670898
+      },
+      {
+        "scene": "forest",
+        "recording": "Woodland-07.wav",
+        "start": 0,
+        "t": 83,
+        "seed": 31187,
+        "mse": 0.8072995543479919
+      },
+      {
+        "scene": "forest",
+        "recording": "Woodland-07.wav",
+        "start": 5,
+        "t": 250,
+        "seed": 31188,
+        "mse": 0.74165940284729
+      },
+      {
+        "scene": "forest",
+        "recording": "Woodland-07.wav",
+        "start": 10,
+        "t": 417,
+        "seed": 31189,
+        "mse": 0.7623475193977356
+      },
+      {
+        "scene": "forest",
+        "recording": "Woodland-07.wav",
+        "start": 15,
+        "t": 584,
+        "seed": 31190,
+        "mse": 0.786541759967804
+      },
+      {
+        "scene": "forest",
+        "recording": "Woodland-07.wav",
+        "start": 20,
+        "t": 751,
+        "seed": 31191,
+        "mse": 0.659845769405365
+      },
+      {
+        "scene": "forest",
+        "recording": "Woodland-07.wav",
+        "start": 25,
+        "t": 918,
+        "seed": 31192,
+        "mse": 1.0043740272521973
+      },
+      {
+        "scene": "forest",
+        "recording": "Woodland-08.wav",
+        "start": 0,
+        "t": 83,
+        "seed": 31193,
+        "mse": 0.7882540822029114
+      },
+      {
+        "scene": "forest",
+        "recording": "Woodland-08.wav",
+        "start": 5,
+        "t": 250,
+        "seed": 31194,
+        "mse": 0.680465042591095
+      },
+      {
+        "scene": "forest",
+        "recording": "Woodland-08.wav",
+        "start": 10,
+        "t": 417,
+        "seed": 31195,
+        "mse": 0.48854538798332214
+      },
+      {
+        "scene": "forest",
+        "recording": "Woodland-08.wav",
+        "start": 15,
+        "t": 584,
+        "seed": 31196,
+        "mse": 0.6065094470977783
+      },
+      {
+        "scene": "forest",
+        "recording": "Woodland-08.wav",
+        "start": 20,
+        "t": 751,
+        "seed": 31197,
+        "mse": 0.7246462106704712
+      },
+      {
+        "scene": "forest",
+        "recording": "Woodland-08.wav",
+        "start": 25,
+        "t": 918,
+        "seed": 31198,
+        "mse": 0.8479294776916504
+      }
+    ]
+  },
+  "training_loss": [
+    1.3311158418655396,
+    0.6356182098388672,
+    0.9388346672058105,
+    0.8948013186454773,
+    0.7189400792121887,
+    1.0194876194000244,
+    0.9053711295127869,
+    0.691168487071991,
+    0.8132513761520386,
+    1.1917036771774292,
+    1.2446032762527466,
+    0.4667496085166931,
+    0.8720346093177795,
+    0.8012597560882568,
+    0.9174907803535461,
+    0.8896986246109009,
+    1.1528345346450806,
+    0.9947832226753235,
+    0.8714606165885925,
+    0.5797320604324341,
+    0.7147573828697205,
+    0.6891615986824036,
+    0.4813355803489685,
+    0.9483171701431274,
+    0.7553880214691162,
+    0.8119188547134399,
+    1.3875417709350586,
+    0.7977239489555359,
+    1.2815660238265991,
+    0.8987346887588501,
+    0.9202077984809875,
+    0.4636763036251068,
+    1.1313713788986206,
+    0.7454829812049866,
+    0.45103296637535095,
+    1.139312744140625,
+    1.0348118543624878,
+    1.0233029127120972,
+    0.6606473922729492,
+    0.8567846417427063,
+    0.8963019251823425,
+    0.8714995384216309,
+    0.6805335879325867,
+    0.7906768918037415,
+    0.9398514628410339,
+    0.8923276662826538,
+    0.5976945757865906,
+    0.828743577003479,
+    0.9581464529037476,
+    0.7243397831916809,
+    0.5765844583511353,
+    0.9146012663841248,
+    0.8776335120201111,
+    0.8125601410865784,
+    0.8967999815940857,
+    0.7636486291885376,
+    0.8762130737304688,
+    0.967339277267456,
+    0.944893479347229,
+    1.055221438407898,
+    1.3234935998916626,
+    0.7674818634986877,
+    1.102292776107788,
+    0.8551687598228455,
+    1.3069387674331665,
+    1.0490025281906128,
+    1.0452176332473755,
+    0.9800413250923157,
+    0.8983911275863647,
+    0.863330602645874,
+    0.6743971109390259,
+    0.955679178237915,
+    0.613853394985199,
+    0.6724483370780945,
+    0.9364397525787354,
+    0.9340536594390869,
+    0.6747890114784241,
+    1.488119125366211,
+    0.8082954287528992,
+    0.8484275341033936,
+    0.9216576218605042,
+    0.9705678224563599,
+    1.0904778242111206,
+    0.9368467330932617,
+    0.5193048119544983,
+    1.000024676322937,
+    0.8474153280258179,
+    1.1914713382720947,
+    0.781558632850647,
+    0.8475595116615295,
+    0.8837392926216125,
+    0.9347270727157593,
+    0.8818017840385437,
+    0.4896710216999054,
+    0.752345860004425,
+    0.9801884293556213,
+    1.151810646057129,
+    0.6208093166351318,
+    0.7887275218963623,
+    0.847565233707428,
+    1.14366614818573,
+    0.9763413071632385,
+    0.8380319476127625,
+    0.7739130258560181,
+    0.9734776616096497,
+    0.8484926223754883,
+    0.8287887573242188,
+    1.1787219047546387,
+    0.5782073140144348,
+    0.7218002080917358,
+    1.4116624593734741,
+    0.7007701396942139,
+    1.0185599327087402,
+    0.9962567687034607,
+    1.0957114696502686,
+    0.8370521068572998,
+    0.9719833135604858,
+    0.6584609746932983,
+    0.8487874865531921,
+    1.1096885204315186
+  ],
+  "validation_history": [
+    {
+      "step": 40,
+      "val_mse": 0.9301633387804031,
+      "by_scene": {
+        "coast": 1.049368292093277,
+        "street": 0.8457750479380289,
+        "station": 1.0138427515824635,
+        "forest": 0.811667263507843
+      }
+    },
+    {
+      "step": 80,
+      "val_mse": 0.9222360228498777,
+      "by_scene": {
+        "coast": 1.0477339227994282,
+        "street": 0.8261270125706991,
+        "station": 1.0099689960479736,
+        "forest": 0.8051141599814097
+      }
+    },
+    {
+      "step": 120,
+      "val_mse": 0.9217434177796046,
+      "by_scene": {
+        "coast": 1.0474655032157898,
+        "street": 0.8263303637504578,
+        "station": 1.0101831257343292,
+        "forest": 0.8029946784178416
+      }
+    }
+  ],
+  "device": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "peak_gpu_bytes": 2351031808,
+  "elapsed_seconds": 69.9
+}

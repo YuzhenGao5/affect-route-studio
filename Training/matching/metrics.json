@@ -1,0 +1,50 @@
+{
+  "labels": "averaged match ratings from two reviewers, points 0-100",
+  "clips": 1000,
+  "sourceRecordings": 874,
+  "pairs": 4000,
+  "evaluation": "five-fold out-of-fold, regrouping overlapping ESC source IDs into earliest fold",
+  "sourceIdsReassigned": [
+    "134049",
+    "209698"
+  ],
+  "folds": [
+    {
+      "fold": 1,
+      "testClips": 215,
+      "testSources": 191
+    },
+    {
+      "fold": 2,
+      "testClips": 193,
+      "testSources": 168
+    },
+    {
+      "fold": 3,
+      "testClips": 204,
+      "testSources": 176
+    },
+    {
+      "fold": 4,
+      "testClips": 190,
+      "testSources": 169
+    },
+    {
+      "fold": 5,
+      "testClips": 198,
+      "testSources": 170
+    }
+  ],
+  "model": {
+    "maePoints": 19.300350679496837,
+    "selectedMeanRatingPoints": 62.4255,
+    "bestOrTiedShare": 0.376
+  },
+  "meanOnlyBaselineMAEPoints": 22.174003687071124,
+  "uniformRandomSelectionExpectedRatingPoints": 51.91275000000001,
+  "algorithmIdentityBaseline": {
+    "maePoints": 19.51674967597712,
+    "selectedMeanRatingPoints": 62.57849999999999,
+    "bestOrTiedShare": 0.403
+  }
+}

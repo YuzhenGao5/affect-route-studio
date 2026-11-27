@@ -1,0 +1,298 @@
+{
+    "schemaVersion": 5,
+    "seconds": 11,
+    "audioRate": 16000,
+    "vibrationRate": 2048,
+    "seed": 271828,
+    "themeId": "street",
+    "environment": "sky",
+    "visualMapping": "va-hann-envelope-v2",
+    "trackRendering": "continuous-recording-clock-v1",
+    "audioPostprocess": "bypass",
+    "generator": "ezaudio-grounded-v1",
+    "modelVariant": "grounded",
+    "adapterSha256": "e20be5fb565464eb63f699256fabcb7eb3f35ab0c0dcfeee516993cae344b79c",
+    "recordingBankSha256": "db95966dc61fd806b33faffed1d46a3d97a5dab8510c2cfa113e88868e7ec33f",
+    "hapticEnvelope": "20ms-rms-0.05-full-scale-knee",
+    "referenceDataset": "NESSTI",
+    "referenceBankVersion": 1,
+    "start": {
+        "x": -0.3499999940395355,
+        "y": 0.7200000286102295
+    },
+    "via": {
+        "x": 0.0,
+        "y": -0.3499999940395355
+    },
+    "end": {
+        "x": 0.41999998688697817,
+        "y": -0.6499999761581421
+    },
+    "useVia": true,
+    "windows": [
+        {
+            "startSeconds": 0.0,
+            "targetTimeSeconds": 0.0,
+            "selectionMatch": 0.5166065096855164,
+            "match": 0.5166065096855164,
+            "target": {
+                "x": -0.3499999940395355,
+                "y": 0.7200000286102295
+            },
+            "referenceVA": {
+                "x": -0.4025000035762787,
+                "y": 0.44749999046325686
+            },
+            "audioVA": {
+                "x": -0.021683068946003915,
+                "y": 0.10648704320192337
+            },
+            "tactileVA": {
+                "x": -0.34038200974464419,
+                "y": 0.8514770269393921
+            },
+            "referenceId": "firealarm",
+            "referenceFile": "NESSTI/firealarm.wav",
+            "sound": "street",
+            "vibration": "squareF64Amp4",
+            "referenceStartSeconds": 0.0,
+            "referenceDurationSeconds": 1.0004308223724366,
+            "soundSeed": 1930356246,
+            "windowVA": [
+                {
+                    "t": 0.0,
+                    "v": -0.3499999940395355,
+                    "a": 0.7200000286102295
+                },
+                {
+                    "t": 0.5,
+                    "v": -0.341848224401474,
+                    "a": 0.6950789093971252
+                },
+                {
+                    "t": 1.0,
+                    "v": -0.31949660181999209,
+                    "a": 0.6267468333244324
+                },
+                {
+                    "t": 1.5,
+                    "v": -0.2861006557941437,
+                    "a": 0.5246506333351135
+                },
+                {
+                    "t": 2.0,
+                    "v": -0.2448159158229828,
+                    "a": 0.3984372615814209
+                },
+                {
+                    "t": 2.5,
+                    "v": -0.19879788160324098,
+                    "a": 0.25775355100631716
+                },
+                {
+                    "t": 3.0,
+                    "v": -0.15120209753513337,
+                    "a": 0.11224643886089325
+                },
+                {
+                    "t": 3.5,
+                    "v": -0.10518408566713333,
+                    "a": -0.028437206521630288
+                },
+                {
+                    "t": 4.0,
+                    "v": -0.06389930099248886,
+                    "a": -0.15465068817138673
+                },
+                {
+                    "t": 4.5,
+                    "v": -0.03050338849425316,
+                    "a": -0.256746768951416
+                },
+                {
+                    "t": 5.0,
+                    "v": -0.008151763118803501,
+                    "a": -0.3250788748264313
+                }
+            ],
+            "recordingSources": "BusyStreet-05.flac,BusyStreet-03.flac,BusyStreet-02.flac,BusyStreet-06.flac",
+            "groundedReferences": "firealarm,car,baby,drill,computer,book,toilet,gargle"
+        },
+        {
+            "startSeconds": 3.0,
+            "targetTimeSeconds": 5.5,
+            "selectionMatch": 0.5978386402130127,
+            "match": 0.5978386402130127,
+            "target": {
+                "x": 0.0,
+                "y": -0.3499999940395355
+            },
+            "referenceVA": {
+                "x": 0.029999999329447748,
+                "y": -0.2824999988079071
+            },
+            "audioVA": {
+                "x": -0.03226998820900917,
+                "y": 0.09740949422121048
+            },
+            "tactileVA": {
+                "x": 0.21016499400138856,
+                "y": -0.2745150029659271
+            },
+            "referenceId": "gargle",
+            "referenceFile": "NESSTI/gargle.wav",
+            "sound": "street",
+            "vibration": "sinF16Amp3",
+            "referenceStartSeconds": 0.0,
+            "referenceDurationSeconds": 0.9999319911003113,
+            "soundSeed": -1789989393,
+            "windowVA": [
+                {
+                    "t": 3.0,
+                    "v": -0.15120209753513337,
+                    "a": 0.11224643886089325
+                },
+                {
+                    "t": 3.5,
+                    "v": -0.10518408566713333,
+                    "a": -0.028437206521630288
+                },
+                {
+                    "t": 4.0,
+                    "v": -0.06389930099248886,
+                    "a": -0.15465068817138673
+                },
+                {
+                    "t": 4.5,
+                    "v": -0.03050338849425316,
+                    "a": -0.256746768951416
+                },
+                {
+                    "t": 5.0,
+                    "v": -0.008151763118803501,
+                    "a": -0.3250788748264313
+                },
+                {
+                    "t": 5.5,
+                    "v": 0.0,
+                    "a": -0.3499999940395355
+                },
+                {
+                    "t": 6.0,
+                    "v": 0.009782125242054463,
+                    "a": -0.35698723793029787
+                },
+                {
+                    "t": 6.5,
+                    "v": 0.03660403564572334,
+                    "a": -0.37614572048187258
+                },
+                {
+                    "t": 7.0,
+                    "v": 0.07667917758226395,
+                    "a": -0.4047708213329315
+                },
+                {
+                    "t": 7.5,
+                    "v": 0.12622088193893434,
+                    "a": -0.44015777111053469
+                },
+                {
+                    "t": 8.0,
+                    "v": 0.18144254386425019,
+                    "a": -0.47960180044174197
+                }
+            ],
+            "recordingSources": "BusyStreet-05.flac,BusyStreet-03.flac,BusyStreet-02.flac,BusyStreet-06.flac",
+            "groundedReferences": "drill,computer,book,toilet,gargle,yawn,cricket"
+        },
+        {
+            "startSeconds": 6.0,
+            "targetTimeSeconds": 11.0,
+            "selectionMatch": 0.5703765749931336,
+            "match": 0.5703765749931336,
+            "target": {
+                "x": 0.41999998688697817,
+                "y": -0.6499999761581421
+            },
+            "referenceVA": {
+                "x": 0.4749999940395355,
+                "y": -0.4000000059604645
+            },
+            "audioVA": {
+                "x": -0.009979532100260258,
+                "y": 0.06904197484254837
+            },
+            "tactileVA": {
+                "x": 0.32708999514579775,
+                "y": -0.570376992225647
+            },
+            "referenceId": "musicbox",
+            "referenceFile": "NESSTI/musicbox.wav",
+            "sound": "street",
+            "vibration": "sinF8Amp2",
+            "referenceStartSeconds": 0.0,
+            "referenceDurationSeconds": 1.0002721548080445,
+            "soundSeed": -1730885971,
+            "windowVA": [
+                {
+                    "t": 6.0,
+                    "v": 0.009782125242054463,
+                    "a": -0.35698723793029787
+                },
+                {
+                    "t": 6.5,
+                    "v": 0.03660403564572334,
+                    "a": -0.37614572048187258
+                },
+                {
+                    "t": 7.0,
+                    "v": 0.07667917758226395,
+                    "a": -0.4047708213329315
+                },
+                {
+                    "t": 7.5,
+                    "v": 0.12622088193893434,
+                    "a": -0.44015777111053469
+                },
+                {
+                    "t": 8.0,
+                    "v": 0.18144254386425019,
+                    "a": -0.47960180044174197
+                },
+                {
+                    "t": 8.5,
+                    "v": 0.23855744302272798,
+                    "a": -0.5203981399536133
+                },
+                {
+                    "t": 9.0,
+                    "v": 0.29377907514572146,
+                    "a": -0.5598421692848206
+                },
+                {
+                    "t": 9.5,
+                    "v": 0.3433208167552948,
+                    "a": -0.5952291488647461
+                },
+                {
+                    "t": 10.0,
+                    "v": 0.3833959400653839,
+                    "a": -0.6238542199134827
+                },
+                {
+                    "t": 10.5,
+                    "v": 0.41021788120269778,
+                    "a": -0.6430127620697022
+                },
+                {
+                    "t": 11.0,
+                    "v": 0.41999998688697817,
+                    "a": -0.6499999761581421
+                }
+            ],
+            "recordingSources": "BusyStreet-05.flac,BusyStreet-03.flac,BusyStreet-02.flac,BusyStreet-06.flac",
+            "groundedReferences": "gargle,yawn,cricket,musicbox"
+        }
+    ]
+}

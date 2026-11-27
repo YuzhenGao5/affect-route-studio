@@ -1,0 +1,231 @@
+{
+  "version": 1,
+  "title": "EigenScape Lite field-recording beds for Affect Route Studio",
+  "authors": "Marc Ciufo Green and Damian Murphy, EigenScape",
+  "source": "https://zenodo.org/records/2628463",
+  "paper": "https://doi.org/10.3390/app7111204",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "derived_audio": "First 30 s of original 24-bit ACN 0 (W), polyphase resampled from 48 to 24 kHz, encoded as PCM24 FLAC.",
+  "subset_manifest_sha256": "aaeaa95fa8038a59ae0abbfb336d162dece5a82f1aed8a4941bf6c3f14f1a8fa",
+  "roles": {
+    "coast": {
+      "bed": [
+        "Beach-02",
+        "Beach-03"
+      ],
+      "foreground": [
+        "Beach-06",
+        "Beach-05"
+      ]
+    },
+    "forest": {
+      "bed": [
+        "Woodland-03",
+        "Woodland-02"
+      ],
+      "foreground": [
+        "Woodland-06",
+        "Woodland-05"
+      ]
+    },
+    "street": {
+      "bed": [
+        "BusyStreet-03",
+        "BusyStreet-05"
+      ],
+      "foreground": [
+        "BusyStreet-02",
+        "BusyStreet-06"
+      ]
+    },
+    "station": {
+      "bed": [
+        "TrainStation-01",
+        "TrainStation-05"
+      ],
+      "foreground": [
+        "TrainStation-02",
+        "TrainStation-06"
+      ]
+    }
+  },
+  "sources": {
+    "Beach-02": {
+      "file": "Beach-02.flac",
+      "flac_sha256": "bd8a3654ede59ee5642dbfa69114f9ab3bdfda043a8a29cda3c24f4b5f539011",
+      "source_wav_sha256": "f76efcfc9bfe69121ffd13f6b79bb5ab2cd244f63ab2af17421b51597dd7dc08",
+      "archive_member": "Beach.2.flac",
+      "archive_prefix_sha256": "f5b6829154414d715b905377ae080a71d4472fdb7eb812c4720919d90e6c747b",
+      "location": "Filey Beach",
+      "start_seconds": 0,
+      "seconds": 30,
+      "split": "train"
+    },
+    "Beach-03": {
+      "file": "Beach-03.flac",
+      "flac_sha256": "b9f9867adb10b4e0bba42b870500a56602dd4bc8eb4d1a74e342c59c81bb5407",
+      "source_wav_sha256": "8d7413de52df0f3e2fe091364d8f52b8a890aefbd3754b3777f3c39b0d8b6247",
+      "archive_member": "Beach.3.flac",
+      "archive_prefix_sha256": "19f6c6277afe906d7f02df6a65aba256e6f8de3f8f5c357afd8178b81a99b70c",
+      "location": "Cayton Bay",
+      "start_seconds": 0,
+      "seconds": 30,
+      "split": "train"
+    },
+    "Beach-06": {
+      "file": "Beach-06.flac",
+      "flac_sha256": "19e9b6a264d0428171adc0a06960121db794a872f53cc9fdb39b5de6004b4993",
+      "source_wav_sha256": "2d63365493073ce6c31f6b0735e2ac875f8cd1cdfd0307d1e52d66428aab7fb5",
+      "archive_member": "Beach.6.flac",
+      "archive_prefix_sha256": "c83b4fa75a9e96a35d1c304a79c606efe67ca12e4fd7d0e8c6a6010519934b56",
+      "location": "Sandsend",
+      "start_seconds": 0,
+      "seconds": 30,
+      "split": "train"
+    },
+    "Beach-05": {
+      "file": "Beach-05.flac",
+      "flac_sha256": "bc5dba17ce065d74cc59da234d2ca36ba75e056f347fdc639b5e050fb9a3c772",
+      "source_wav_sha256": "424a68080709a0dd31b92efbbc351b52b4bf1bb5f942444d13817c3077331946",
+      "archive_member": "Beach.5.flac",
+      "archive_prefix_sha256": "ae4a46d58d4fd1a2d0e0a18bb77426a1f5eba8d2d1ceed8fc993431360b5ed6e",
+      "location": "Saltburn Beach",
+      "start_seconds": 0,
+      "seconds": 30,
+      "split": "train"
+    },
+    "Woodland-03": {
+      "file": "Woodland-03.flac",
+      "flac_sha256": "9e246badc8cf3315ffb78086914427455053dafde9ace7899f6ad30233370f3e",
+      "source_wav_sha256": "44969359a6724d06c7de4eaa9f00bdd274224676a371f71c4bbf62a055dcd0eb",
+      "archive_member": "Woodland.3.flac",
+      "archive_prefix_sha256": "8da5c88960fd6f19df6f007b2f05b07b09c284655bb6bef42681fa2b618734ad",
+      "location": "Westfield Wood, York",
+      "start_seconds": 0,
+      "seconds": 30,
+      "split": "train"
+    },
+    "Woodland-02": {
+      "file": "Woodland-02.flac",
+      "flac_sha256": "867dbc6e4ae9ffcc8755d4a9ac34c17b3606221953cfc2a3d6149040a3057606",
+      "source_wav_sha256": "6a0567e4dae3848eb742e2b1fb8a38a20737b67bc1f49d06f4d774f19ca969e3",
+      "archive_member": "Woodland.2.flac",
+      "archive_prefix_sha256": "0aee6ffb1074f4c8865b34d758eb495b4a2589fc96667b125ea454d47133e29e",
+      "location": "Acomb Wood, York",
+      "start_seconds": 0,
+      "seconds": 30,
+      "split": "train"
+    },
+    "Woodland-06": {
+      "file": "Woodland-06.flac",
+      "flac_sha256": "cfa908dada7da72deec67fa514092d21d261a162ed12cc1aecf9f6caa2e2d5df",
+      "source_wav_sha256": "033f581655506a504d5a14ee81c3a7d78efec0dc6ebaf63238d99cad4abacae3",
+      "archive_member": "Woodland.6.flac",
+      "archive_prefix_sha256": "ffd180313ee9cbbeb05c868b1472e6272c404efee538533484b7da4f888ee8a5",
+      "location": "Dalby Forest Lake",
+      "start_seconds": 0,
+      "seconds": 30,
+      "split": "train"
+    },
+    "Woodland-05": {
+      "file": "Woodland-05.flac",
+      "flac_sha256": "d47ac58d4d7a23622d1afb710bee36e027e220ccf39d4764af6ddd058513b26e",
+      "source_wav_sha256": "7d8d0e740907b782975820462740c2e1b600ff427910b06e8077907374e8d521",
+      "archive_member": "Woodland.5.flac",
+      "archive_prefix_sha256": "d04cdfee8d703ca1edd8195be9e9221fc1fca8d7b22c3788eada1bd5599bd947",
+      "location": "Dalby Forest",
+      "start_seconds": 0,
+      "seconds": 30,
+      "split": "train"
+    },
+    "BusyStreet-03": {
+      "file": "BusyStreet-03.flac",
+      "flac_sha256": "8d8bef2b1655c335b3c6d5fde1df95c343ab7a0388447450e1587a50a594dd7a",
+      "source_wav_sha256": "fdd9aa4dc64eb9443138e4daf5e451e795e6e40598a4242d2bdd607da79b73e5",
+      "archive_member": "BusyStreet.3.flac",
+      "archive_prefix_sha256": "2e8e4e853d7ac48c8c4e748caecfd53f99796ae26cd396f5ff7a44ab0530c073",
+      "location": "London Road, Manchester",
+      "start_seconds": 0,
+      "seconds": 30,
+      "split": "train"
+    },
+    "BusyStreet-05": {
+      "file": "BusyStreet-05.flac",
+      "flac_sha256": "fb7c253c2a81308240690860baddb10f228ae0b72e38486f9e56455360104ef4",
+      "source_wav_sha256": "d2e000a1570503714fad604d6637737aca4c221ecad367d179c5d763d064a687",
+      "archive_member": "BusyStreet.5.flac",
+      "archive_prefix_sha256": "929b939ae57b8f7b93c834e9c7d4f81fbf5779bef07b9575562ec71eda59126d",
+      "location": "Micklegate Bar, York",
+      "start_seconds": 0,
+      "seconds": 30,
+      "split": "train"
+    },
+    "BusyStreet-02": {
+      "file": "BusyStreet-02.flac",
+      "flac_sha256": "0c76f50ae07c374656e15a26214d30e0964bc8741ab652f2b1746ef16cc3fdb5",
+      "source_wav_sha256": "2fb49e7073e82ad5ec5b47ebd387a1efa0c8961e1f674c5367279d01832d230f",
+      "archive_member": "BusyStreet.2.flac",
+      "archive_prefix_sha256": "9740758f9a84b5a08ef93e67073fa294699fe0efc3adc89d11558fd5d2077400",
+      "location": "Oxford Road, Manchester",
+      "start_seconds": 0,
+      "seconds": 30,
+      "split": "train"
+    },
+    "BusyStreet-06": {
+      "file": "BusyStreet-06.flac",
+      "flac_sha256": "0580a59f619aa2c0c4c8dc562da939ba5798a001f822df2dc89bf113a2dc92cb",
+      "source_wav_sha256": "60a5694e200c30fa4cfa67033823e010a73a4fc56bc1bdad03e12e1a9115aa92",
+      "archive_member": "BusyStreet.6.flac",
+      "archive_prefix_sha256": "27616b47792ff580fe236c0999eaff82c81512ae6c47234c5c147aaf059b2fb1",
+      "location": "Southgate, Huddersfield",
+      "start_seconds": 0,
+      "seconds": 30,
+      "split": "train"
+    },
+    "TrainStation-01": {
+      "file": "TrainStation-01.flac",
+      "flac_sha256": "334465f7cac35f2024b20947fe0e0e9c27d3ba40805acd2853c9dd5bfa4e9828",
+      "source_wav_sha256": "4a7602e96cbb4b87f8f981d2dba8c8dbe0599f6fed3818d5080279e1e3a97913",
+      "archive_member": "TrainStation.1.flac",
+      "archive_prefix_sha256": "b6bc6bb7b7d226dda481dd1870760918efef7ab910d38156e19e72f47ba47720",
+      "location": "Liverpool Lime Street Station",
+      "start_seconds": 0,
+      "seconds": 30,
+      "split": "train"
+    },
+    "TrainStation-05": {
+      "file": "TrainStation-05.flac",
+      "flac_sha256": "43d99a9097bc645812ec28004ac344d2133c0768f357a287782f3e583a3b488b",
+      "source_wav_sha256": "1f21307f9cfb42ef5c4ef1e690422bd32b35fdb3df8e8a896309076ffd0a9d01",
+      "archive_member": "TrainStation.5.flac",
+      "archive_prefix_sha256": "433041ea45f4be4824b9e46d49337603cb1b7bbe81f75b2bdd1d09f7c62a1876",
+      "location": "Manchester Piccadilly Station",
+      "start_seconds": 0,
+      "seconds": 30,
+      "split": "train"
+    },
+    "TrainStation-02": {
+      "file": "TrainStation-02.flac",
+      "flac_sha256": "4ea130e60cd40eba5ee432e2fac0655acdf42c7357bcbd268684f5646b1674ab",
+      "source_wav_sha256": "d66c3faa7e05b3efa1c352b1f4da943969d8c17a16345887040145e634997663",
+      "archive_member": "TrainStation.2.flac",
+      "archive_prefix_sha256": "7ff58a06c81a26f19cbd2c7eebdd6ab719683d249c3d8c56807726001577afa0",
+      "location": "Manchester Oxford Road Station",
+      "start_seconds": 0,
+      "seconds": 30,
+      "split": "train"
+    },
+    "TrainStation-06": {
+      "file": "TrainStation-06.flac",
+      "flac_sha256": "6c399d699d523165e9ef3979fa4006d2a60fca78afe6a125852351aed9d7a6fc",
+      "source_wav_sha256": "11e3f1d719e4c12fdbda4106440749895a32c8c21b858738bb92b775a3148f90",
+      "archive_member": "TrainStation.6.flac",
+      "archive_prefix_sha256": "100813445ea1da93540423a40e218c61777deb66e95af50549600f6a461819c3",
+      "location": "York Station",
+      "start_seconds": 0,
+      "seconds": 30,
+      "split": "train"
+    }
+  }
+}

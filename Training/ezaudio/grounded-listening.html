@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>场景音景与路线方向 · Affect Route Studio</title>
+<style>
+  :root { font: 16px/1.65 "Segoe UI", "Microsoft YaHei", sans-serif; color: #183731; background: #f5f5f0; }
+  * { box-sizing: border-box; }
+  main { max-width: 860px; margin: auto; padding: clamp(20px, 6vw, 64px) 20px; }
+  h1 { font-size: clamp(29px, 5.2vw, 46px); font-weight: 650; letter-spacing: -.045em; line-height: 1.2; margin: 0 0 12px; }
+  h2 { margin: 0 0 5px; font-size: 23px; }
+  p { margin: 0 0 14px; }
+  label { display: inline-flex; align-items: center; gap: 12px; font-weight: 600; margin: 10px 0 22px; }
+  select { padding: 6px 12px; border: 1px solid #81968e; border-radius: 5px; color: inherit; background: white; font: inherit; }
+  section { padding: 20px 0; border-top: 1px solid #b8c9bf; }
+  audio { display: block; width: 100%; margin-bottom: 8px; }
+  a { color: #14634f; }
+  nav { display: flex; gap: 8px 18px; flex-wrap: wrap; font-size: 14px; }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; text-align: left; font-variant-numeric: tabular-nums; }
+  th, td { padding: 7px 10px; border-bottom: 1px solid #dce4da; }
+  th { font-weight: 570; }
+  details, footer { margin-top: 20px; }
+  footer, .note { font-size: 14px; color: #486159; }
+  @media(max-width:500px) { th, td { padding: 6px 4px; font-size: 14px; } }
+</style>
+<main>
+  <h1>场景音景与路线方向</h1>
+  <p>选择一个场景。每组先播放 11 秒，停顿 0.7 秒，再播放另一段。两段的整体响度已匹配，每段内部的强弱变化完整保留。</p>
+  <label for="scene">听哪个场景
+    <select id="scene"><option value="coast">海岸</option><option value="forest">林地</option><option value="street">城市街道</option><option value="station">车站</option></select>
+  </label>
+  <section aria-labelledby="quality">
+    <h2 id="quality">同一路线，声音质感如何变化？</h2>
+    <p>先听旧版从噪声生成的音景，后听新版从场景实录出发、经轻度扩散编辑的音景。两段都从高唤醒走向低唤醒，使用同一条 VA 路线、同一个路线种子和相同的 EigenScape 微调权重。</p>
+    <audio id="qualityPlayer" controls preload="none" aria-label="旧版与新版同方向对照"></audio>
+    <nav id="qualityLinks"></nav>
+  </section>
+  <section aria-labelledby="direction">
+    <h2 id="direction">互换起点和终点，听得出方向吗？</h2>
+    <p>两段都使用新版。先听低效价、高唤醒走向正效价、低唤醒，再听相反方向。可以留意前景事件、远近感和声音的明暗。</p>
+    <audio id="directionPlayer" controls preload="none" aria-label="新版正向与反向对照"></audio>
+    <nav id="directionLinks"></nav>
+    <nav><a href="down-reference-trace.json">下降路线的 VA、参考声音和频带</a><a href="up-reference-trace.json">上升路线的 VA、参考声音和频带</a></nav>
+  </section>
+  <section aria-labelledby="valence">
+    <h2 id="valence">海岸，固定唤醒度后改变效价</h2>
+    <p>两段都将唤醒度固定为 0，使用同一组海岸实录与种子，并匹配响度。先听 5 秒效价 −0.35，第 5.7 秒开始听效价 +0.35。可以比较两段的音色。</p>
+    <audio controls preload="none" src="coast/fixed-arousal-valence.wav" aria-label="海岸固定唤醒度的效价对照"></audio>
+    <nav><a href="coast/fixed-arousal-valence.json">查看参考声音与输出频带</a></nav>
+  </section>
+  <details>
+    <summary>查看两端的实测变化与导出参数</summary>
+    <p class="note">每项均用末段减去起段，分别取第 8.5–10.5 秒和 0.5–2.5 秒。高频占比取 4–7.6 kHz 功率相对于 30 Hz–7.6 kHz 总功率，对整体增益不敏感。</p>
+    <div class="scroll"><table>
+      <thead><tr><th>版本</th><th>唤醒方向</th><th>RMS 变化</th><th>高频占比变化</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <p id="middle" class="note"></p>
+    <p id="source" class="note"></p>
+    <nav id="provenance"></nav>
+  </details>
+  <footer>效价与唤醒度是研究者指定的目标。指标描述导出波形的变化，方向是否可辨、是否更舒适以及参与者实际感受，需分别听测。<a href="metrics.json">下载声学测量</a></footer>
+</main>
+<script type="application/json" id="measurements">__METRICS_JSON__</script>
+<script>
+const metrics = JSON.parse(document.getElementById("measurements").textContent);
+const el = id => document.getElementById(id);
+function links(id, items) {
+  const nav = el(id);
+  nav.replaceChildren();
+  for (const [label, target] of items) {
+    const a = document.createElement("a");
+    a.textContent = label;
+    a.href = target;
+    nav.append(a);
+  }
+}
+function signed(value) { return (value > 0 ? "+" : "") + value.toFixed(1) + " dB"; }
+function refresh() {
+  const scene = el("scene").value;
+  const comparison = metrics.scenes[scene];
+  el("qualityPlayer").src = scene + "/old-down_vs_new-down.wav";
+  el("directionPlayer").src = scene + "/new-down_vs_new-up.wav";
+  const old = "../EzAudio/routes/" + scene + "/down/eigenscape/";
+  const down = "routes/" + scene + "/down/grounded/";
+  const up = "routes/" + scene + "/up/grounded/";
+  links("qualityLinks", [["旧版原始音频",old+"soundscape.wav"], ["新版原始音频",down+"soundscape.wav"]]);
+  links("directionLinks", [["下降路线 · 声音",down+"soundscape.wav"],["上升路线 · 声音",up+"soundscape.wav"],["下降路线 · 触觉波形",down+"haptic.wav"],["上升路线 · 触觉波形",up+"haptic.wav"]]);
+  links("provenance", [["旧版路线参数",old+"route.json"],["新版下降路线参数",down+"route.json"],["新版上升路线参数",up+"route.json"]]);
+  el("rows").replaceChildren();
+  for (const [key, version, route] of [
+    ["old_down","旧版","下降"],["old_up","旧版","上升"],["new_down","新版","下降"],["new_up","新版","上升"]
+  ]) {
+    const item = comparison.routes[key], tr = document.createElement("tr");
+    for (const text of [version,route,signed(item.endMinusStartRmsDb),signed(item.endMinusStartRelativeHighbandDb)]) {
+      const td = document.createElement("td"); td.textContent = text; tr.append(td);
+    }
+    el("rows").append(tr);
+  }
+  const {old: oldMid, new: newMid} = comparison.directionAgreement;
+  el("middle").textContent = "正反两条路线在第 5–6 秒的 16,000 个 PCM 采样点中，旧版有 " +
+    oldMid.midpointEqualPcmSamples.toLocaleString("zh-CN") + " 个数值相同，新版有 " +
+    newMid.midpointEqualPcmSamples.toLocaleString("zh-CN") + " 个相同。";
+  el("source").textContent = "新版下降路线的 EigenScape 实录为 " +
+    comparison.routes.new_down.recordingSources.join("、") + "。沿此路线检索的 NESSTI 参考包括 " +
+    comparison.routes.new_down.groundedReferences.join("、") + "。";
+}
+for (const player of document.querySelectorAll("audio")) {
+  player.addEventListener("play", () => { for (const other of document.querySelectorAll("audio")) if (player !== other) other.pause(); });
+}
+el("scene").addEventListener("change",refresh);
+refresh();
+</script>
+</html>

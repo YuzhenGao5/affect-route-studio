@@ -1,0 +1,132 @@
+{
+  "scope": "Three additional desktop Unity exports. Playback clock was observed for 0.25 seconds after the full AudioClip was loaded and compared sample by sample. Long-duration rendering and export are verified; continuous headset listening and emotional response were not measured.",
+  "authoredVA": {
+    "start": [
+      -0.55,
+      0.7
+    ],
+    "end": [
+      0.55,
+      -0.65
+    ]
+  },
+  "soloCheckpointSha256": "c003ff9eed444614a2c22230269ee133606b00b01c7cb1c15167b76cfe899a9a",
+  "notes": "Same-class seed checks repeat the 20-second example with the same VA points, source and weights. Spectral distance is mean gain-invariant Jensen-Shannon distance (0\u20131) over 24 log bands in time-aligned 64 ms frames, excluding the first and last 0.5 s. Runtime includes any concurrent service queue delay. AST is an independent automatic tagger. See source-recognition.json for its label definitions. No source recordings are embedded in this report.",
+  "routes": [
+    {
+      "theme": "street",
+      "routeSeed": 818171,
+      "seconds": 120,
+      "source": "footsteps",
+      "strategy": "direct",
+      "generationSeconds": 355.168,
+      "audioSha256": "ee9e0b231fa6bf5d776736c3d3e5ca1d37a1aa068433bb6f0cf5374bd2c42318",
+      "hapticSha256": "b84f0910bf52f4e3cd68f3c0d1a81c897c5689aad8a661fb825212517d72551c",
+      "audioFrames16k": 1920000,
+      "vibrationFrames2048Hz": 245760,
+      "loadedAudioClipAndAdvancedPlaybackClock": true,
+      "windows": 34,
+      "distinctWindowPcmHashes": 34,
+      "overlapSamplesCompared": 800000,
+      "maxOverlapAbsDifferenceLsb": 0,
+      "maxExportToServiceAbsDifferenceLsbExcludingEndpointFades": 1,
+      "clippedSamples": 0,
+      "longestDigitalSilenceMs": 10,
+      "arousalRmsSpearman": 0.443,
+      "endMinusStartDb": -6.922,
+      "astAmongEight": "footsteps",
+      "astFamilyRankOf527": 10,
+      "astLongSections": [
+        {
+          "start": 0,
+          "end": 20,
+          "amongEight": "footsteps",
+          "familyRankOf527": 7
+        },
+        {
+          "start": 50,
+          "end": 70,
+          "amongEight": "footsteps",
+          "familyRankOf527": 15
+        },
+        {
+          "start": 100,
+          "end": 120,
+          "amongEight": "footsteps",
+          "familyRankOf527": 14
+        }
+      ],
+      "longestExactZeroRunMsInsideEndpointFadesExcluded": 0.75
+    },
+    {
+      "theme": "forest",
+      "routeSeed": 271830,
+      "seconds": 20,
+      "source": "chirping_birds",
+      "strategy": "primed",
+      "generationSeconds": 82.703,
+      "audioSha256": "ebc43915338858cb255ebd4ed1f588b6cdfc9e03f2bde1a285d2f4bd83e950ab",
+      "hapticSha256": "a0d165a80ec56ef4c1e78da7c93d6472575aace1bc846f9f4b03f19eab401f4d",
+      "audioFrames16k": 320000,
+      "vibrationFrames2048Hz": 40960,
+      "loadedAudioClipAndAdvancedPlaybackClock": true,
+      "windows": 6,
+      "distinctWindowPcmHashes": 6,
+      "overlapSamplesCompared": 160000,
+      "maxOverlapAbsDifferenceLsb": 0,
+      "maxExportToServiceAbsDifferenceLsbExcludingEndpointFades": 0,
+      "clippedSamples": 0,
+      "longestDigitalSilenceMs": 0,
+      "arousalRmsSpearman": 0.517,
+      "endMinusStartDb": -20.696,
+      "astAmongEight": "chirping_birds",
+      "astFamilyRankOf527": 1,
+      "astLongSections": [],
+      "differentSeedCheck": {
+        "baselineSeed": 271828,
+        "baselineAudioSha256": "4412712734bdbf9d74601f37aacef13dba2c30817b15196217bfee25f0c1fb75",
+        "sameThemeSourceDurationVaEndpointsAndWeights": true,
+        "differentWavSha256": true,
+        "fractionOfUnequalPcmSamples": 0.998416,
+        "sampleCorrelation": -0.002065,
+        "averageWindowSpectralDistance": 0.4996
+      },
+      "longestExactZeroRunMsInsideEndpointFadesExcluded": 0.125
+    },
+    {
+      "theme": "street",
+      "routeSeed": 271830,
+      "seconds": 20,
+      "source": "engine",
+      "strategy": "direct",
+      "generationSeconds": 99.732,
+      "audioSha256": "7c2d646accc17fa047b4923f4317919dad81ec90d85d3b93b6aa210a5d5fca72",
+      "hapticSha256": "9c785f7c0d84092082394e9f88f893eb35b751b18433573333db04dd96f8300f",
+      "audioFrames16k": 320000,
+      "vibrationFrames2048Hz": 40960,
+      "loadedAudioClipAndAdvancedPlaybackClock": true,
+      "windows": 6,
+      "distinctWindowPcmHashes": 6,
+      "overlapSamplesCompared": 160000,
+      "maxOverlapAbsDifferenceLsb": 0,
+      "maxExportToServiceAbsDifferenceLsbExcludingEndpointFades": 1,
+      "clippedSamples": 0,
+      "longestDigitalSilenceMs": 0,
+      "arousalRmsSpearman": 0.904,
+      "endMinusStartDb": -7.364,
+      "astAmongEight": "engine",
+      "astFamilyRankOf527": 13,
+      "astLongSections": [],
+      "differentSeedCheck": {
+        "baselineSeed": 271828,
+        "baselineAudioSha256": "724623b5fb04a59dc41b667e9b5e12f2d5b8d80a7edf60b3b508ddd143093aee",
+        "sameThemeSourceDurationVaEndpointsAndWeights": true,
+        "differentWavSha256": true,
+        "fractionOfUnequalPcmSamples": 0.999256,
+        "sampleCorrelation": 0.137833,
+        "averageWindowSpectralDistance": 0.5448
+      },
+      "longestExactZeroRunMsInsideEndpointFadesExcluded": 0.0625
+    }
+  ]
+}

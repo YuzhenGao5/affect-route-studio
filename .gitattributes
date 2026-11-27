@@ -1,0 +1,14 @@
+# Keep original data bytes on Windows and on other operating systems. Saved
+# routes, pretrained assets and training manifests refer to their SHA-256 hashes.
+Builds/** -text
+Assets/Resources/AffectToolkit/** -text
+Training/**/*.json -text
+Training/**/*.csv -text
+*.wav binary
+*.flac binary
+*.pt binary
+*.npz binary
+*.onnx binary
+*.dll binary
+*.exe binary
+*.png binary

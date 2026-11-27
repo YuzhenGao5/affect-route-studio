@@ -1,0 +1,22 @@
+{
+  "coast": {
+    "label": "海岸",
+    "eigenscapeClass": "Beach",
+    "prompt": "A field recording on a beach. Sea waves wash onto the shore with wind in the background."
+  },
+  "forest": {
+    "label": "林地",
+    "eigenscapeClass": "Woodland",
+    "prompt": "A field recording in woodland. Birds call in the distance and leaves rustle in the breeze."
+  },
+  "street": {
+    "label": "城市街道",
+    "eigenscapeClass": "Busy Street",
+    "prompt": "A field recording on a busy city street. Road traffic and passing vehicles fill the background."
+  },
+  "station": {
+    "label": "火车站",
+    "eigenscapeClass": "Train Station",
+    "prompt": "A field recording at a railway station. Trains and platform activity can be heard."
+  }
+}

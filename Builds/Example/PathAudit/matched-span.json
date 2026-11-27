@@ -1,0 +1,343 @@
+{
+  "description": "Matched 0.70 waypoint span. Each pair varies one coordinate of the middle waypoint with a common start, end and timing. Signed differences are higher minus lower coordinate.",
+  "seed": 271828,
+  "intervalsSeconds": {
+    "early": [
+      0.5,
+      2.5
+    ],
+    "middle": [
+      4.5,
+      6.5
+    ],
+    "late": [
+      8.5,
+      10.5
+    ]
+  },
+  "units": "20log10 of the digital RMS of PCM divided by full scale. Haptic RMS is a drive waveform measure.",
+  "conditions": {
+    "arousal": [
+      "via-a035-high",
+      "via-a035-low"
+    ],
+    "valence": [
+      "via-vpos",
+      "via-vneg"
+    ]
+  },
+  "scenes": {
+    "coast": {
+      "arousal": {
+        "early": {
+          "audioRmsDbfs": 0.638,
+          "hapticRmsDbfs": 0.046,
+          "audioHighShareDb": 0.957,
+          "bandShareDifferencesDb": [
+            -0.931,
+            0.264,
+            0.618,
+            0.922
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 0.684
+        },
+        "middle": {
+          "audioRmsDbfs": 8.609,
+          "hapticRmsDbfs": 0.439,
+          "audioHighShareDb": 6.26,
+          "bandShareDifferencesDb": [
+            -1.163,
+            -0.641,
+            7.655,
+            6.234
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 3.923
+        },
+        "late": {
+          "audioRmsDbfs": 1.121,
+          "hapticRmsDbfs": 0.103,
+          "audioHighShareDb": 1.065,
+          "bandShareDifferencesDb": [
+            0.234,
+            -0.162,
+            -0.301,
+            1.059
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 0.439
+        }
+      },
+      "valence": {
+        "early": {
+          "audioRmsDbfs": 0.225,
+          "hapticRmsDbfs": 0.017,
+          "audioHighShareDb": -0.562,
+          "bandShareDifferencesDb": [
+            0.37,
+            -0.143,
+            0.01,
+            -0.555
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 0.269
+        },
+        "middle": {
+          "audioRmsDbfs": -1.041,
+          "hapticRmsDbfs": -5.83,
+          "audioHighShareDb": 2.88,
+          "bandShareDifferencesDb": [
+            -1.196,
+            0.372,
+            2.21,
+            2.886
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 1.666
+        },
+        "late": {
+          "audioRmsDbfs": -0.994,
+          "hapticRmsDbfs": -0.091,
+          "audioHighShareDb": 2.302,
+          "bandShareDifferencesDb": [
+            -0.856,
+            0.514,
+            1.714,
+            2.273
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 1.339
+        }
+      }
+    },
+    "forest": {
+      "arousal": {
+        "early": {
+          "audioRmsDbfs": 0.496,
+          "hapticRmsDbfs": 0.045,
+          "audioHighShareDb": 0.784,
+          "bandShareDifferencesDb": [
+            -1.083,
+            -0.217,
+            0.304,
+            0.792
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 0.599
+        },
+        "middle": {
+          "audioRmsDbfs": 6.6,
+          "hapticRmsDbfs": 0.288,
+          "audioHighShareDb": 2.821,
+          "bandShareDifferencesDb": [
+            0.223,
+            -1.545,
+            1.553,
+            4.239
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 1.89
+        },
+        "late": {
+          "audioRmsDbfs": 1.006,
+          "hapticRmsDbfs": 0.091,
+          "audioHighShareDb": 2.495,
+          "bandShareDifferencesDb": [
+            0.083,
+            -0.387,
+            0.393,
+            2.587
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 0.862
+        }
+      },
+      "valence": {
+        "early": {
+          "audioRmsDbfs": 0.115,
+          "hapticRmsDbfs": 0.011,
+          "audioHighShareDb": -0.392,
+          "bandShareDifferencesDb": [
+            0.481,
+            0.011,
+            0.061,
+            -0.356
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 0.227
+        },
+        "middle": {
+          "audioRmsDbfs": -0.355,
+          "hapticRmsDbfs": -5.756,
+          "audioHighShareDb": 2.069,
+          "bandShareDifferencesDb": [
+            -1.799,
+            -0.329,
+            1.595,
+            1.947
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 1.418
+        },
+        "late": {
+          "audioRmsDbfs": -0.306,
+          "hapticRmsDbfs": -0.03,
+          "audioHighShareDb": 1.967,
+          "bandShareDifferencesDb": [
+            -1.534,
+            -0.178,
+            1.223,
+            1.89
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 1.206
+        }
+      }
+    },
+    "street": {
+      "arousal": {
+        "early": {
+          "audioRmsDbfs": 0.554,
+          "hapticRmsDbfs": 0.029,
+          "audioHighShareDb": 1.057,
+          "bandShareDifferencesDb": [
+            -0.634,
+            0.268,
+            0.872,
+            1.234
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 0.752
+        },
+        "middle": {
+          "audioRmsDbfs": 7.079,
+          "hapticRmsDbfs": 0.287,
+          "audioHighShareDb": 5.221,
+          "bandShareDifferencesDb": [
+            -0.352,
+            -0.22,
+            1.977,
+            5.686
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 2.059
+        },
+        "late": {
+          "audioRmsDbfs": 0.673,
+          "hapticRmsDbfs": 0.071,
+          "audioHighShareDb": 1.15,
+          "bandShareDifferencesDb": [
+            0.847,
+            -0.24,
+            -0.27,
+            1.201
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 0.639
+        }
+      },
+      "valence": {
+        "early": {
+          "audioRmsDbfs": 0.342,
+          "hapticRmsDbfs": 0.017,
+          "audioHighShareDb": -0.697,
+          "bandShareDifferencesDb": [
+            0.354,
+            -0.37,
+            -0.27,
+            -0.826
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 0.455
+        },
+        "middle": {
+          "audioRmsDbfs": -0.713,
+          "hapticRmsDbfs": -5.787,
+          "audioHighShareDb": 2.375,
+          "bandShareDifferencesDb": [
+            -0.993,
+            0.622,
+            2.119,
+            2.83
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 1.641
+        },
+        "late": {
+          "audioRmsDbfs": -0.339,
+          "hapticRmsDbfs": -0.035,
+          "audioHighShareDb": 1.41,
+          "bandShareDifferencesDb": [
+            -1.489,
+            0.087,
+            0.841,
+            1.363
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 0.945
+        }
+      }
+    },
+    "station": {
+      "arousal": {
+        "early": {
+          "audioRmsDbfs": 0.477,
+          "hapticRmsDbfs": 0.04,
+          "audioHighShareDb": 0.39,
+          "bandShareDifferencesDb": [
+            -0.61,
+            0.269,
+            -0.093,
+            0.585
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 0.389
+        },
+        "middle": {
+          "audioRmsDbfs": 7.482,
+          "hapticRmsDbfs": 0.389,
+          "audioHighShareDb": -0.434,
+          "bandShareDifferencesDb": [
+            0.441,
+            -0.553,
+            -0.801,
+            0.544
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 0.585
+        },
+        "late": {
+          "audioRmsDbfs": 0.942,
+          "hapticRmsDbfs": 0.098,
+          "audioHighShareDb": 0.561,
+          "bandShareDifferencesDb": [
+            0.611,
+            -0.184,
+            -0.604,
+            0.602
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 0.5
+        }
+      },
+      "valence": {
+        "early": {
+          "audioRmsDbfs": 0.155,
+          "hapticRmsDbfs": 0.013,
+          "audioHighShareDb": -0.362,
+          "bandShareDifferencesDb": [
+            0.427,
+            -0.195,
+            -0.029,
+            -0.448
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 0.275
+        },
+        "middle": {
+          "audioRmsDbfs": -0.715,
+          "hapticRmsDbfs": -5.799,
+          "audioHighShareDb": 2.388,
+          "bandShareDifferencesDb": [
+            -1.009,
+            0.653,
+            2.215,
+            2.82
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 1.674
+        },
+        "late": {
+          "audioRmsDbfs": -0.462,
+          "hapticRmsDbfs": -0.05,
+          "audioHighShareDb": 1.666,
+          "bandShareDifferencesDb": [
+            -1.184,
+            0.267,
+            1.346,
+            1.845
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 1.16
+        }
+      }
+    }
+  }
+}

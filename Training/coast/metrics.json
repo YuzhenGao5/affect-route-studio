@@ -1,0 +1,27 @@
+{
+  "source": "ESC-50",
+  "gitRevision": "33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6",
+  "trainingFolds": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "evaluationFold": 5,
+  "trainingClips": 96,
+  "testClips": 24,
+  "trainingSourceRecordings": 75,
+  "heldOutSourceRecordings": 16,
+  "categories": [
+    "sea_waves",
+    "wind",
+    "rain"
+  ],
+  "evaluation": {
+    "noisePredictionMSE": 0.395719,
+    "classDiagonalDenoiserMSE": 0.451072
+  },
+  "featureDimensions": 90,
+  "reverseSteps": 40,
+  "metadataSHA256": "ca660da60191a97de289983a05821c9382d852a38a2ba8428980816b68cf6246"
+}

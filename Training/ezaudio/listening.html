@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>音景微调前后试听 · Affect Route Studio</title>
+<style>
+:root{font:16px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;color:#1a302f;background:#f4f5f0}*{box-sizing:border-box}body{max-width:870px;margin:0 auto;padding:46px 20px}h1{font-size:clamp(29px,6vw,48px);letter-spacing:-.04em;line-height:1.15;margin:0 0 14px}p{margin:8px 0 19px}select{background:white;color:inherit;font:inherit;border:1px solid #83928a;border-radius:4px;padding:5px;max-width:100%}label{display:inline-grid;gap:3px;margin:8px 16px 8px 0;font-size:14px}article{border-top:1px solid #bac5bc;padding:18px 0;display:grid;grid-template-columns:1fr 2fr;align-items:center;gap:6px 20px}h2{font-size:21px;margin:0}audio{width:100%;min-width:0}a{color:#11594d}nav a{display:inline-block;margin-right:12px;font-size:14px}nav{grid-column:2}#info{margin:18px 0}footer{margin-top:32px;color:#465650;font-size:13px}@media(max-width:650px){article{grid-template-columns:1fr}nav{grid-column:1}}
+</style>
+<main><h1>音景微调前后试听</h1><p><strong><a href="../Grounded/index.html">听新版实录引导扩散 · 正反路线与旧版对照 →</a></strong></p><p>本页每组先播放 EzAudio 预训练版，停顿 0.7 秒，再播放 EigenScape 微调版。两版使用同一场景提示、参考起伏和随机种子，试听文件已匹配响度。</p>
+<label>对照类型<select id="mode"><option value="route">完整 VA 路线 · Unity 导出</option><option value="clip">单段声音 · 固定能量包络</option></select></label>
+<label>参考曲线<select id="curve"></select></label><p id="info" aria-live="polite"></p><section id="tracks"></section>
+<footer>V 为效价，A 为唤醒度。坐标描述创作目标或参考原声的听者评分。生成音景引起的感受需要单独测量。原始 WAV 保留导出的音量。</footer></main>
+<script>
+const mode = document.getElementById("mode"), curve = document.getElementById("curve");
+const scenes = {coast:"海岸",forest:"林地",street:"城市街道",station:"火车站"};
+const choices = {route:{down:"高唤醒 → 低唤醒",up:"低唤醒 → 高唤醒"},clip:{firealarm:"Firealarm 参考包络",musicbox:"Musicbox 参考包络"}};
+function link(nav,text,path){const a=document.createElement("a");a.textContent=text;a.href=path;nav.append(a)}
+function render(){
+  const route=mode.value==="route", ref=curve.value, section=document.getElementById("tracks");
+  section.replaceChildren();
+  const desc=route?(ref==="down"?"(−0.35, +0.72) → (+0.42, −0.65)":"(+0.42, −0.65) → (−0.35, +0.72)")+"。每版 11 秒，三个重叠窗口，11.7 秒开始播放微调版。":"每版 5 秒，5.7 秒开始播放微调版。参考声音只提供相对强弱起伏，场景由提示词指定。";
+  document.getElementById("info").textContent=desc;
+  for(const [id,name] of Object.entries(scenes)){
+    const dir=(route?"routes/":"")+id+"/"+ref+"/";
+    const row=document.createElement("article"), title=document.createElement("h2"), player=document.createElement("audio"), nav=document.createElement("nav");
+    title.textContent=name;player.controls=true;player.preload="none";player.src=dir+"AB.wav";player.setAttribute("aria-label",name+"微调前后试听");
+    player.addEventListener("play",()=>{for(const other of section.querySelectorAll("audio"))if(other!==player)other.pause()});
+    link(nav,"原始预训练 WAV",dir+(route?"pretrained/soundscape.wav":"before.wav"));link(nav,"原始微调 WAV",dir+(route?"eigenscape/soundscape.wav":"after.wav"));
+    if(route){link(nav,"触觉波形",dir+"eigenscape/haptic.wav");link(nav,"路线参数",dir+"eigenscape/route.json")}
+    row.append(title,player,nav);section.append(row);
+  }
+}
+function selectMode(){curve.replaceChildren();for(const [value,label] of Object.entries(choices[mode.value]))curve.add(new Option(label,value));render()}
+mode.addEventListener("change",selectMode);curve.addEventListener("change",render);selectMode();
+</script></html>

@@ -1,0 +1,516 @@
+{
+  "sampleRate": 16000,
+  "bandsHz": [
+    [
+      80,
+      250
+    ],
+    [
+      250,
+      1000
+    ],
+    [
+      1000,
+      4000
+    ],
+    [
+      4000,
+      7800
+    ]
+  ],
+  "routes": {
+    "coast/271828": {
+      "startRmsDbfs": -19.48531684048796,
+      "endRmsDbfs": -26.219401368989075,
+      "rmsDbfs": -23.713435651780333,
+      "audioPeak": 0.5571,
+      "relativeBandPowerDb": [
+        -8.899,
+        -4.478,
+        -4.816,
+        -7.337
+      ],
+      "spectralCentroidHz": 2021.3,
+      "arousalRmsSpearman": 0.557,
+      "endMinusStartDb": -6.734,
+      "longestDigitalSilenceMs": 0,
+      "decoderCrossfades": [
+        {
+          "centerSeconds": 7,
+          "nextTileOnlyAfterSeconds": 7.5,
+          "adjacentSampleDifference": 0.083344,
+          "nearbyP99Difference": 0.12647,
+          "rmsAfterMinusBeforeDb": 1.877
+        },
+        {
+          "centerSeconds": 13,
+          "nextTileOnlyAfterSeconds": 13.5,
+          "adjacentSampleDifference": 0.041046,
+          "nearbyP99Difference": 0.146481,
+          "rmsAfterMinusBeforeDb": 1.382
+        }
+      ]
+    },
+    "coast/314159": {
+      "startRmsDbfs": -30.544357374809664,
+      "endRmsDbfs": -39.400182421098265,
+      "rmsDbfs": -34.04802285107037,
+      "audioPeak": 0.6429,
+      "relativeBandPowerDb": [
+        -28.241,
+        -24.222,
+        -6.284,
+        -1.195
+      ],
+      "spectralCentroidHz": 5883.5,
+      "arousalRmsSpearman": 0.851,
+      "endMinusStartDb": -8.856,
+      "longestDigitalSilenceMs": 0,
+      "decoderCrossfades": [
+        {
+          "centerSeconds": 7,
+          "nextTileOnlyAfterSeconds": 7.5,
+          "adjacentSampleDifference": 0.014313,
+          "nearbyP99Difference": 0.09334,
+          "rmsAfterMinusBeforeDb": 1.223
+        },
+        {
+          "centerSeconds": 13,
+          "nextTileOnlyAfterSeconds": 13.5,
+          "adjacentSampleDifference": 0.022583,
+          "nearbyP99Difference": 0.085759,
+          "rmsAfterMinusBeforeDb": -1.97
+        }
+      ]
+    },
+    "forest/271828": {
+      "startRmsDbfs": -19.304972588207406,
+      "endRmsDbfs": -31.07133287424884,
+      "rmsDbfs": -26.792232820739063,
+      "audioPeak": 0.7519,
+      "relativeBandPowerDb": [
+        -41.962,
+        -33.127,
+        -2.863,
+        -3.167
+      ],
+      "spectralCentroidHz": 3971.6,
+      "arousalRmsSpearman": 0.343,
+      "endMinusStartDb": -11.766,
+      "longestDigitalSilenceMs": 0,
+      "decoderCrossfades": [
+        {
+          "centerSeconds": 5,
+          "nextTileOnlyAfterSeconds": 5.5,
+          "adjacentSampleDifference": 0.002899,
+          "nearbyP99Difference": 0.038279,
+          "rmsAfterMinusBeforeDb": -1.366
+        },
+        {
+          "centerSeconds": 11,
+          "nextTileOnlyAfterSeconds": 11.5,
+          "adjacentSampleDifference": 0.005157,
+          "nearbyP99Difference": 0.061524,
+          "rmsAfterMinusBeforeDb": 0.119
+        },
+        {
+          "centerSeconds": 17,
+          "nextTileOnlyAfterSeconds": 17.5,
+          "adjacentSampleDifference": 0.001709,
+          "nearbyP99Difference": 0.044863,
+          "rmsAfterMinusBeforeDb": -1.184
+        }
+      ]
+    },
+    "forest/314159": {
+      "startRmsDbfs": -14.983309273568633,
+      "endRmsDbfs": -26.057786904504713,
+      "rmsDbfs": -19.333286886700524,
+      "audioPeak": 0.7469,
+      "relativeBandPowerDb": [
+        -40.182,
+        -35.811,
+        -11.324,
+        -0.334
+      ],
+      "spectralCentroidHz": 4602.8,
+      "arousalRmsSpearman": 0.925,
+      "endMinusStartDb": -11.074,
+      "longestDigitalSilenceMs": 0,
+      "decoderCrossfades": [
+        {
+          "centerSeconds": 5,
+          "nextTileOnlyAfterSeconds": 5.5,
+          "adjacentSampleDifference": 0.047241,
+          "nearbyP99Difference": 0.483599,
+          "rmsAfterMinusBeforeDb": 1.569
+        },
+        {
+          "centerSeconds": 11,
+          "nextTileOnlyAfterSeconds": 11.5,
+          "adjacentSampleDifference": 0.089813,
+          "nearbyP99Difference": 0.388292,
+          "rmsAfterMinusBeforeDb": -1.216
+        },
+        {
+          "centerSeconds": 17,
+          "nextTileOnlyAfterSeconds": 17.5,
+          "adjacentSampleDifference": 0.019348,
+          "nearbyP99Difference": 0.164803,
+          "rmsAfterMinusBeforeDb": 0.432
+        }
+      ]
+    },
+    "street/271828": {
+      "startRmsDbfs": -15.670054559130053,
+      "endRmsDbfs": -24.44142664085126,
+      "rmsDbfs": -18.53206286587325,
+      "audioPeak": 0.8809,
+      "relativeBandPowerDb": [
+        -5.195,
+        -2.03,
+        -13.591,
+        -15.627
+      ],
+      "spectralCentroidHz": 482.6,
+      "arousalRmsSpearman": 0.941,
+      "endMinusStartDb": -8.771,
+      "longestDigitalSilenceMs": 0,
+      "decoderCrossfades": [
+        {
+          "centerSeconds": 7,
+          "nextTileOnlyAfterSeconds": 7.5,
+          "adjacentSampleDifference": 0.012695,
+          "nearbyP99Difference": 0.154723,
+          "rmsAfterMinusBeforeDb": -0.159
+        },
+        {
+          "centerSeconds": 13,
+          "nextTileOnlyAfterSeconds": 13.5,
+          "adjacentSampleDifference": 0.080261,
+          "nearbyP99Difference": 0.095249,
+          "rmsAfterMinusBeforeDb": -0.203
+        }
+      ]
+    },
+    "street/314159": {
+      "startRmsDbfs": -26.134074928787086,
+      "endRmsDbfs": -52.6135130333664,
+      "rmsDbfs": -32.885579597125165,
+      "audioPeak": 0.4138,
+      "relativeBandPowerDb": [
+        -5.763,
+        -7.335,
+        -5.978,
+        -5.265
+      ],
+      "spectralCentroidHz": 839.8,
+      "arousalRmsSpearman": 0.801,
+      "endMinusStartDb": -26.479,
+      "longestDigitalSilenceMs": 30,
+      "decoderCrossfades": [
+        {
+          "centerSeconds": 7,
+          "nextTileOnlyAfterSeconds": 7.5,
+          "adjacentSampleDifference": 0.005157,
+          "nearbyP99Difference": 0.019503,
+          "rmsAfterMinusBeforeDb": 2.381
+        },
+        {
+          "centerSeconds": 13,
+          "nextTileOnlyAfterSeconds": 13.5,
+          "adjacentSampleDifference": 0.001831,
+          "nearbyP99Difference": 0.005066,
+          "rmsAfterMinusBeforeDb": 0.692
+        }
+      ]
+    },
+    "station/271828": {
+      "startRmsDbfs": -15.86434041328626,
+      "endRmsDbfs": -27.086144898137796,
+      "rmsDbfs": -20.294527486528445,
+      "audioPeak": 0.8557,
+      "relativeBandPowerDb": [
+        -9.352,
+        -9.352,
+        -3.105,
+        -5.55
+      ],
+      "spectralCentroidHz": 2873.1,
+      "arousalRmsSpearman": 0.975,
+      "endMinusStartDb": -11.222,
+      "longestDigitalSilenceMs": 0,
+      "decoderCrossfades": [
+        {
+          "centerSeconds": 5,
+          "nextTileOnlyAfterSeconds": 5.5,
+          "adjacentSampleDifference": 0.060699,
+          "nearbyP99Difference": 0.410125,
+          "rmsAfterMinusBeforeDb": 0.15
+        },
+        {
+          "centerSeconds": 11,
+          "nextTileOnlyAfterSeconds": 11.5,
+          "adjacentSampleDifference": 0.036316,
+          "nearbyP99Difference": 0.267131,
+          "rmsAfterMinusBeforeDb": 0.172
+        },
+        {
+          "centerSeconds": 17,
+          "nextTileOnlyAfterSeconds": 17.5,
+          "adjacentSampleDifference": 0.046967,
+          "nearbyP99Difference": 0.195681,
+          "rmsAfterMinusBeforeDb": 0.305
+        }
+      ]
+    },
+    "station/314159": {
+      "startRmsDbfs": -15.402249877828764,
+      "endRmsDbfs": -32.91671722518362,
+      "rmsDbfs": -18.443456468821303,
+      "audioPeak": 0.8444,
+      "relativeBandPowerDb": [
+        -35.556,
+        -33.505,
+        -0.787,
+        -7.825
+      ],
+      "spectralCentroidHz": 3004.2,
+      "arousalRmsSpearman": 0.939,
+      "endMinusStartDb": -17.514,
+      "longestDigitalSilenceMs": 30,
+      "decoderCrossfades": [
+        {
+          "centerSeconds": 7,
+          "nextTileOnlyAfterSeconds": 7.5,
+          "adjacentSampleDifference": 0.106079,
+          "nearbyP99Difference": 0.438397,
+          "rmsAfterMinusBeforeDb": 0.182
+        },
+        {
+          "centerSeconds": 13,
+          "nextTileOnlyAfterSeconds": 13.5,
+          "adjacentSampleDifference": 0.101227,
+          "nearbyP99Difference": 0.172776,
+          "rmsAfterMinusBeforeDb": -0.472
+        }
+      ]
+    },
+    "controls/a-high": {
+      "startRmsDbfs": -19.165140432968492,
+      "endRmsDbfs": -18.564845028161738,
+      "rmsDbfs": -20.301233806453585,
+      "audioPeak": 0.6055,
+      "relativeBandPowerDb": [
+        -9.569,
+        -7.251,
+        -3.73,
+        -5.566
+      ],
+      "spectralCentroidHz": 2736.3,
+      "arousalRmsSpearman": null,
+      "endMinusStartDb": 0.6,
+      "longestDigitalSilenceMs": 0,
+      "decoderCrossfades": [
+        {
+          "centerSeconds": 7,
+          "nextTileOnlyAfterSeconds": 7.5,
+          "adjacentSampleDifference": 0.132324,
+          "nearbyP99Difference": 0.217538,
+          "rmsAfterMinusBeforeDb": 0.975
+        },
+        {
+          "centerSeconds": 13,
+          "nextTileOnlyAfterSeconds": 13.5,
+          "adjacentSampleDifference": 0.033752,
+          "nearbyP99Difference": 0.297549,
+          "rmsAfterMinusBeforeDb": 1.239
+        }
+      ]
+    },
+    "controls/a-low": {
+      "startRmsDbfs": -25.649994896232812,
+      "endRmsDbfs": -28.5974043548677,
+      "rmsDbfs": -28.75921503280373,
+      "audioPeak": 0.3053,
+      "relativeBandPowerDb": [
+        -14.376,
+        -4.875,
+        -3.889,
+        -6.39
+      ],
+      "spectralCentroidHz": 2422.0,
+      "arousalRmsSpearman": null,
+      "endMinusStartDb": -2.947,
+      "longestDigitalSilenceMs": 0,
+      "decoderCrossfades": [
+        {
+          "centerSeconds": 7,
+          "nextTileOnlyAfterSeconds": 7.5,
+          "adjacentSampleDifference": 0.039978,
+          "nearbyP99Difference": 0.094764,
+          "rmsAfterMinusBeforeDb": 0.633
+        },
+        {
+          "centerSeconds": 13,
+          "nextTileOnlyAfterSeconds": 13.5,
+          "adjacentSampleDifference": 0.088043,
+          "nearbyP99Difference": 0.09949,
+          "rmsAfterMinusBeforeDb": 1.233
+        }
+      ]
+    },
+    "controls/v-high": {
+      "startRmsDbfs": -22.474307399164818,
+      "endRmsDbfs": -22.10344634817414,
+      "rmsDbfs": -23.660302973270554,
+      "audioPeak": 0.4153,
+      "relativeBandPowerDb": [
+        -19.291,
+        -8.024,
+        -3.597,
+        -4.048
+      ],
+      "spectralCentroidHz": 3447.2,
+      "arousalRmsSpearman": null,
+      "endMinusStartDb": 0.371,
+      "longestDigitalSilenceMs": 0,
+      "decoderCrossfades": [
+        {
+          "centerSeconds": 7,
+          "nextTileOnlyAfterSeconds": 7.5,
+          "adjacentSampleDifference": 0.125458,
+          "nearbyP99Difference": 0.215521,
+          "rmsAfterMinusBeforeDb": 0.779
+        },
+        {
+          "centerSeconds": 13,
+          "nextTileOnlyAfterSeconds": 13.5,
+          "adjacentSampleDifference": 0.140045,
+          "nearbyP99Difference": 0.230453,
+          "rmsAfterMinusBeforeDb": 1.376
+        }
+      ]
+    },
+    "controls/v-low": {
+      "startRmsDbfs": -21.54878049183747,
+      "endRmsDbfs": -23.760990827246427,
+      "rmsDbfs": -24.465455717194963,
+      "audioPeak": 0.441,
+      "relativeBandPowerDb": [
+        -9.852,
+        -5.75,
+        -3.621,
+        -7.075
+      ],
+      "spectralCentroidHz": 2278.4,
+      "arousalRmsSpearman": null,
+      "endMinusStartDb": -2.212,
+      "longestDigitalSilenceMs": 0,
+      "decoderCrossfades": [
+        {
+          "centerSeconds": 7,
+          "nextTileOnlyAfterSeconds": 7.5,
+          "adjacentSampleDifference": 0.070892,
+          "nearbyP99Difference": 0.130555,
+          "rmsAfterMinusBeforeDb": 1.403
+        },
+        {
+          "centerSeconds": 13,
+          "nextTileOnlyAfterSeconds": 13.5,
+          "adjacentSampleDifference": 0.032715,
+          "nearbyP99Difference": 0.164984,
+          "rmsAfterMinusBeforeDb": 1.477
+        }
+      ]
+    },
+    "controls/reverse": {
+      "startRmsDbfs": -25.107002427202488,
+      "endRmsDbfs": -18.56031031450938,
+      "rmsDbfs": -22.497828607010646,
+      "audioPeak": 0.6201,
+      "relativeBandPowerDb": [
+        -24.181,
+        -10.623,
+        -2.966,
+        -3.932
+      ],
+      "spectralCentroidHz": 3615.2,
+      "arousalRmsSpearman": 0.638,
+      "endMinusStartDb": 6.547,
+      "longestDigitalSilenceMs": 0,
+      "decoderCrossfades": [
+        {
+          "centerSeconds": 7,
+          "nextTileOnlyAfterSeconds": 7.5,
+          "adjacentSampleDifference": 0.081909,
+          "nearbyP99Difference": 0.185674,
+          "rmsAfterMinusBeforeDb": 0.847
+        },
+        {
+          "centerSeconds": 13,
+          "nextTileOnlyAfterSeconds": 13.5,
+          "adjacentSampleDifference": 0.153198,
+          "nearbyP99Difference": 0.216987,
+          "rmsAfterMinusBeforeDb": 1.222
+        }
+      ]
+    },
+    "legacy-coast": {
+      "startRmsDbfs": -18.371676576404607,
+      "endRmsDbfs": -19.69466472630127,
+      "rmsDbfs": -20.443229731971364,
+      "audioPeak": 0.527,
+      "relativeBandPowerDb": [
+        -3.93,
+        -4.159,
+        -8.125,
+        -12.392
+      ],
+      "spectralCentroidHz": 645.3,
+      "arousalRmsSpearman": 0.257,
+      "endMinusStartDb": -1.323,
+      "longestDigitalSilenceMs": 10
+    }
+  },
+  "listeningLufs": {
+    "old-new": [
+      -22.0,
+      -21.99
+    ],
+    "valence": [
+      -22.0,
+      -22.0
+    ]
+  },
+  "controlRealizationsMatch": {
+    "valence": true,
+    "arousal": true
+  },
+  "fourThemePreview": [
+    {
+      "startSeconds": 0.0,
+      "source": "sea_waves",
+      "original": "coast/271828/soundscape.wav",
+      "excerptStartSeconds": 0.5
+    },
+    {
+      "startSeconds": 4.35,
+      "source": "crickets",
+      "original": "forest/314159/soundscape.wav",
+      "excerptStartSeconds": 0.5
+    },
+    {
+      "startSeconds": 8.7,
+      "source": "engine",
+      "original": "street/271828/soundscape.wav",
+      "excerptStartSeconds": 0.5
+    },
+    {
+      "startSeconds": 13.05,
+      "source": "clock_alarm",
+      "original": "station/314159/soundscape.wav",
+      "excerptStartSeconds": 0.5
+    }
+  ]
+}

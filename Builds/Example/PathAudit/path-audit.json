@@ -1,0 +1,4650 @@
+{
+  "seed": 271828,
+  "seconds": 11,
+  "start": [
+    -0.35,
+    0.72
+  ],
+  "end": [
+    0.42,
+    -0.65
+  ],
+  "viaConditions": {
+    "via-high": [
+      0,
+      0.75
+    ],
+    "via-low": [
+      0,
+      -0.75
+    ],
+    "via-vneg": [
+      -0.35,
+      0
+    ],
+    "via-vpos": [
+      0.35,
+      0
+    ],
+    "via-a035-high": [
+      0,
+      0.35
+    ],
+    "via-a035-low": [
+      0,
+      -0.35
+    ]
+  },
+  "intervalsSeconds": {
+    "early": [
+      0.5,
+      2.5
+    ],
+    "middle": [
+      4.5,
+      6.5
+    ],
+    "late": [
+      8.5,
+      10.5
+    ]
+  },
+  "directionFiles": "D:\\GitHub\\moon-coast-affect-navigation\\SmaAudioSpaceVR\\Builds\\Example\\Grounded\\routes",
+  "hapticRate": 2048,
+  "audioRate": 16000,
+  "bandShares": "Welch Hann 1024-sample segments. Four powers in 80–250, 250–1000, 1000–4000, 4000–8000 Hz normalized by their sum, expressed as 10log10. Spectral distance is the unweighted mean absolute difference of four dB shares.",
+  "audioHighShareDb": "4–7.6 kHz divided by 30 Hz–7.6 kHz power (Welch), dB.",
+  "rms": "20log10 of the digital RMS of PCM divided by full scale. Haptic RMS is a drive waveform measure.",
+  "spearman": "Descriptive within-render correlation of 40 quarter-second audio RMS observations and target arousal, excluding 0.5s onset and offset. Adjacent frames are dependent. No hypothesis test.",
+  "scope": "Four fixed field scenes and one route seed. Machine and acoustic measurements only. The main arousal contrast spans 1.50 VA units; the main valence contrast spans 0.70. See matched-span.json for separate equal-span comparisons.",
+  "pairPlayback": "11.0s first render, 0.7s silence, then 11.0s second render. Common-gain version preserves their original level ratio; an alternate version matches integrated loudness to within 0.15 LU.",
+  "scenes": {
+    "coast": {
+      "controlled": {
+        "bank": "db95966dc61fd806b33faffed1d46a3d97a5dab8510c2cfa113e88868e7ec33f",
+        "adapter": "e20be5fb565464eb63f699256fabcb7eb3f35ab0c0dcfeee516993cae344b79c",
+        "postprocess": "bypass",
+        "routeSeed": 271828,
+        "windowSeeds": [
+          1930356246,
+          -1789989393,
+          -1730885971
+        ],
+        "windowStarts": [
+          0.0,
+          3.0,
+          6.0
+        ],
+        "sceneSourcesPerWindow": [
+          [
+            "Beach-02.flac",
+            "Beach-03.flac",
+            "Beach-05.flac",
+            "Beach-06.flac"
+          ],
+          [
+            "Beach-02.flac",
+            "Beach-03.flac",
+            "Beach-05.flac",
+            "Beach-06.flac"
+          ],
+          [
+            "Beach-02.flac",
+            "Beach-03.flac",
+            "Beach-05.flac",
+            "Beach-06.flac"
+          ]
+        ]
+      },
+      "conditions": {
+        "down": {
+          "intervals": {
+            "early": {
+              "audioRmsDbfs": -14.964024443250338,
+              "hapticRmsDbfs": -0.6991547162492289,
+              "audioHighShareDb": -27.980822445606854,
+              "bandSharesDb": [
+                -6.554,
+                -1.62,
+                -10.531,
+                -27.569
+              ]
+            },
+            "middle": {
+              "audioRmsDbfs": -20.25133249114476,
+              "hapticRmsDbfs": -4.339128270006585,
+              "audioHighShareDb": -27.494897348736906,
+              "bandSharesDb": [
+                -4.572,
+                -3.05,
+                -8.134,
+                -27.125
+              ]
+            },
+            "late": {
+              "audioRmsDbfs": -27.30918921774833,
+              "hapticRmsDbfs": -10.851289824346914,
+              "audioHighShareDb": -32.724589740885996,
+              "bandSharesDb": [
+                -4.1,
+                -2.646,
+                -11.762,
+                -32.076
+              ]
+            }
+          },
+          "fullAudioRmsDbfs": -18.844295010337117,
+          "fullHapticRmsDbfs": -4.230198943203224,
+          "descriptiveArousalAudioRmsSpearman": 0.985,
+          "hapticCarrierIDs": [
+            "squareF64Amp4",
+            "sinF32Amp4",
+            "sinF8Amp2"
+          ],
+          "hapticCarrierHz": [
+            64.0,
+            32.0,
+            8.0
+          ],
+          "renderWindowTargetVA": [
+            [
+              -0.3499999940395355,
+              0.7200000286102295
+            ],
+            [
+              0.034999996423721313,
+              0.0350000262260437
+            ],
+            [
+              0.41999998688697815,
+              -0.6499999761581421
+            ]
+          ],
+          "nearestAudioReferenceIds": [
+            "firealarm",
+            "cat",
+            "musicbox"
+          ],
+          "nearestAudioReferenceRatedVA": [
+            [
+              -0.4025000035762787,
+              0.44749999046325684
+            ],
+            [
+              0.054999999701976776,
+              0.05000000074505806
+            ],
+            [
+              0.4749999940395355,
+              -0.4000000059604645
+            ]
+          ],
+          "audioModelDiagnosticVA": [
+            [
+              0.0060332948341965675,
+              0.024007268249988556
+            ],
+            [
+              0.025361765176057816,
+              0.007687264587730169
+            ],
+            [
+              0.023234514519572258,
+              0.010819164104759693
+            ]
+          ],
+          "hapticAnchorEstimatedVA": [
+            [
+              -0.34038200974464417,
+              0.8514770269393921
+            ],
+            [
+              0.014661000110208988,
+              0.11065299808979034
+            ],
+            [
+              0.32708999514579773,
+              -0.570376992225647
+            ]
+          ],
+          "sha256": {
+            "soundscape": "5da2d8673b56ffdcc7b05248dc7d25345be8a2cf772885b602d65c4567166621",
+            "haptic": "14c7a3e8ac7f833a199a6c7df42c18e8ba88c8af4d9afca9248a0c128c9c7661"
+          }
+        },
+        "up": {
+          "intervals": {
+            "early": {
+              "audioRmsDbfs": -27.8591546882952,
+              "hapticRmsDbfs": -10.909961263946727,
+              "audioHighShareDb": -31.186308100554513,
+              "bandSharesDb": [
+                -4.37,
+                -2.471,
+                -11.712,
+                -30.773
+              ]
+            },
+            "middle": {
+              "audioRmsDbfs": -20.011497275476845,
+              "hapticRmsDbfs": -3.7899804505879056,
+              "audioHighShareDb": -27.74736123948152,
+              "bandSharesDb": [
+                -4.011,
+                -3.101,
+                -9.533,
+                -27.382
+              ]
+            },
+            "late": {
+              "audioRmsDbfs": -15.025483763814574,
+              "hapticRmsDbfs": -0.7030154179058585,
+              "audioHighShareDb": -27.488245839017825,
+              "bandSharesDb": [
+                -5.517,
+                -1.943,
+                -11.079,
+                -27.051
+              ]
+            }
+          },
+          "fullAudioRmsDbfs": -18.61856387951373,
+          "fullHapticRmsDbfs": -4.014107248370707,
+          "descriptiveArousalAudioRmsSpearman": 0.977,
+          "hapticCarrierIDs": [
+            "sinF8Amp2",
+            "squareF8Amp3",
+            "squareF64Amp4"
+          ],
+          "hapticCarrierHz": [
+            8.0,
+            8.0,
+            64.0
+          ],
+          "renderWindowTargetVA": [
+            [
+              0.41999998688697815,
+              -0.6499999761581421
+            ],
+            [
+              0.034999996423721313,
+              0.0350000262260437
+            ],
+            [
+              -0.3499999940395355,
+              0.7200000286102295
+            ]
+          ],
+          "nearestAudioReferenceIds": [
+            "musicbox",
+            "cat",
+            "firealarm"
+          ],
+          "nearestAudioReferenceRatedVA": [
+            [
+              0.4749999940395355,
+              -0.4000000059604645
+            ],
+            [
+              0.054999999701976776,
+              0.05000000074505806
+            ],
+            [
+              -0.4025000035762787,
+              0.44749999046325684
+            ]
+          ],
+          "audioModelDiagnosticVA": [
+            [
+              0.022865988314151764,
+              0.015717385336756706
+            ],
+            [
+              0.024124708026647568,
+              0.01513530220836401
+            ],
+            [
+              0.012511609122157097,
+              0.01783940941095352
+            ]
+          ],
+          "hapticAnchorEstimatedVA": [
+            [
+              0.32708999514579773,
+              -0.570376992225647
+            ],
+            [
+              0.022029999643564224,
+              0.08170899748802185
+            ],
+            [
+              -0.34038200974464417,
+              0.8514770269393921
+            ]
+          ],
+          "sha256": {
+            "soundscape": "1a09883696bf4f9a9c5f6ff1f2b46fd82190f7e9d8ab5139646797397da52c15",
+            "haptic": "19812095eef2a218b6bb27106afa78c58afb3c7e7afbf6de26f766b44f2ab402"
+          }
+        },
+        "via-high": {
+          "intervals": {
+            "early": {
+              "audioRmsDbfs": -14.645926606064627,
+              "hapticRmsDbfs": -0.6778905138622893,
+              "audioHighShareDb": -27.42172947096851,
+              "bandSharesDb": [
+                -7.128,
+                -1.485,
+                -10.276,
+                -27.042
+              ]
+            },
+            "middle": {
+              "audioRmsDbfs": -13.791209910079798,
+              "hapticRmsDbfs": -6.84403633122294,
+              "audioHighShareDb": -24.45771705992739,
+              "bandSharesDb": [
+                -4.778,
+                -3.786,
+                -6.106,
+                -24.106
+              ]
+            },
+            "late": {
+              "audioRmsDbfs": -24.992270564619933,
+              "hapticRmsDbfs": -10.64540708103037,
+              "audioHighShareDb": -31.865855745510096,
+              "bandSharesDb": [
+                -3.633,
+                -2.932,
+                -12.441,
+                -31.204
+              ]
+            }
+          },
+          "fullAudioRmsDbfs": -16.17314441092121,
+          "fullHapticRmsDbfs": -4.63831689423542,
+          "descriptiveArousalAudioRmsSpearman": 0.649,
+          "hapticCarrierIDs": [
+            "squareF64Amp4",
+            "squareF128Amp2",
+            "sinF8Amp2"
+          ],
+          "hapticCarrierHz": [
+            64.0,
+            128.0,
+            8.0
+          ],
+          "renderWindowTargetVA": [
+            [
+              -0.3499999940395355,
+              0.7200000286102295
+            ],
+            [
+              0.0,
+              0.75
+            ],
+            [
+              0.41999998688697815,
+              -0.6499999761581421
+            ]
+          ],
+          "nearestAudioReferenceIds": [
+            "firealarm",
+            "car",
+            "musicbox"
+          ],
+          "nearestAudioReferenceRatedVA": [
+            [
+              -0.4025000035762787,
+              0.44749999046325684
+            ],
+            [
+              -0.2874999940395355,
+              0.35499998927116394
+            ],
+            [
+              0.4749999940395355,
+              -0.4000000059604645
+            ]
+          ],
+          "audioModelDiagnosticVA": [
+            [
+              0.0019603073596954346,
+              0.026418698951601982
+            ],
+            [
+              0.03344714269042015,
+              0.016589075326919556
+            ],
+            [
+              0.013875272125005722,
+              0.006410529371351004
+            ]
+          ],
+          "hapticAnchorEstimatedVA": [
+            [
+              -0.34038200974464417,
+              0.8514770269393921
+            ],
+            [
+              -0.0574910007417202,
+              0.6163899898529053
+            ],
+            [
+              0.32708999514579773,
+              -0.570376992225647
+            ]
+          ],
+          "sha256": {
+            "soundscape": "8e230b07ca33228af080e502a39e09e66eab8408167e69b8c84898217d9b8e83",
+            "haptic": "4b85ba8e1b559175e9f07131990d9681b54a1c892fd637fe83a852a3f4363fbd"
+          }
+        },
+        "via-low": {
+          "intervals": {
+            "early": {
+              "audioRmsDbfs": -16.110967216051097,
+              "hapticRmsDbfs": -0.7930971839355294,
+              "audioHighShareDb": -29.224042886528544,
+              "bandSharesDb": [
+                -5.365,
+                -1.976,
+                -11.339,
+                -28.777
+              ]
+            },
+            "middle": {
+              "audioRmsDbfs": -24.687963333801292,
+              "hapticRmsDbfs": -10.637674153937303,
+              "audioHighShareDb": -40.72923675880859,
+              "bandSharesDb": [
+                -3.08,
+                -3.064,
+                -18.545,
+                -40.417
+              ]
+            },
+            "late": {
+              "audioRmsDbfs": -27.25651313901306,
+              "hapticRmsDbfs": -10.844350363677398,
+              "audioHighShareDb": -34.30330917885054,
+              "bandSharesDb": [
+                -3.87,
+                -2.73,
+                -12.515,
+                -33.628
+              ]
+            }
+          },
+          "fullAudioRmsDbfs": -21.237449890937498,
+          "fullHapticRmsDbfs": -5.236704307182941,
+          "descriptiveArousalAudioRmsSpearman": 0.572,
+          "hapticCarrierIDs": [
+            "squareF64Amp4",
+            "sinF4Amp2",
+            "sinF4Amp2"
+          ],
+          "hapticCarrierHz": [
+            64.0,
+            4.0,
+            4.0
+          ],
+          "renderWindowTargetVA": [
+            [
+              -0.3499999940395355,
+              0.7200000286102295
+            ],
+            [
+              0.0,
+              -0.75
+            ],
+            [
+              0.41999998688697815,
+              -0.6499999761581421
+            ]
+          ],
+          "nearestAudioReferenceIds": [
+            "firealarm",
+            "yawn",
+            "musicbox"
+          ],
+          "nearestAudioReferenceRatedVA": [
+            [
+              -0.4025000035762787,
+              0.44749999046325684
+            ],
+            [
+              0.03750000149011612,
+              -0.4399999976158142
+            ],
+            [
+              0.4749999940395355,
+              -0.4000000059604645
+            ]
+          ],
+          "audioModelDiagnosticVA": [
+            [
+              0.018139587715268135,
+              0.00934813916683197
+            ],
+            [
+              0.03371107578277588,
+              0.004104409832507372
+            ],
+            [
+              0.030269091948866844,
+              0.004365452099591494
+            ]
+          ],
+          "hapticAnchorEstimatedVA": [
+            [
+              -0.34038200974464417,
+              0.8514770269393921
+            ],
+            [
+              0.31095799803733826,
+              -0.7151830196380615
+            ],
+            [
+              0.31095799803733826,
+              -0.7151830196380615
+            ]
+          ],
+          "sha256": {
+            "soundscape": "8d5239f0d3ab47beeb9f4f1b0481ec9fc2abaf95cc59626c20ebfbd169537029",
+            "haptic": "68d101e8be80852c1550e0aca65587dc378a6306b04c254ed55bd5d82ed7f2f1"
+          }
+        },
+        "via-vneg": {
+          "intervals": {
+            "early": {
+              "audioRmsDbfs": -15.301426825131285,
+              "hapticRmsDbfs": -0.7229900613648581,
+              "audioHighShareDb": -28.286143491278267,
+              "bandSharesDb": [
+                -6.109,
+                -1.736,
+                -10.817,
+                -27.852
+              ]
+            },
+            "middle": {
+              "audioRmsDbfs": -20.348079905264726,
+              "hapticRmsDbfs": -4.328332408606828,
+              "audioHighShareDb": -29.43324061790915,
+              "bandSharesDb": [
+                -3.672,
+                -3.186,
+                -10.492,
+                -29.066
+              ]
+            },
+            "late": {
+              "audioRmsDbfs": -26.02112811632647,
+              "hapticRmsDbfs": -10.730448969276114,
+              "audioHighShareDb": -34.45088886758655,
+              "bandSharesDb": [
+                -3.3,
+                -3.135,
+                -13.369,
+                -33.781
+              ]
+            }
+          },
+          "fullAudioRmsDbfs": -19.267034375747564,
+          "fullHapticRmsDbfs": -4.25247225721454,
+          "descriptiveArousalAudioRmsSpearman": 0.987,
+          "hapticCarrierIDs": [
+            "squareF64Amp4",
+            "sinF32Amp4",
+            "sinF8Amp2"
+          ],
+          "hapticCarrierHz": [
+            64.0,
+            32.0,
+            8.0
+          ],
+          "renderWindowTargetVA": [
+            [
+              -0.3499999940395355,
+              0.7200000286102295
+            ],
+            [
+              -0.3499999940395355,
+              0.0
+            ],
+            [
+              0.41999998688697815,
+              -0.6499999761581421
+            ]
+          ],
+          "nearestAudioReferenceIds": [
+            "firealarm",
+            "fly",
+            "musicbox"
+          ],
+          "nearestAudioReferenceRatedVA": [
+            [
+              -0.4025000035762787,
+              0.44749999046325684
+            ],
+            [
+              -0.3425000011920929,
+              0.13500000536441803
+            ],
+            [
+              0.4749999940395355,
+              -0.4000000059604645
+            ]
+          ],
+          "audioModelDiagnosticVA": [
+            [
+              0.011119456961750984,
+              0.021956447511911392
+            ],
+            [
+              0.02637859247624874,
+              0.015357499942183495
+            ],
+            [
+              0.02907169796526432,
+              0.010462187230587006
+            ]
+          ],
+          "hapticAnchorEstimatedVA": [
+            [
+              -0.34038200974464417,
+              0.8514770269393921
+            ],
+            [
+              0.014661000110208988,
+              0.11065299808979034
+            ],
+            [
+              0.32708999514579773,
+              -0.570376992225647
+            ]
+          ],
+          "sha256": {
+            "soundscape": "b9ee70f8212b9bf8aab7005ce95b0ccb20c986529ac4e37e355c30c9bfe60e59",
+            "haptic": "78c1fd8d21f5178e5135a4bb9a71408a95ca12800c7035ad4741853708236521"
+          }
+        },
+        "via-vpos": {
+          "intervals": {
+            "early": {
+              "audioRmsDbfs": -15.076553465696374,
+              "hapticRmsDbfs": -0.7063908510674204,
+              "audioHighShareDb": -28.8478264527257,
+              "bandSharesDb": [
+                -5.739,
+                -1.879,
+                -10.807,
+                -28.407
+              ]
+            },
+            "middle": {
+              "audioRmsDbfs": -21.38947415636443,
+              "hapticRmsDbfs": -10.158697934452235,
+              "audioHighShareDb": -26.5529518243544,
+              "bandSharesDb": [
+                -4.868,
+                -2.814,
+                -8.282,
+                -26.18
+              ]
+            },
+            "late": {
+              "audioRmsDbfs": -27.015173948411228,
+              "hapticRmsDbfs": -10.821674229705984,
+              "audioHighShareDb": -32.14890317692698,
+              "bandSharesDb": [
+                -4.156,
+                -2.621,
+                -11.655,
+                -31.508
+              ]
+            }
+          },
+          "fullAudioRmsDbfs": -19.418410025495845,
+          "fullHapticRmsDbfs": -4.938599179501671,
+          "descriptiveArousalAudioRmsSpearman": 0.986,
+          "hapticCarrierIDs": [
+            "squareF64Amp4",
+            "sinF64Amp2",
+            "sinF8Amp2"
+          ],
+          "hapticCarrierHz": [
+            64.0,
+            64.0,
+            8.0
+          ],
+          "renderWindowTargetVA": [
+            [
+              -0.3499999940395355,
+              0.7200000286102295
+            ],
+            [
+              0.3499999940395355,
+              0.0
+            ],
+            [
+              0.41999998688697815,
+              -0.6499999761581421
+            ]
+          ],
+          "nearestAudioReferenceIds": [
+            "firealarm",
+            "monkey",
+            "musicbox"
+          ],
+          "nearestAudioReferenceRatedVA": [
+            [
+              -0.4025000035762787,
+              0.44749999046325684
+            ],
+            [
+              0.33500000834465027,
+              0.02250000089406967
+            ],
+            [
+              0.4749999940395355,
+              -0.4000000059604645
+            ]
+          ],
+          "audioModelDiagnosticVA": [
+            [
+              0.014247247949242592,
+              0.021506937220692635
+            ],
+            [
+              0.024300208315253258,
+              0.013396017253398895
+            ],
+            [
+              0.0195657666772604,
+              0.011571251787245274
+            ]
+          ],
+          "hapticAnchorEstimatedVA": [
+            [
+              -0.34038200974464417,
+              0.8514770269393921
+            ],
+            [
+              0.23941799998283386,
+              0.07681500166654587
+            ],
+            [
+              0.32708999514579773,
+              -0.570376992225647
+            ]
+          ],
+          "sha256": {
+            "soundscape": "490f7790d2c755f5009cb67286081eb49f78dacb0f81a799d63313100e447075",
+            "haptic": "f373215068f0218cd6ce76436ea59711279cc1faf5ddbea02ca46fc5f861a951"
+          }
+        },
+        "via-a035-high": {
+          "intervals": {
+            "early": {
+              "audioRmsDbfs": -14.941102641914846,
+              "hapticRmsDbfs": -0.69759707749607,
+              "audioHighShareDb": -27.957659897251595,
+              "bandSharesDb": [
+                -6.562,
+                -1.625,
+                -10.47,
+                -27.548
+              ]
+            },
+            "middle": {
+              "audioRmsDbfs": -15.681096552540787,
+              "hapticRmsDbfs": -6.764480467190964,
+              "audioHighShareDb": -27.072642411290314,
+              "bandSharesDb": [
+                -4.353,
+                -3.801,
+                -6.694,
+                -26.735
+              ]
+            },
+            "late": {
+              "audioRmsDbfs": -25.93751395386149,
+              "hapticRmsDbfs": -10.724645177509993,
+              "audioHighShareDb": -32.67108419199515,
+              "bandSharesDb": [
+                -3.579,
+                -2.968,
+                -12.531,
+                -32.011
+              ]
+            }
+          },
+          "fullAudioRmsDbfs": -17.399220642001335,
+          "fullHapticRmsDbfs": -4.453637442894392,
+          "descriptiveArousalAudioRmsSpearman": 0.897,
+          "hapticCarrierIDs": [
+            "squareF64Amp4",
+            "squareF64Amp2",
+            "sinF8Amp2"
+          ],
+          "hapticCarrierHz": [
+            64.0,
+            64.0,
+            8.0
+          ],
+          "renderWindowTargetVA": [
+            [
+              -0.3499999940395355,
+              0.7200000286102295
+            ],
+            [
+              0.0,
+              0.3499999940395355
+            ],
+            [
+              0.41999998688697815,
+              -0.6499999761581421
+            ]
+          ],
+          "nearestAudioReferenceIds": [
+            "firealarm",
+            "lion",
+            "musicbox"
+          ],
+          "nearestAudioReferenceRatedVA": [
+            [
+              -0.4025000035762787,
+              0.44749999046325684
+            ],
+            [
+              -0.07750000059604645,
+              0.23000000417232513
+            ],
+            [
+              0.4749999940395355,
+              -0.4000000059604645
+            ]
+          ],
+          "audioModelDiagnosticVA": [
+            [
+              0.006272546947002411,
+              0.024619383737444878
+            ],
+            [
+              0.035274699330329895,
+              0.014962716959416866
+            ],
+            [
+              0.019315939396619797,
+              0.010079417377710342
+            ]
+          ],
+          "hapticAnchorEstimatedVA": [
+            [
+              -0.34038200974464417,
+              0.8514770269393921
+            ],
+            [
+              0.020562000572681427,
+              0.39232298731803894
+            ],
+            [
+              0.32708999514579773,
+              -0.570376992225647
+            ]
+          ],
+          "sha256": {
+            "soundscape": "5253fa2133836b38f3570a5d8d233533629222dbc40f3a2cb637559b24ee62f2",
+            "haptic": "3e14e4b159f71b3f36387eac158c828aaaa3a0aed2db43a036cb6139ce89d2b7"
+          }
+        },
+        "via-a035-low": {
+          "intervals": {
+            "early": {
+              "audioRmsDbfs": -15.579096437705903,
+              "hapticRmsDbfs": -0.7437841716186702,
+              "audioHighShareDb": -28.914832004385566,
+              "bandSharesDb": [
+                -5.631,
+                -1.889,
+                -11.088,
+                -28.47
+              ]
+            },
+            "middle": {
+              "audioRmsDbfs": -24.28967656529455,
+              "hapticRmsDbfs": -7.2030633824269055,
+              "audioHighShareDb": -33.33253567756161,
+              "bandSharesDb": [
+                -3.19,
+                -3.16,
+                -14.349,
+                -32.969
+              ]
+            },
+            "late": {
+              "audioRmsDbfs": -27.058548077087835,
+              "hapticRmsDbfs": -10.827723659565729,
+              "audioHighShareDb": -33.73615452948136,
+              "bandSharesDb": [
+                -3.813,
+                -2.806,
+                -12.23,
+                -33.07
+              ]
+            }
+          },
+          "fullAudioRmsDbfs": -20.56293080993099,
+          "fullHapticRmsDbfs": -4.851742545922502,
+          "descriptiveArousalAudioRmsSpearman": 0.962,
+          "hapticCarrierIDs": [
+            "squareF64Amp4",
+            "sinF16Amp3",
+            "sinF8Amp2"
+          ],
+          "hapticCarrierHz": [
+            64.0,
+            16.0,
+            8.0
+          ],
+          "renderWindowTargetVA": [
+            [
+              -0.3499999940395355,
+              0.7200000286102295
+            ],
+            [
+              0.0,
+              -0.3499999940395355
+            ],
+            [
+              0.41999998688697815,
+              -0.6499999761581421
+            ]
+          ],
+          "nearestAudioReferenceIds": [
+            "firealarm",
+            "gargle",
+            "musicbox"
+          ],
+          "nearestAudioReferenceRatedVA": [
+            [
+              -0.4025000035762787,
+              0.44749999046325684
+            ],
+            [
+              0.029999999329447746,
+              -0.2824999988079071
+            ],
+            [
+              0.4749999940395355,
+              -0.4000000059604645
+            ]
+          ],
+          "audioModelDiagnosticVA": [
+            [
+              0.017098570242524147,
+              0.018085185438394547
+            ],
+            [
+              0.02816510573029518,
+              0.00895379576832056
+            ],
+            [
+              0.027570294216275215,
+              0.007953600026667118
+            ]
+          ],
+          "hapticAnchorEstimatedVA": [
+            [
+              -0.34038200974464417,
+              0.8514770269393921
+            ],
+            [
+              0.21016499400138855,
+              -0.2745150029659271
+            ],
+            [
+              0.32708999514579773,
+              -0.570376992225647
+            ]
+          ],
+          "sha256": {
+            "soundscape": "aea7862f62f788be4900203120b0de6fcbfea80541049a3f512ed6feb6660807",
+            "haptic": "f629f759c3e85ec80e9568bceb5f1f8848ad4483e9ce8cafaf086c7c54629c46"
+          }
+        }
+      },
+      "highMinusLow": {
+        "early": {
+          "audioRmsDbfs": 1.465,
+          "hapticRmsDbfs": 0.115,
+          "audioHighShareDb": 1.802,
+          "bandShareDifferencesDb": [
+            -1.763,
+            0.491,
+            1.063,
+            1.735
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 1.263
+        },
+        "middle": {
+          "audioRmsDbfs": 10.897,
+          "hapticRmsDbfs": 3.794,
+          "audioHighShareDb": 16.272,
+          "bandShareDifferencesDb": [
+            -1.698,
+            -0.722,
+            12.439,
+            16.311
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 7.793
+        },
+        "late": {
+          "audioRmsDbfs": 2.264,
+          "hapticRmsDbfs": 0.199,
+          "audioHighShareDb": 2.437,
+          "bandShareDifferencesDb": [
+            0.237,
+            -0.202,
+            0.074,
+            2.424
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 0.734
+        }
+      },
+      "positiveMinusNegative": {
+        "early": {
+          "audioRmsDbfs": 0.225,
+          "hapticRmsDbfs": 0.017,
+          "audioHighShareDb": -0.562,
+          "bandShareDifferencesDb": [
+            0.37,
+            -0.143,
+            0.01,
+            -0.555
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 0.269
+        },
+        "middle": {
+          "audioRmsDbfs": -1.041,
+          "hapticRmsDbfs": -5.83,
+          "audioHighShareDb": 2.88,
+          "bandShareDifferencesDb": [
+            -1.196,
+            0.372,
+            2.21,
+            2.886
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 1.666
+        },
+        "late": {
+          "audioRmsDbfs": -0.994,
+          "hapticRmsDbfs": -0.091,
+          "audioHighShareDb": 2.302,
+          "bandShareDifferencesDb": [
+            -0.856,
+            0.514,
+            1.714,
+            2.273
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 1.339
+        }
+      },
+      "equalSpanArousal": {
+        "early": {
+          "audioRmsDbfs": 0.638,
+          "hapticRmsDbfs": 0.046,
+          "audioHighShareDb": 0.957,
+          "bandShareDifferencesDb": [
+            -0.931,
+            0.264,
+            0.618,
+            0.922
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 0.684
+        },
+        "middle": {
+          "audioRmsDbfs": 8.609,
+          "hapticRmsDbfs": 0.439,
+          "audioHighShareDb": 6.26,
+          "bandShareDifferencesDb": [
+            -1.163,
+            -0.641,
+            7.655,
+            6.234
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 3.923
+        },
+        "late": {
+          "audioRmsDbfs": 1.121,
+          "hapticRmsDbfs": 0.103,
+          "audioHighShareDb": 1.065,
+          "bandShareDifferencesDb": [
+            0.234,
+            -0.162,
+            -0.301,
+            1.059
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 0.439
+        }
+      },
+      "listeningPairs": {
+        "via-high_then_low": {
+          "sharedGainDb": 0.0,
+          "commonGainLufsAndTruePeak": [
+            [
+              -16.92,
+              -1.64
+            ],
+            [
+              -22.75,
+              -3.71
+            ]
+          ],
+          "commonGainSHA256": "163cc04a9c45fad7a430def4d1702b61813cbf6504b9325df7528443ed7be65d",
+          "levelMatchedLUFS": [
+            -22.0,
+            -22.0
+          ],
+          "levelMatchedSHA256": "82821450e0f110999dd6cd707950b81faac994520e531bf1a7a07d57b414fefb"
+        },
+        "via-vpos_then_vneg": {
+          "sharedGainDb": 0.0,
+          "commonGainLufsAndTruePeak": [
+            [
+              -20.85,
+              -2.92
+            ],
+            [
+              -20.72,
+              -3.13
+            ]
+          ],
+          "commonGainSHA256": "df5cdff20802ce098499649a4917f5b38e73598faf17c470fe1dbe3b1f115320",
+          "levelMatchedLUFS": [
+            -22.01,
+            -22.0
+          ],
+          "levelMatchedSHA256": "b46f6ba0d4b15b14afbf17da632207a6642a5038d65e7be69876d87af3b75e91"
+        },
+        "via-a035-high_then_low": {
+          "sharedGainDb": 0.0,
+          "commonGainLufsAndTruePeak": [
+            [
+              -18.62,
+              -2.8
+            ],
+            [
+              -22.08,
+              -3.31
+            ]
+          ],
+          "commonGainSHA256": "62fbfada751c130d03b7f6c37b1a39ccd1dbcc84f693626fa11046d37d836227",
+          "levelMatchedLUFS": [
+            -21.99,
+            -21.99
+          ],
+          "levelMatchedSHA256": "b90027b8394f28be6bf07ce9d3d5b67ecb7da38fce5b81908540db2340b69f78"
+        }
+      }
+    },
+    "forest": {
+      "controlled": {
+        "bank": "db95966dc61fd806b33faffed1d46a3d97a5dab8510c2cfa113e88868e7ec33f",
+        "adapter": "e20be5fb565464eb63f699256fabcb7eb3f35ab0c0dcfeee516993cae344b79c",
+        "postprocess": "bypass",
+        "routeSeed": 271828,
+        "windowSeeds": [
+          1930356246,
+          -1789989393,
+          -1730885971
+        ],
+        "windowStarts": [
+          0.0,
+          3.0,
+          6.0
+        ],
+        "sceneSourcesPerWindow": [
+          [
+            "Woodland-02.flac",
+            "Woodland-03.flac",
+            "Woodland-05.flac",
+            "Woodland-06.flac"
+          ],
+          [
+            "Woodland-02.flac",
+            "Woodland-03.flac",
+            "Woodland-05.flac",
+            "Woodland-06.flac"
+          ],
+          [
+            "Woodland-02.flac",
+            "Woodland-03.flac",
+            "Woodland-05.flac",
+            "Woodland-06.flac"
+          ]
+        ]
+      },
+      "conditions": {
+        "down": {
+          "intervals": {
+            "early": {
+              "audioRmsDbfs": -18.765058386647627,
+              "hapticRmsDbfs": -0.9927627383007671,
+              "audioHighShareDb": -8.780172829476015,
+              "bandSharesDb": [
+                -8.06,
+                -4.326,
+                -7.973,
+                -5.019
+              ]
+            },
+            "middle": {
+              "audioRmsDbfs": -21.22628734901042,
+              "hapticRmsDbfs": -4.469670023194768,
+              "audioHighShareDb": -15.607299120256856,
+              "bandSharesDb": [
+                -5.962,
+                -3.957,
+                -5.374,
+                -12.648
+              ]
+            },
+            "late": {
+              "audioRmsDbfs": -27.33764739758426,
+              "hapticRmsDbfs": -10.864104820381645,
+              "audioHighShareDb": -17.975098876107964,
+              "bandSharesDb": [
+                -7.952,
+                -2.792,
+                -5.416,
+                -15.751
+              ]
+            }
+          },
+          "fullAudioRmsDbfs": -20.310369757571173,
+          "fullHapticRmsDbfs": -4.390059309914448,
+          "descriptiveArousalAudioRmsSpearman": 0.868,
+          "hapticCarrierIDs": [
+            "squareF64Amp4",
+            "sinF32Amp4",
+            "sinF8Amp2"
+          ],
+          "hapticCarrierHz": [
+            64.0,
+            32.0,
+            8.0
+          ],
+          "renderWindowTargetVA": [
+            [
+              -0.3499999940395355,
+              0.7200000286102295
+            ],
+            [
+              0.034999996423721313,
+              0.0350000262260437
+            ],
+            [
+              0.41999998688697815,
+              -0.6499999761581421
+            ]
+          ],
+          "nearestAudioReferenceIds": [
+            "firealarm",
+            "cat",
+            "musicbox"
+          ],
+          "nearestAudioReferenceRatedVA": [
+            [
+              -0.4025000035762787,
+              0.44749999046325684
+            ],
+            [
+              0.054999999701976776,
+              0.05000000074505806
+            ],
+            [
+              0.4749999940395355,
+              -0.4000000059604645
+            ]
+          ],
+          "audioModelDiagnosticVA": [
+            [
+              -0.0662364736199379,
+              0.03894826024770737
+            ],
+            [
+              -0.04084106534719467,
+              0.09216734021902084
+            ],
+            [
+              -0.02448944002389908,
+              0.06726182252168655
+            ]
+          ],
+          "hapticAnchorEstimatedVA": [
+            [
+              -0.34038200974464417,
+              0.8514770269393921
+            ],
+            [
+              0.014661000110208988,
+              0.11065299808979034
+            ],
+            [
+              0.32708999514579773,
+              -0.570376992225647
+            ]
+          ],
+          "sha256": {
+            "soundscape": "278e0cfa73feaef83dbddb694916a53ea7db4cf8b685c4f8764923e055ea6cd5",
+            "haptic": "04c9f9e7555ca6bd709ae3f63a618ff216bea190e4b595c4dd6d821ee6e98441"
+          }
+        },
+        "up": {
+          "intervals": {
+            "early": {
+              "audioRmsDbfs": -27.516572893466275,
+              "hapticRmsDbfs": -10.882370303734678,
+              "audioHighShareDb": -24.02781240215039,
+              "bandSharesDb": [
+                -6.5,
+                -2.638,
+                -6.487,
+                -21.66
+              ]
+            },
+            "middle": {
+              "audioRmsDbfs": -21.674793351432285,
+              "hapticRmsDbfs": -3.925853475471655,
+              "audioHighShareDb": -14.234979052550527,
+              "bandSharesDb": [
+                -7.21,
+                -3.431,
+                -5.553,
+                -11.101
+              ]
+            },
+            "late": {
+              "audioRmsDbfs": -15.365435870582653,
+              "hapticRmsDbfs": -0.7681684491492307,
+              "audioHighShareDb": -9.06976906203315,
+              "bandSharesDb": [
+                -14.835,
+                -10.17,
+                -1.807,
+                -6.75
+              ]
+            }
+          },
+          "fullAudioRmsDbfs": -19.094173202033055,
+          "fullHapticRmsDbfs": -4.084116607498133,
+          "descriptiveArousalAudioRmsSpearman": 0.948,
+          "hapticCarrierIDs": [
+            "sinF8Amp2",
+            "squareF8Amp3",
+            "squareF64Amp4"
+          ],
+          "hapticCarrierHz": [
+            8.0,
+            8.0,
+            64.0
+          ],
+          "renderWindowTargetVA": [
+            [
+              0.41999998688697815,
+              -0.6499999761581421
+            ],
+            [
+              0.034999996423721313,
+              0.0350000262260437
+            ],
+            [
+              -0.3499999940395355,
+              0.7200000286102295
+            ]
+          ],
+          "nearestAudioReferenceIds": [
+            "musicbox",
+            "cat",
+            "firealarm"
+          ],
+          "nearestAudioReferenceRatedVA": [
+            [
+              0.4749999940395355,
+              -0.4000000059604645
+            ],
+            [
+              0.054999999701976776,
+              0.05000000074505806
+            ],
+            [
+              -0.4025000035762787,
+              0.44749999046325684
+            ]
+          ],
+          "audioModelDiagnosticVA": [
+            [
+              -0.01767781376838684,
+              0.06607059389352798
+            ],
+            [
+              -0.041437432169914246,
+              0.08809373527765274
+            ],
+            [
+              0.020587889477610588,
+              0.023730654269456863
+            ]
+          ],
+          "hapticAnchorEstimatedVA": [
+            [
+              0.32708999514579773,
+              -0.570376992225647
+            ],
+            [
+              0.022029999643564224,
+              0.08170899748802185
+            ],
+            [
+              -0.34038200974464417,
+              0.8514770269393921
+            ]
+          ],
+          "sha256": {
+            "soundscape": "efbc2d59a7a64bb7a70f27a2b8e22ce4d258ae202698f73384d03b996e7bc7e8",
+            "haptic": "cd8fc55bff89fbbc686e36f0ff725b5d8f5fdb30b52c3a320904643eef0b4621"
+          }
+        },
+        "via-high": {
+          "intervals": {
+            "early": {
+              "audioRmsDbfs": -18.531938664738835,
+              "hapticRmsDbfs": -0.9715737261317614,
+              "audioHighShareDb": -8.429623890822738,
+              "bandSharesDb": [
+                -8.684,
+                -4.319,
+                -7.852,
+                -4.805
+              ]
+            },
+            "middle": {
+              "audioRmsDbfs": -16.70516890816609,
+              "hapticRmsDbfs": -7.073583809359625,
+              "audioHighShareDb": -12.37370841930947,
+              "bandSharesDb": [
+                -6.096,
+                -5.126,
+                -5.721,
+                -7.464
+              ]
+            },
+            "late": {
+              "audioRmsDbfs": -25.285168072263705,
+              "hapticRmsDbfs": -10.689518061923247,
+              "audioHighShareDb": -14.17037233456142,
+              "bandSharesDb": [
+                -7.916,
+                -3.665,
+                -4.644,
+                -11.866
+              ]
+            }
+          },
+          "fullAudioRmsDbfs": -17.564388334942592,
+          "fullHapticRmsDbfs": -4.803979634494471,
+          "descriptiveArousalAudioRmsSpearman": 0.782,
+          "hapticCarrierIDs": [
+            "squareF64Amp4",
+            "squareF128Amp2",
+            "sinF8Amp2"
+          ],
+          "hapticCarrierHz": [
+            64.0,
+            128.0,
+            8.0
+          ],
+          "renderWindowTargetVA": [
+            [
+              -0.3499999940395355,
+              0.7200000286102295
+            ],
+            [
+              0.0,
+              0.75
+            ],
+            [
+              0.41999998688697815,
+              -0.6499999761581421
+            ]
+          ],
+          "nearestAudioReferenceIds": [
+            "firealarm",
+            "car",
+            "musicbox"
+          ],
+          "nearestAudioReferenceRatedVA": [
+            [
+              -0.4025000035762787,
+              0.44749999046325684
+            ],
+            [
+              -0.2874999940395355,
+              0.35499998927116394
+            ],
+            [
+              0.4749999940395355,
+              -0.4000000059604645
+            ]
+          ],
+          "audioModelDiagnosticVA": [
+            [
+              -0.05464030057191849,
+              0.027457768097519875
+            ],
+            [
+              -0.08314549177885056,
+              0.11140159517526627
+            ],
+            [
+              -0.01333474088460207,
+              0.01707184687256813
+            ]
+          ],
+          "hapticAnchorEstimatedVA": [
+            [
+              -0.34038200974464417,
+              0.8514770269393921
+            ],
+            [
+              -0.0574910007417202,
+              0.6163899898529053
+            ],
+            [
+              0.32708999514579773,
+              -0.570376992225647
+            ]
+          ],
+          "sha256": {
+            "soundscape": "5839acff6a26405a623876a6ec09c36a9057578c695e977c602d8063de805f64",
+            "haptic": "f93d796bd6e8978989354828b4537a9bbbcc250a2cc614fd0bc33405219ee947"
+          }
+        },
+        "via-low": {
+          "intervals": {
+            "early": {
+              "audioRmsDbfs": -19.626157975022053,
+              "hapticRmsDbfs": -1.075586365067825,
+              "audioHighShareDb": -9.898584235162268,
+              "bandSharesDb": [
+                -6.699,
+                -3.944,
+                -8.355,
+                -6.255
+              ]
+            },
+            "middle": {
+              "audioRmsDbfs": -26.044858801387484,
+              "hapticRmsDbfs": -10.79725937997239,
+              "audioHighShareDb": -22.463632242217344,
+              "bandSharesDb": [
+                -4.949,
+                -2.366,
+                -10.421,
+                -20.335
+              ]
+            },
+            "late": {
+              "audioRmsDbfs": -27.53539802694651,
+              "hapticRmsDbfs": -10.88272645064186,
+              "audioHighShareDb": -19.808879544921133,
+              "bandSharesDb": [
+                -7.357,
+                -2.537,
+                -6.175,
+                -17.576
+              ]
+            }
+          },
+          "fullAudioRmsDbfs": -23.682613622610965,
+          "fullHapticRmsDbfs": -5.4221719830986945,
+          "descriptiveArousalAudioRmsSpearman": 0.601,
+          "hapticCarrierIDs": [
+            "squareF64Amp4",
+            "sinF4Amp2",
+            "sinF4Amp2"
+          ],
+          "hapticCarrierHz": [
+            64.0,
+            4.0,
+            4.0
+          ],
+          "renderWindowTargetVA": [
+            [
+              -0.3499999940395355,
+              0.7200000286102295
+            ],
+            [
+              0.0,
+              -0.75
+            ],
+            [
+              0.41999998688697815,
+              -0.6499999761581421
+            ]
+          ],
+          "nearestAudioReferenceIds": [
+            "firealarm",
+            "yawn",
+            "musicbox"
+          ],
+          "nearestAudioReferenceRatedVA": [
+            [
+              -0.4025000035762787,
+              0.44749999046325684
+            ],
+            [
+              0.03750000149011612,
+              -0.4399999976158142
+            ],
+            [
+              0.4749999940395355,
+              -0.4000000059604645
+            ]
+          ],
+          "audioModelDiagnosticVA": [
+            [
+              -0.041837844997644424,
+              0.07386849075555801
+            ],
+            [
+              -0.00659619877114892,
+              0.06005362793803215
+            ],
+            [
+              -0.028857845813035965,
+              0.06613141298294067
+            ]
+          ],
+          "hapticAnchorEstimatedVA": [
+            [
+              -0.34038200974464417,
+              0.8514770269393921
+            ],
+            [
+              0.31095799803733826,
+              -0.7151830196380615
+            ],
+            [
+              0.31095799803733826,
+              -0.7151830196380615
+            ]
+          ],
+          "sha256": {
+            "soundscape": "bfb8e8db210a095782545bec6f952400f82ace3523df5997339da2cd25da6524",
+            "haptic": "63d43a9d8b7b2bd442195745297a199e7032da1f65732feb3f1fb8b327161073"
+          }
+        },
+        "via-vneg": {
+          "intervals": {
+            "early": {
+              "audioRmsDbfs": -19.03757557541398,
+              "hapticRmsDbfs": -1.0173891481901711,
+              "audioHighShareDb": -9.025882164325902,
+              "bandSharesDb": [
+                -7.575,
+                -4.285,
+                -8.146,
+                -5.241
+              ]
+            },
+            "middle": {
+              "audioRmsDbfs": -21.677831763191527,
+              "hapticRmsDbfs": -4.481610159738469,
+              "audioHighShareDb": -16.141018323631556,
+              "bandSharesDb": [
+                -5.632,
+                -3.413,
+                -6.517,
+                -13.201
+              ]
+            },
+            "late": {
+              "audioRmsDbfs": -26.712833135083525,
+              "hapticRmsDbfs": -10.803639379529166,
+              "audioHighShareDb": -18.97502047092558,
+              "bandSharesDb": [
+                -6.616,
+                -2.742,
+                -6.406,
+                -16.682
+              ]
+            }
+          },
+          "fullAudioRmsDbfs": -21.120068137084008,
+          "fullHapticRmsDbfs": -4.4294742273912036,
+          "descriptiveArousalAudioRmsSpearman": 0.923,
+          "hapticCarrierIDs": [
+            "squareF64Amp4",
+            "sinF32Amp4",
+            "sinF8Amp2"
+          ],
+          "hapticCarrierHz": [
+            64.0,
+            32.0,
+            8.0
+          ],
+          "renderWindowTargetVA": [
+            [
+              -0.3499999940395355,
+              0.7200000286102295
+            ],
+            [
+              -0.3499999940395355,
+              0.0
+            ],
+            [
+              0.41999998688697815,
+              -0.6499999761581421
+            ]
+          ],
+          "nearestAudioReferenceIds": [
+            "firealarm",
+            "fly",
+            "musicbox"
+          ],
+          "nearestAudioReferenceRatedVA": [
+            [
+              -0.4025000035762787,
+              0.44749999046325684
+            ],
+            [
+              -0.3425000011920929,
+              0.13500000536441803
+            ],
+            [
+              0.4749999940395355,
+              -0.4000000059604645
+            ]
+          ],
+          "audioModelDiagnosticVA": [
+            [
+              -0.06919868290424347,
+              0.04614677652716637
+            ],
+            [
+              -0.03568774834275246,
+              0.08783247321844101
+            ],
+            [
+              -0.02458677813410759,
+              0.06503274291753769
+            ]
+          ],
+          "hapticAnchorEstimatedVA": [
+            [
+              -0.34038200974464417,
+              0.8514770269393921
+            ],
+            [
+              0.014661000110208988,
+              0.11065299808979034
+            ],
+            [
+              0.32708999514579773,
+              -0.570376992225647
+            ]
+          ],
+          "sha256": {
+            "soundscape": "492ede40796b67833b60ddc777a19f46934deead1d2cae007aa445af2b95afd3",
+            "haptic": "ed785f470543c34c163286dc5c3e6464490d7e92df4d25b106bbbb282ded1e8e"
+          }
+        },
+        "via-vpos": {
+          "intervals": {
+            "early": {
+              "audioRmsDbfs": -18.922304620515284,
+              "hapticRmsDbfs": -1.0065294809349372,
+              "audioHighShareDb": -9.417749569241957,
+              "bandSharesDb": [
+                -7.094,
+                -4.274,
+                -8.085,
+                -5.597
+              ]
+            },
+            "middle": {
+              "audioRmsDbfs": -22.032377851536495,
+              "hapticRmsDbfs": -10.237856459388786,
+              "audioHighShareDb": -14.072164445113897,
+              "bandSharesDb": [
+                -7.431,
+                -3.742,
+                -4.922,
+                -11.254
+              ]
+            },
+            "late": {
+              "audioRmsDbfs": -27.019293592977082,
+              "hapticRmsDbfs": -10.833141376299002,
+              "audioHighShareDb": -17.007801095392928,
+              "bandSharesDb": [
+                -8.15,
+                -2.92,
+                -5.183,
+                -14.792
+              ]
+            }
+          },
+          "fullAudioRmsDbfs": -21.02270647999401,
+          "fullHapticRmsDbfs": -5.098467576614938,
+          "descriptiveArousalAudioRmsSpearman": 0.921,
+          "hapticCarrierIDs": [
+            "squareF64Amp4",
+            "sinF64Amp2",
+            "sinF8Amp2"
+          ],
+          "hapticCarrierHz": [
+            64.0,
+            64.0,
+            8.0
+          ],
+          "renderWindowTargetVA": [
+            [
+              -0.3499999940395355,
+              0.7200000286102295
+            ],
+            [
+              0.3499999940395355,
+              0.0
+            ],
+            [
+              0.41999998688697815,
+              -0.6499999761581421
+            ]
+          ],
+          "nearestAudioReferenceIds": [
+            "firealarm",
+            "monkey",
+            "musicbox"
+          ],
+          "nearestAudioReferenceRatedVA": [
+            [
+              -0.4025000035762787,
+              0.44749999046325684
+            ],
+            [
+              0.33500000834465027,
+              0.02250000089406967
+            ],
+            [
+              0.4749999940395355,
+              -0.4000000059604645
+            ]
+          ],
+          "audioModelDiagnosticVA": [
+            [
+              -0.06437515467405319,
+              0.04394126310944557
+            ],
+            [
+              -0.03827107697725296,
+              0.08885719627141953
+            ],
+            [
+              -0.021313520148396492,
+              0.061337631195783615
+            ]
+          ],
+          "hapticAnchorEstimatedVA": [
+            [
+              -0.34038200974464417,
+              0.8514770269393921
+            ],
+            [
+              0.23941799998283386,
+              0.07681500166654587
+            ],
+            [
+              0.32708999514579773,
+              -0.570376992225647
+            ]
+          ],
+          "sha256": {
+            "soundscape": "75219c124ebd37f4cd899901ab8fffa098e0bf4d6d5c57245a24b8813437c20f",
+            "haptic": "78705bc83bed758a8cd1497d70f867ffd14a68418694931a682627c48a144921"
+          }
+        },
+        "via-a035-high": {
+          "intervals": {
+            "early": {
+              "audioRmsDbfs": -18.74461256113181,
+              "hapticRmsDbfs": -0.9908642454032474,
+              "audioHighShareDb": -8.786162372780554,
+              "bandSharesDb": [
+                -8.048,
+                -4.336,
+                -7.947,
+                -5.026
+              ]
+            },
+            "middle": {
+              "audioRmsDbfs": -18.381592719178364,
+              "hapticRmsDbfs": -7.000195501277595,
+              "audioHighShareDb": -14.952768640177304,
+              "bandSharesDb": [
+                -5.26,
+                -4.62,
+                -5.55,
+                -11.055
+              ]
+            },
+            "late": {
+              "audioRmsDbfs": -26.27987229393554,
+              "hapticRmsDbfs": -10.767641164497663,
+              "audioHighShareDb": -16.5388671213758,
+              "bandSharesDb": [
+                -7.351,
+                -3.109,
+                -5.388,
+                -14.206
+              ]
+            }
+          },
+          "fullAudioRmsDbfs": -19.06812373928844,
+          "fullHapticRmsDbfs": -4.623096304504238,
+          "descriptiveArousalAudioRmsSpearman": 0.797,
+          "hapticCarrierIDs": [
+            "squareF64Amp4",
+            "squareF64Amp2",
+            "sinF8Amp2"
+          ],
+          "hapticCarrierHz": [
+            64.0,
+            64.0,
+            8.0
+          ],
+          "renderWindowTargetVA": [
+            [
+              -0.3499999940395355,
+              0.7200000286102295
+            ],
+            [
+              0.0,
+              0.3499999940395355
+            ],
+            [
+              0.41999998688697815,
+              -0.6499999761581421
+            ]
+          ],
+          "nearestAudioReferenceIds": [
+            "firealarm",
+            "lion",
+            "musicbox"
+          ],
+          "nearestAudioReferenceRatedVA": [
+            [
+              -0.4025000035762787,
+              0.44749999046325684
+            ],
+            [
+              -0.07750000059604645,
+              0.23000000417232513
+            ],
+            [
+              0.4749999940395355,
+              -0.4000000059604645
+            ]
+          ],
+          "audioModelDiagnosticVA": [
+            [
+              -0.06524644792079926,
+              0.038256850093603134
+            ],
+            [
+              -0.05754632502794266,
+              0.1063147708773613
+            ],
+            [
+              -0.022364936769008636,
+              0.04718700423836708
+            ]
+          ],
+          "hapticAnchorEstimatedVA": [
+            [
+              -0.34038200974464417,
+              0.8514770269393921
+            ],
+            [
+              0.020562000572681427,
+              0.39232298731803894
+            ],
+            [
+              0.32708999514579773,
+              -0.570376992225647
+            ]
+          ],
+          "sha256": {
+            "soundscape": "645c46b4d3e6807f81d3abd4a00a1533e0bfe244c3d5920c55f60b5d2e15bfcf",
+            "haptic": "d1281e0a7e5869137c8a70391055b0f6ccd456a4e3fa614ba3fabca4b959e8cb"
+          }
+        },
+        "via-a035-low": {
+          "intervals": {
+            "early": {
+              "audioRmsDbfs": -19.240202082237484,
+              "hapticRmsDbfs": -1.03626230493262,
+              "audioHighShareDb": -9.569866900027597,
+              "bandSharesDb": [
+                -6.965,
+                -4.119,
+                -8.251,
+                -5.818
+              ]
+            },
+            "middle": {
+              "audioRmsDbfs": -24.98154854575313,
+              "hapticRmsDbfs": -7.288032576513617,
+              "audioHighShareDb": -17.77357601235011,
+              "bandSharesDb": [
+                -5.483,
+                -3.075,
+                -7.103,
+                -15.294
+              ]
+            },
+            "late": {
+              "audioRmsDbfs": -27.286232596205412,
+              "hapticRmsDbfs": -10.859036627486578,
+              "audioHighShareDb": -19.034088910171096,
+              "bandSharesDb": [
+                -7.434,
+                -2.722,
+                -5.781,
+                -16.793
+              ]
+            }
+          },
+          "fullAudioRmsDbfs": -22.691215134629807,
+          "fullHapticRmsDbfs": -5.018497925814216,
+          "descriptiveArousalAudioRmsSpearman": 0.939,
+          "hapticCarrierIDs": [
+            "squareF64Amp4",
+            "sinF16Amp3",
+            "sinF8Amp2"
+          ],
+          "hapticCarrierHz": [
+            64.0,
+            16.0,
+            8.0
+          ],
+          "renderWindowTargetVA": [
+            [
+              -0.3499999940395355,
+              0.7200000286102295
+            ],
+            [
+              0.0,
+              -0.3499999940395355
+            ],
+            [
+              0.41999998688697815,
+              -0.6499999761581421
+            ]
+          ],
+          "nearestAudioReferenceIds": [
+            "firealarm",
+            "gargle",
+            "musicbox"
+          ],
+          "nearestAudioReferenceRatedVA": [
+            [
+              -0.4025000035762787,
+              0.44749999046325684
+            ],
+            [
+              0.029999999329447746,
+              -0.2824999988079071
+            ],
+            [
+              0.4749999940395355,
+              -0.4000000059604645
+            ]
+          ],
+          "audioModelDiagnosticVA": [
+            [
+              -0.061386026442050934,
+              0.05742146819829941
+            ],
+            [
+              -0.013997492380440235,
+              0.07286544889211655
+            ],
+            [
+              -0.026689201593399048,
+              0.066544309258461
+            ]
+          ],
+          "hapticAnchorEstimatedVA": [
+            [
+              -0.34038200974464417,
+              0.8514770269393921
+            ],
+            [
+              0.21016499400138855,
+              -0.2745150029659271
+            ],
+            [
+              0.32708999514579773,
+              -0.570376992225647
+            ]
+          ],
+          "sha256": {
+            "soundscape": "e99f41e882febfcc4bf2a62b6820bec14c2de09b3fa5421cb9596c5847ec8d94",
+            "haptic": "d95e58b17290f6f55959a59de374e6b2d1dbf9e85485f16ab62aa0dd62bd8d9c"
+          }
+        }
+      },
+      "highMinusLow": {
+        "early": {
+          "audioRmsDbfs": 1.094,
+          "hapticRmsDbfs": 0.104,
+          "audioHighShareDb": 1.469,
+          "bandShareDifferencesDb": [
+            -1.985,
+            -0.375,
+            0.503,
+            1.45
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 1.078
+        },
+        "middle": {
+          "audioRmsDbfs": 9.34,
+          "hapticRmsDbfs": 3.724,
+          "audioHighShareDb": 10.09,
+          "bandShareDifferencesDb": [
+            -1.147,
+            -2.76,
+            4.7,
+            12.871
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 5.37
+        },
+        "late": {
+          "audioRmsDbfs": 2.25,
+          "hapticRmsDbfs": 0.193,
+          "audioHighShareDb": 5.639,
+          "bandShareDifferencesDb": [
+            -0.559,
+            -1.128,
+            1.531,
+            5.71
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 2.232
+        }
+      },
+      "positiveMinusNegative": {
+        "early": {
+          "audioRmsDbfs": 0.115,
+          "hapticRmsDbfs": 0.011,
+          "audioHighShareDb": -0.392,
+          "bandShareDifferencesDb": [
+            0.481,
+            0.011,
+            0.061,
+            -0.356
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 0.227
+        },
+        "middle": {
+          "audioRmsDbfs": -0.355,
+          "hapticRmsDbfs": -5.756,
+          "audioHighShareDb": 2.069,
+          "bandShareDifferencesDb": [
+            -1.799,
+            -0.329,
+            1.595,
+            1.947
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 1.418
+        },
+        "late": {
+          "audioRmsDbfs": -0.306,
+          "hapticRmsDbfs": -0.03,
+          "audioHighShareDb": 1.967,
+          "bandShareDifferencesDb": [
+            -1.534,
+            -0.178,
+            1.223,
+            1.89
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 1.206
+        }
+      },
+      "equalSpanArousal": {
+        "early": {
+          "audioRmsDbfs": 0.496,
+          "hapticRmsDbfs": 0.045,
+          "audioHighShareDb": 0.784,
+          "bandShareDifferencesDb": [
+            -1.083,
+            -0.217,
+            0.304,
+            0.792
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 0.599
+        },
+        "middle": {
+          "audioRmsDbfs": 6.6,
+          "hapticRmsDbfs": 0.288,
+          "audioHighShareDb": 2.821,
+          "bandShareDifferencesDb": [
+            0.223,
+            -1.545,
+            1.553,
+            4.239
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 1.89
+        },
+        "late": {
+          "audioRmsDbfs": 1.006,
+          "hapticRmsDbfs": 0.091,
+          "audioHighShareDb": 2.495,
+          "bandShareDifferencesDb": [
+            0.083,
+            -0.387,
+            0.393,
+            2.587
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 0.862
+        }
+      },
+      "listeningPairs": {
+        "via-high_then_low": {
+          "sharedGainDb": -1.82,
+          "commonGainLufsAndTruePeak": [
+            [
+              -19.72,
+              -1.2
+            ],
+            [
+              -27.14,
+              -9.22
+            ]
+          ],
+          "commonGainSHA256": "5e2cf20e7946047b5ff73452b96b98d9f5788641c2c4b1c535bc41cc48b1b4ac",
+          "levelMatchedLUFS": [
+            -22.0,
+            -21.94
+          ],
+          "levelMatchedSHA256": "ceb46dde1d7ce65a91686ab999255962d1fba43fdae994b7349487da95e61135"
+        },
+        "via-vpos_then_vneg": {
+          "sharedGainDb": 0.0,
+          "commonGainLufsAndTruePeak": [
+            [
+              -21.98,
+              -2.06
+            ],
+            [
+              -22.43,
+              -2.26
+            ]
+          ],
+          "commonGainSHA256": "71cd5c86aa36eb466da5f6843e653c6d1647443ab67b1b877502f8ed5a9532d4",
+          "levelMatchedLUFS": [
+            -22.01,
+            -22.0
+          ],
+          "levelMatchedSHA256": "0945651da80a4c6e43ce414474a18fe3124edc170373861f6126afecd16d0cf3"
+        },
+        "via-a035-high_then_low": {
+          "sharedGainDb": -0.99,
+          "commonGainLufsAndTruePeak": [
+            [
+              -20.98,
+              -1.2
+            ],
+            [
+              -25.04,
+              -5.86
+            ]
+          ],
+          "commonGainSHA256": "c80d425a876a02be81e8f43adb155db487a807cf77a40a39c9db3edfa825ed9b",
+          "levelMatchedLUFS": [
+            -22.0,
+            -22.0
+          ],
+          "levelMatchedSHA256": "6a1a2deef0b636bd7475f90c8e57beaef58d2b8d3ee0500c17ee54927e80ac30"
+        }
+      }
+    },
+    "street": {
+      "controlled": {
+        "bank": "db95966dc61fd806b33faffed1d46a3d97a5dab8510c2cfa113e88868e7ec33f",
+        "adapter": "e20be5fb565464eb63f699256fabcb7eb3f35ab0c0dcfeee516993cae344b79c",
+        "postprocess": "bypass",
+        "routeSeed": 271828,
+        "windowSeeds": [
+          1930356246,
+          -1789989393,
+          -1730885971
+        ],
+        "windowStarts": [
+          0.0,
+          3.0,
+          6.0
+        ],
+        "sceneSourcesPerWindow": [
+          [
+            "BusyStreet-05.flac",
+            "BusyStreet-03.flac",
+            "BusyStreet-02.flac",
+            "BusyStreet-06.flac"
+          ],
+          [
+            "BusyStreet-05.flac",
+            "BusyStreet-03.flac",
+            "BusyStreet-02.flac",
+            "BusyStreet-06.flac"
+          ],
+          [
+            "BusyStreet-05.flac",
+            "BusyStreet-03.flac",
+            "BusyStreet-02.flac",
+            "BusyStreet-06.flac"
+          ]
+        ]
+      },
+      "conditions": {
+        "down": {
+          "intervals": {
+            "early": {
+              "audioRmsDbfs": -13.128082000982364,
+              "hapticRmsDbfs": -0.6310072411812775,
+              "audioHighShareDb": -26.991436465870237,
+              "bandSharesDb": [
+                -3.587,
+                -5.48,
+                -5.912,
+                -16.442
+              ]
+            },
+            "middle": {
+              "audioRmsDbfs": -19.514242544146093,
+              "hapticRmsDbfs": -4.376088241291208,
+              "audioHighShareDb": -29.370096502817873,
+              "bandSharesDb": [
+                -2.715,
+                -5.094,
+                -8.218,
+                -23.32
+              ]
+            },
+            "late": {
+              "audioRmsDbfs": -26.77562780692081,
+              "hapticRmsDbfs": -10.801279572026365,
+              "audioHighShareDb": -28.033399904060513,
+              "bandSharesDb": [
+                -7.26,
+                -3.718,
+                -4.147,
+                -26.218
+              ]
+            }
+          },
+          "fullAudioRmsDbfs": -17.730603768104785,
+          "fullHapticRmsDbfs": -4.223291725124186,
+          "descriptiveArousalAudioRmsSpearman": 0.939,
+          "hapticCarrierIDs": [
+            "squareF64Amp4",
+            "sinF32Amp4",
+            "sinF8Amp2"
+          ],
+          "hapticCarrierHz": [
+            64.0,
+            32.0,
+            8.0
+          ],
+          "renderWindowTargetVA": [
+            [
+              -0.3499999940395355,
+              0.7200000286102295
+            ],
+            [
+              0.034999996423721313,
+              0.0350000262260437
+            ],
+            [
+              0.41999998688697815,
+              -0.6499999761581421
+            ]
+          ],
+          "nearestAudioReferenceIds": [
+            "firealarm",
+            "cat",
+            "musicbox"
+          ],
+          "nearestAudioReferenceRatedVA": [
+            [
+              -0.4025000035762787,
+              0.44749999046325684
+            ],
+            [
+              0.054999999701976776,
+              0.05000000074505806
+            ],
+            [
+              0.4749999940395355,
+              -0.4000000059604645
+            ]
+          ],
+          "audioModelDiagnosticVA": [
+            [
+              -0.016871377825737,
+              0.10610541701316833
+            ],
+            [
+              -0.03414164483547211,
+              0.09080099314451218
+            ],
+            [
+              -0.012897202745079994,
+              0.07211967557668686
+            ]
+          ],
+          "hapticAnchorEstimatedVA": [
+            [
+              -0.34038200974464417,
+              0.8514770269393921
+            ],
+            [
+              0.014661000110208988,
+              0.11065299808979034
+            ],
+            [
+              0.32708999514579773,
+              -0.570376992225647
+            ]
+          ],
+          "sha256": {
+            "soundscape": "e07aef9a1a9d07e5f0ea02ed542de21ff65d62d0ea34c721422135e505f700cd",
+            "haptic": "a7f3ac82d0870557fd75b3af0087e5b57cfbbb97403574f3aebc2b9c7d025474"
+          }
+        },
+        "up": {
+          "intervals": {
+            "early": {
+              "audioRmsDbfs": -28.02232724695797,
+              "hapticRmsDbfs": -10.971049431129163,
+              "audioHighShareDb": -27.77575869471578,
+              "bandSharesDb": [
+                -2.241,
+                -5.602,
+                -9.108,
+                -22.999
+              ]
+            },
+            "middle": {
+              "audioRmsDbfs": -20.467034516894227,
+              "hapticRmsDbfs": -3.825973185107812,
+              "audioHighShareDb": -27.443821017823844,
+              "bandSharesDb": [
+                -2.886,
+                -5.122,
+                -7.627,
+                -22.736
+              ]
+            },
+            "late": {
+              "audioRmsDbfs": -19.38589768758944,
+              "hapticRmsDbfs": -1.0462669622883676,
+              "audioHighShareDb": -20.636783404951103,
+              "bandSharesDb": [
+                -3.73,
+                -4.685,
+                -6.545,
+                -18.303
+              ]
+            }
+          },
+          "fullAudioRmsDbfs": -20.990458963861585,
+          "fullHapticRmsDbfs": -4.216092458722077,
+          "descriptiveArousalAudioRmsSpearman": 0.81,
+          "hapticCarrierIDs": [
+            "sinF8Amp2",
+            "squareF8Amp3",
+            "squareF64Amp4"
+          ],
+          "hapticCarrierHz": [
+            8.0,
+            8.0,
+            64.0
+          ],
+          "renderWindowTargetVA": [
+            [
+              0.41999998688697815,
+              -0.6499999761581421
+            ],
+            [
+              0.034999996423721313,
+              0.0350000262260437
+            ],
+            [
+              -0.3499999940395355,
+              0.7200000286102295
+            ]
+          ],
+          "nearestAudioReferenceIds": [
+            "musicbox",
+            "cat",
+            "firealarm"
+          ],
+          "nearestAudioReferenceRatedVA": [
+            [
+              0.4749999940395355,
+              -0.4000000059604645
+            ],
+            [
+              0.054999999701976776,
+              0.05000000074505806
+            ],
+            [
+              -0.4025000035762787,
+              0.44749999046325684
+            ]
+          ],
+          "audioModelDiagnosticVA": [
+            [
+              -0.033330097794532776,
+              0.0999717116355896
+            ],
+            [
+              -0.030694572255015373,
+              0.08883572369813919
+            ],
+            [
+              -0.0030014673247933388,
+              0.051562320441007614
+            ]
+          ],
+          "hapticAnchorEstimatedVA": [
+            [
+              0.32708999514579773,
+              -0.570376992225647
+            ],
+            [
+              0.022029999643564224,
+              0.08170899748802185
+            ],
+            [
+              -0.34038200974464417,
+              0.8514770269393921
+            ]
+          ],
+          "sha256": {
+            "soundscape": "58aa692c866ab8be4d5757e868998f89c2906a9c14e86f467c8fc94c9b1789fb",
+            "haptic": "3e837adaa05193ffbc8e0ac2995e9e36bb80828574cf83923bc76c9951199075"
+          }
+        },
+        "via-high": {
+          "intervals": {
+            "early": {
+              "audioRmsDbfs": -13.122290800719602,
+              "hapticRmsDbfs": -0.6302810644372612,
+              "audioHighShareDb": -26.169189178842434,
+              "bandSharesDb": [
+                -4.052,
+                -5.239,
+                -5.513,
+                -15.794
+              ]
+            },
+            "middle": {
+              "audioRmsDbfs": -14.981428025194852,
+              "hapticRmsDbfs": -6.976878056542346,
+              "audioHighShareDb": -24.820856984904502,
+              "bandSharesDb": [
+                -2.738,
+                -5.631,
+                -7.397,
+                -19.166
+              ]
+            },
+            "late": {
+              "audioRmsDbfs": -25.41069571269653,
+              "hapticRmsDbfs": -10.662842684692073,
+              "audioHighShareDb": -26.64967619141949,
+              "bandSharesDb": [
+                -5.646,
+                -4.107,
+                -4.74,
+                -24.8
+              ]
+            }
+          },
+          "fullAudioRmsDbfs": -16.189244564284863,
+          "fullHapticRmsDbfs": -4.6762962810652775,
+          "descriptiveArousalAudioRmsSpearman": 0.714,
+          "hapticCarrierIDs": [
+            "squareF64Amp4",
+            "squareF128Amp2",
+            "sinF8Amp2"
+          ],
+          "hapticCarrierHz": [
+            64.0,
+            128.0,
+            8.0
+          ],
+          "renderWindowTargetVA": [
+            [
+              -0.3499999940395355,
+              0.7200000286102295
+            ],
+            [
+              0.0,
+              0.75
+            ],
+            [
+              0.41999998688697815,
+              -0.6499999761581421
+            ]
+          ],
+          "nearestAudioReferenceIds": [
+            "firealarm",
+            "car",
+            "musicbox"
+          ],
+          "nearestAudioReferenceRatedVA": [
+            [
+              -0.4025000035762787,
+              0.44749999046325684
+            ],
+            [
+              -0.2874999940395355,
+              0.35499998927116394
+            ],
+            [
+              0.4749999940395355,
+              -0.4000000059604645
+            ]
+          ],
+          "audioModelDiagnosticVA": [
+            [
+              -0.016371816396713257,
+              0.10396654158830643
+            ],
+            [
+              -0.041961293667554855,
+              0.0895744189620018
+            ],
+            [
+              -0.003978584427386522,
+              0.06414825469255447
+            ]
+          ],
+          "hapticAnchorEstimatedVA": [
+            [
+              -0.34038200974464417,
+              0.8514770269393921
+            ],
+            [
+              -0.0574910007417202,
+              0.6163899898529053
+            ],
+            [
+              0.32708999514579773,
+              -0.570376992225647
+            ]
+          ],
+          "sha256": {
+            "soundscape": "3cef588330c4a0c01416fe8a556e50508365f9e010e981447cdaa325ea0b0057",
+            "haptic": "16bdbe2a96b996b5602fb81482b5efeb31accac503618a4c09732c4f92131280"
+          }
+        },
+        "via-low": {
+          "intervals": {
+            "early": {
+              "audioRmsDbfs": -14.320629340880416,
+              "hapticRmsDbfs": -0.7043269118624802,
+              "audioHighShareDb": -28.16469073155069,
+              "bandSharesDb": [
+                -2.885,
+                -5.689,
+                -6.996,
+                -17.999
+              ]
+            },
+            "middle": {
+              "audioRmsDbfs": -25.025124860026217,
+              "hapticRmsDbfs": -10.697794231011597,
+              "audioHighShareDb": -38.22656332297256,
+              "bandSharesDb": [
+                -1.86,
+                -5.403,
+                -12.236,
+                -34.274
+              ]
+            },
+            "late": {
+              "audioRmsDbfs": -26.944282586419902,
+              "hapticRmsDbfs": -10.826762679457788,
+              "audioHighShareDb": -29.141478610206512,
+              "bandSharesDb": [
+                -6.921,
+                -3.584,
+                -4.475,
+                -27.325
+              ]
+            }
+          },
+          "fullAudioRmsDbfs": -20.317202019142314,
+          "fullHapticRmsDbfs": -5.221848500614073,
+          "descriptiveArousalAudioRmsSpearman": 0.666,
+          "hapticCarrierIDs": [
+            "squareF64Amp4",
+            "sinF4Amp2",
+            "sinF4Amp2"
+          ],
+          "hapticCarrierHz": [
+            64.0,
+            4.0,
+            4.0
+          ],
+          "renderWindowTargetVA": [
+            [
+              -0.3499999940395355,
+              0.7200000286102295
+            ],
+            [
+              0.0,
+              -0.75
+            ],
+            [
+              0.41999998688697815,
+              -0.6499999761581421
+            ]
+          ],
+          "nearestAudioReferenceIds": [
+            "firealarm",
+            "yawn",
+            "musicbox"
+          ],
+          "nearestAudioReferenceRatedVA": [
+            [
+              -0.4025000035762787,
+              0.44749999046325684
+            ],
+            [
+              0.03750000149011612,
+              -0.4399999976158142
+            ],
+            [
+              0.4749999940395355,
+              -0.4000000059604645
+            ]
+          ],
+          "audioModelDiagnosticVA": [
+            [
+              -0.026093151420354843,
+              0.10496389120817184
+            ],
+            [
+              -0.02551557868719101,
+              0.09722451120615005
+            ],
+            [
+              -0.008589953184127808,
+              0.06665124744176865
+            ]
+          ],
+          "hapticAnchorEstimatedVA": [
+            [
+              -0.34038200974464417,
+              0.8514770269393921
+            ],
+            [
+              0.31095799803733826,
+              -0.7151830196380615
+            ],
+            [
+              0.31095799803733826,
+              -0.7151830196380615
+            ]
+          ],
+          "sha256": {
+            "soundscape": "61f5bf4bf0372ed2d18ea80ef0eff29de4d52a2a2e80cdcdfabb63e9110eed91",
+            "haptic": "a3b07b55a41ba809d4d55fa8262de0059df03ca703e7285f7034f907fe106d7a"
+          }
+        },
+        "via-vneg": {
+          "intervals": {
+            "early": {
+              "audioRmsDbfs": -13.327015705829893,
+              "hapticRmsDbfs": -0.6409521941563189,
+              "audioHighShareDb": -27.467857529644576,
+              "bandSharesDb": [
+                -3.267,
+                -5.62,
+                -6.308,
+                -16.884
+              ]
+            },
+            "middle": {
+              "audioRmsDbfs": -19.975464928769995,
+              "hapticRmsDbfs": -4.364374361059793,
+              "audioHighShareDb": -30.249913209868268,
+              "bandSharesDb": [
+                -2.29,
+                -5.37,
+                -9.351,
+                -24.945
+              ]
+            },
+            "late": {
+              "audioRmsDbfs": -26.21624710074446,
+              "hapticRmsDbfs": -10.741625548190147,
+              "audioHighShareDb": -28.941274047153836,
+              "bandSharesDb": [
+                -5.735,
+                -3.863,
+                -4.946,
+                -27.082
+              ]
+            }
+          },
+          "fullAudioRmsDbfs": -18.183435948537735,
+          "fullHapticRmsDbfs": -4.240437269403788,
+          "descriptiveArousalAudioRmsSpearman": 0.966,
+          "hapticCarrierIDs": [
+            "squareF64Amp4",
+            "sinF32Amp4",
+            "sinF8Amp2"
+          ],
+          "hapticCarrierHz": [
+            64.0,
+            32.0,
+            8.0
+          ],
+          "renderWindowTargetVA": [
+            [
+              -0.3499999940395355,
+              0.7200000286102295
+            ],
+            [
+              -0.3499999940395355,
+              0.0
+            ],
+            [
+              0.41999998688697815,
+              -0.6499999761581421
+            ]
+          ],
+          "nearestAudioReferenceIds": [
+            "firealarm",
+            "fly",
+            "musicbox"
+          ],
+          "nearestAudioReferenceRatedVA": [
+            [
+              -0.4025000035762787,
+              0.44749999046325684
+            ],
+            [
+              -0.3425000011920929,
+              0.13500000536441803
+            ],
+            [
+              0.4749999940395355,
+              -0.4000000059604645
+            ]
+          ],
+          "audioModelDiagnosticVA": [
+            [
+              -0.01864965446293354,
+              0.10661087930202484
+            ],
+            [
+              -0.027078019455075264,
+              0.08737697452306747
+            ],
+            [
+              -0.009082670323550701,
+              0.06514453142881393
+            ]
+          ],
+          "hapticAnchorEstimatedVA": [
+            [
+              -0.34038200974464417,
+              0.8514770269393921
+            ],
+            [
+              0.014661000110208988,
+              0.11065299808979034
+            ],
+            [
+              0.32708999514579773,
+              -0.570376992225647
+            ]
+          ],
+          "sha256": {
+            "soundscape": "9c4d04ad8d51881edb2be11f315778a6d60fdfb672e0fcc6e3a6a428a1f2e05c",
+            "haptic": "f4d02e9b22e07030550be87802ee1f67e021526900854bea752e30f958d8d36d"
+          }
+        },
+        "via-vpos": {
+          "intervals": {
+            "early": {
+              "audioRmsDbfs": -12.985148412068186,
+              "hapticRmsDbfs": -0.6237172732273303,
+              "audioHighShareDb": -28.164567448937134,
+              "bandSharesDb": [
+                -2.913,
+                -5.99,
+                -6.578,
+                -17.71
+              ]
+            },
+            "middle": {
+              "audioRmsDbfs": -20.688242736613734,
+              "hapticRmsDbfs": -10.151643528730698,
+              "audioHighShareDb": -27.87524143656889,
+              "bandSharesDb": [
+                -3.283,
+                -4.748,
+                -7.232,
+                -22.115
+              ]
+            },
+            "late": {
+              "audioRmsDbfs": -26.555165341735204,
+              "hapticRmsDbfs": -10.7768080339753,
+              "audioHighShareDb": -27.531471533771747,
+              "bandSharesDb": [
+                -7.224,
+                -3.776,
+                -4.105,
+                -25.719
+              ]
+            }
+          },
+          "fullAudioRmsDbfs": -18.158145783934444,
+          "fullHapticRmsDbfs": -4.914942187475094,
+          "descriptiveArousalAudioRmsSpearman": 0.962,
+          "hapticCarrierIDs": [
+            "squareF64Amp4",
+            "sinF64Amp2",
+            "sinF8Amp2"
+          ],
+          "hapticCarrierHz": [
+            64.0,
+            64.0,
+            8.0
+          ],
+          "renderWindowTargetVA": [
+            [
+              -0.3499999940395355,
+              0.7200000286102295
+            ],
+            [
+              0.3499999940395355,
+              0.0
+            ],
+            [
+              0.41999998688697815,
+              -0.6499999761581421
+            ]
+          ],
+          "nearestAudioReferenceIds": [
+            "firealarm",
+            "monkey",
+            "musicbox"
+          ],
+          "nearestAudioReferenceRatedVA": [
+            [
+              -0.4025000035762787,
+              0.44749999046325684
+            ],
+            [
+              0.33500000834465027,
+              0.02250000089406967
+            ],
+            [
+              0.4749999940395355,
+              -0.4000000059604645
+            ]
+          ],
+          "audioModelDiagnosticVA": [
+            [
+              -0.018636247143149376,
+              0.10580188781023026
+            ],
+            [
+              -0.035605449229478836,
+              0.09284661710262299
+            ],
+            [
+              -0.012932839803397655,
+              0.07131835073232651
+            ]
+          ],
+          "hapticAnchorEstimatedVA": [
+            [
+              -0.34038200974464417,
+              0.8514770269393921
+            ],
+            [
+              0.23941799998283386,
+              0.07681500166654587
+            ],
+            [
+              0.32708999514579773,
+              -0.570376992225647
+            ]
+          ],
+          "sha256": {
+            "soundscape": "71b11871841939c790a6524606ecb4f22ac5d3c9211d17fb80847ece157c87a4",
+            "haptic": "fe7ad1ea6f074c2afa381c4f2cf68bb1cec38850056e262dacfb42a7d8082b7a"
+          }
+        },
+        "via-a035-high": {
+          "intervals": {
+            "early": {
+              "audioRmsDbfs": -13.063887786646568,
+              "hapticRmsDbfs": -0.6279596550653577,
+              "audioHighShareDb": -27.037991232041477,
+              "bandSharesDb": [
+                -3.564,
+                -5.525,
+                -5.898,
+                -16.489
+              ]
+            },
+            "middle": {
+              "audioRmsDbfs": -16.46442533857768,
+              "hapticRmsDbfs": -6.875443529865597,
+              "audioHighShareDb": -27.794018626360643,
+              "bandSharesDb": [
+                -2.441,
+                -5.749,
+                -8.01,
+                -22.425
+              ]
+            },
+            "late": {
+              "audioRmsDbfs": -26.03281214046318,
+              "hapticRmsDbfs": -10.722851274596971,
+              "audioHighShareDb": -27.585988662493598,
+              "bandSharesDb": [
+                -6.022,
+                -3.972,
+                -4.601,
+                -25.717
+              ]
+            }
+          },
+          "fullAudioRmsDbfs": -16.753542301065227,
+          "fullHapticRmsDbfs": -4.452725903440175,
+          "descriptiveArousalAudioRmsSpearman": 0.906,
+          "hapticCarrierIDs": [
+            "squareF64Amp4",
+            "squareF64Amp2",
+            "sinF8Amp2"
+          ],
+          "hapticCarrierHz": [
+            64.0,
+            64.0,
+            8.0
+          ],
+          "renderWindowTargetVA": [
+            [
+              -0.3499999940395355,
+              0.7200000286102295
+            ],
+            [
+              0.0,
+              0.3499999940395355
+            ],
+            [
+              0.41999998688697815,
+              -0.6499999761581421
+            ]
+          ],
+          "nearestAudioReferenceIds": [
+            "firealarm",
+            "lion",
+            "musicbox"
+          ],
+          "nearestAudioReferenceRatedVA": [
+            [
+              -0.4025000035762787,
+              0.44749999046325684
+            ],
+            [
+              -0.07750000059604645,
+              0.23000000417232513
+            ],
+            [
+              0.4749999940395355,
+              -0.4000000059604645
+            ]
+          ],
+          "audioModelDiagnosticVA": [
+            [
+              -0.016321904957294464,
+              0.10622166097164154
+            ],
+            [
+              -0.031157391145825386,
+              0.08820026367902756
+            ],
+            [
+              -0.007235739845782518,
+              0.0671968087553978
+            ]
+          ],
+          "hapticAnchorEstimatedVA": [
+            [
+              -0.34038200974464417,
+              0.8514770269393921
+            ],
+            [
+              0.020562000572681427,
+              0.39232298731803894
+            ],
+            [
+              0.32708999514579773,
+              -0.570376992225647
+            ]
+          ],
+          "sha256": {
+            "soundscape": "c0853e779dec3fc63a23980227f788075338337b8a4920de04d0233fd163ebc7",
+            "haptic": "44da48ed726c465a0bceb47a8f3d00ea379ee7ad52e6e0461844d3d6c042f57a"
+          }
+        },
+        "via-a035-low": {
+          "intervals": {
+            "early": {
+              "audioRmsDbfs": -13.618039206753954,
+              "hapticRmsDbfs": -0.656532946126368,
+              "audioHighShareDb": -28.09533832150138,
+              "bandSharesDb": [
+                -2.93,
+                -5.793,
+                -6.77,
+                -17.723
+              ]
+            },
+            "middle": {
+              "audioRmsDbfs": -23.543440276101446,
+              "hapticRmsDbfs": -7.162347837317624,
+              "audioHighShareDb": -33.0148632490183,
+              "bandSharesDb": [
+                -2.089,
+                -5.529,
+                -9.987,
+                -28.111
+              ]
+            },
+            "late": {
+              "audioRmsDbfs": -26.70578820231946,
+              "hapticRmsDbfs": -10.793460361090192,
+              "audioHighShareDb": -28.735522326179318,
+              "bandSharesDb": [
+                -6.869,
+                -3.732,
+                -4.331,
+                -26.918
+              ]
+            }
+          },
+          "fullAudioRmsDbfs": -19.361677496180857,
+          "fullHapticRmsDbfs": -4.823016990972587,
+          "descriptiveArousalAudioRmsSpearman": 0.956,
+          "hapticCarrierIDs": [
+            "squareF64Amp4",
+            "sinF16Amp3",
+            "sinF8Amp2"
+          ],
+          "hapticCarrierHz": [
+            64.0,
+            16.0,
+            8.0
+          ],
+          "renderWindowTargetVA": [
+            [
+              -0.3499999940395355,
+              0.7200000286102295
+            ],
+            [
+              0.0,
+              -0.3499999940395355
+            ],
+            [
+              0.41999998688697815,
+              -0.6499999761581421
+            ]
+          ],
+          "nearestAudioReferenceIds": [
+            "firealarm",
+            "gargle",
+            "musicbox"
+          ],
+          "nearestAudioReferenceRatedVA": [
+            [
+              -0.4025000035762787,
+              0.44749999046325684
+            ],
+            [
+              0.029999999329447746,
+              -0.2824999988079071
+            ],
+            [
+              0.4749999940395355,
+              -0.4000000059604645
+            ]
+          ],
+          "audioModelDiagnosticVA": [
+            [
+              -0.021683068946003914,
+              0.10648704320192337
+            ],
+            [
+              -0.03226998820900917,
+              0.09740949422121048
+            ],
+            [
+              -0.009979532100260258,
+              0.06904197484254837
+            ]
+          ],
+          "hapticAnchorEstimatedVA": [
+            [
+              -0.34038200974464417,
+              0.8514770269393921
+            ],
+            [
+              0.21016499400138855,
+              -0.2745150029659271
+            ],
+            [
+              0.32708999514579773,
+              -0.570376992225647
+            ]
+          ],
+          "sha256": {
+            "soundscape": "aca869f8c01ef31e9267d06de24141420b9812d2a2f4d8cf545553412fb5e047",
+            "haptic": "41d52472ff8678e1befd1c6903db1ea4e830773a7dc02e46f5803ccc12d50e00"
+          }
+        }
+      },
+      "highMinusLow": {
+        "early": {
+          "audioRmsDbfs": 1.198,
+          "hapticRmsDbfs": 0.074,
+          "audioHighShareDb": 1.996,
+          "bandShareDifferencesDb": [
+            -1.167,
+            0.45,
+            1.483,
+            2.205
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 1.326
+        },
+        "middle": {
+          "audioRmsDbfs": 10.044,
+          "hapticRmsDbfs": 3.721,
+          "audioHighShareDb": 13.406,
+          "bandShareDifferencesDb": [
+            -0.878,
+            -0.228,
+            4.839,
+            15.108
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 5.263
+        },
+        "late": {
+          "audioRmsDbfs": 1.534,
+          "hapticRmsDbfs": 0.164,
+          "audioHighShareDb": 2.492,
+          "bandShareDifferencesDb": [
+            1.275,
+            -0.523,
+            -0.265,
+            2.525
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 1.147
+        }
+      },
+      "positiveMinusNegative": {
+        "early": {
+          "audioRmsDbfs": 0.342,
+          "hapticRmsDbfs": 0.017,
+          "audioHighShareDb": -0.697,
+          "bandShareDifferencesDb": [
+            0.354,
+            -0.37,
+            -0.27,
+            -0.826
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 0.455
+        },
+        "middle": {
+          "audioRmsDbfs": -0.713,
+          "hapticRmsDbfs": -5.787,
+          "audioHighShareDb": 2.375,
+          "bandShareDifferencesDb": [
+            -0.993,
+            0.622,
+            2.119,
+            2.83
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 1.641
+        },
+        "late": {
+          "audioRmsDbfs": -0.339,
+          "hapticRmsDbfs": -0.035,
+          "audioHighShareDb": 1.41,
+          "bandShareDifferencesDb": [
+            -1.489,
+            0.087,
+            0.841,
+            1.363
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 0.945
+        }
+      },
+      "equalSpanArousal": {
+        "early": {
+          "audioRmsDbfs": 0.554,
+          "hapticRmsDbfs": 0.029,
+          "audioHighShareDb": 1.057,
+          "bandShareDifferencesDb": [
+            -0.634,
+            0.268,
+            0.872,
+            1.234
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 0.752
+        },
+        "middle": {
+          "audioRmsDbfs": 7.079,
+          "hapticRmsDbfs": 0.287,
+          "audioHighShareDb": 5.221,
+          "bandShareDifferencesDb": [
+            -0.352,
+            -0.22,
+            1.977,
+            5.686
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 2.059
+        },
+        "late": {
+          "audioRmsDbfs": 0.673,
+          "hapticRmsDbfs": 0.071,
+          "audioHighShareDb": 1.15,
+          "bandShareDifferencesDb": [
+            0.847,
+            -0.24,
+            -0.27,
+            1.201
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 0.639
+        }
+      },
+      "listeningPairs": {
+        "via-high_then_low": {
+          "sharedGainDb": 0.0,
+          "commonGainLufsAndTruePeak": [
+            [
+              -19.29,
+              -3.56
+            ],
+            [
+              -23.78,
+              -4.93
+            ]
+          ],
+          "commonGainSHA256": "e40cd786618c2147166a328ee605d610d2eb375d68bd1b01c0bbbea79359aace",
+          "levelMatchedLUFS": [
+            -22.0,
+            -22.01
+          ],
+          "levelMatchedSHA256": "e8cea5c6d90640023e5040acb860f4bab176b403aa6063f311dc60a05d03c677"
+        },
+        "via-vpos_then_vneg": {
+          "sharedGainDb": 0.0,
+          "commonGainLufsAndTruePeak": [
+            [
+              -21.5,
+              -3.6
+            ],
+            [
+              -21.56,
+              -4.03
+            ]
+          ],
+          "commonGainSHA256": "e9ffa91ab3bb477e1e10881270aebc437ba2961b1fe2dfe001209aec82906066",
+          "levelMatchedLUFS": [
+            -22.0,
+            -22.0
+          ],
+          "levelMatchedSHA256": "e0076b7be8c88ba5e4b3568c7f5cdb6522c700c645efed8c0c405f8b71e32594"
+        },
+        "via-a035-high_then_low": {
+          "sharedGainDb": 0.0,
+          "commonGainLufsAndTruePeak": [
+            [
+              -19.94,
+              -3.69
+            ],
+            [
+              -22.78,
+              -4.22
+            ]
+          ],
+          "commonGainSHA256": "31f6f9c74a5b9f70ec1964df36c896e9e8b83cd2025586d7d8ba28884c9634ab",
+          "levelMatchedLUFS": [
+            -22.01,
+            -22.0
+          ],
+          "levelMatchedSHA256": "c09523b973495f1dbef97a7bf28719a81ae4374c7482d03378aeaf7976efb8dd"
+        }
+      }
+    },
+    "station": {
+      "controlled": {
+        "bank": "db95966dc61fd806b33faffed1d46a3d97a5dab8510c2cfa113e88868e7ec33f",
+        "adapter": "e20be5fb565464eb63f699256fabcb7eb3f35ab0c0dcfeee516993cae344b79c",
+        "postprocess": "bypass",
+        "routeSeed": 271828,
+        "windowSeeds": [
+          1930356246,
+          -1789989393,
+          -1730885971
+        ],
+        "windowStarts": [
+          0.0,
+          3.0,
+          6.0
+        ],
+        "sceneSourcesPerWindow": [
+          [
+            "TrainStation-05.flac",
+            "TrainStation-01.flac",
+            "TrainStation-02.flac",
+            "TrainStation-06.flac"
+          ],
+          [
+            "TrainStation-05.flac",
+            "TrainStation-01.flac",
+            "TrainStation-02.flac",
+            "TrainStation-06.flac"
+          ],
+          [
+            "TrainStation-05.flac",
+            "TrainStation-01.flac",
+            "TrainStation-02.flac",
+            "TrainStation-06.flac"
+          ]
+        ]
+      },
+      "conditions": {
+        "down": {
+          "intervals": {
+            "early": {
+              "audioRmsDbfs": -15.581519925403393,
+              "hapticRmsDbfs": -0.7532350846034834,
+              "audioHighShareDb": -29.073841807500173,
+              "bandSharesDb": [
+                -5.718,
+                -1.627,
+                -13.752,
+                -26.422
+              ]
+            },
+            "middle": {
+              "audioRmsDbfs": -20.542634247371257,
+              "hapticRmsDbfs": -4.379525941490271,
+              "audioHighShareDb": -30.980527376570187,
+              "bandSharesDb": [
+                -2.935,
+                -4.087,
+                -10.029,
+                -27.657
+              ]
+            },
+            "late": {
+              "audioRmsDbfs": -26.48711844388729,
+              "hapticRmsDbfs": -10.770264953723657,
+              "audioHighShareDb": -30.44583780043757,
+              "bandSharesDb": [
+                -5.414,
+                -3.144,
+                -6.458,
+                -27.825
+              ]
+            }
+          },
+          "fullAudioRmsDbfs": -19.24554940090172,
+          "fullHapticRmsDbfs": -4.266893027133744,
+          "descriptiveArousalAudioRmsSpearman": 0.957,
+          "hapticCarrierIDs": [
+            "squareF64Amp4",
+            "sinF32Amp4",
+            "sinF8Amp2"
+          ],
+          "hapticCarrierHz": [
+            64.0,
+            32.0,
+            8.0
+          ],
+          "renderWindowTargetVA": [
+            [
+              -0.3499999940395355,
+              0.7200000286102295
+            ],
+            [
+              0.034999996423721313,
+              0.0350000262260437
+            ],
+            [
+              0.41999998688697815,
+              -0.6499999761581421
+            ]
+          ],
+          "nearestAudioReferenceIds": [
+            "firealarm",
+            "cat",
+            "musicbox"
+          ],
+          "nearestAudioReferenceRatedVA": [
+            [
+              -0.4025000035762787,
+              0.44749999046325684
+            ],
+            [
+              0.054999999701976776,
+              0.05000000074505806
+            ],
+            [
+              0.4749999940395355,
+              -0.4000000059604645
+            ]
+          ],
+          "audioModelDiagnosticVA": [
+            [
+              -0.08246610313653946,
+              0.09372419863939285
+            ],
+            [
+              -0.038694486021995544,
+              0.09804713726043701
+            ],
+            [
+              -0.014542036689817905,
+              0.06279546767473221
+            ]
+          ],
+          "hapticAnchorEstimatedVA": [
+            [
+              -0.34038200974464417,
+              0.8514770269393921
+            ],
+            [
+              0.014661000110208988,
+              0.11065299808979034
+            ],
+            [
+              0.32708999514579773,
+              -0.570376992225647
+            ]
+          ],
+          "sha256": {
+            "soundscape": "a21e9ef1a0a2c45dafe1488a9dba0123867dda57f94d1495d8084e2f1c367ed6",
+            "haptic": "4e8529ca0e7edca895d32e3698a9a2b167670ffcb6f17fe442755b0a425c9fa2"
+          }
+        },
+        "up": {
+          "intervals": {
+            "early": {
+              "audioRmsDbfs": -27.51752288945803,
+              "hapticRmsDbfs": -10.875705420688801,
+              "audioHighShareDb": -28.694133431721404,
+              "bandSharesDb": [
+                -5.475,
+                -2.728,
+                -7.42,
+                -27.52
+              ]
+            },
+            "middle": {
+              "audioRmsDbfs": -20.30223535673783,
+              "hapticRmsDbfs": -3.8109209011172767,
+              "audioHighShareDb": -30.672794803457023,
+              "bandSharesDb": [
+                -3.074,
+                -3.995,
+                -9.712,
+                -27.286
+              ]
+            },
+            "late": {
+              "audioRmsDbfs": -15.836809865716532,
+              "hapticRmsDbfs": -0.754583397990181,
+              "audioHighShareDb": -29.204336712177014,
+              "bandSharesDb": [
+                -2.868,
+                -3.818,
+                -11.883,
+                -24.719
+              ]
+            }
+          },
+          "fullAudioRmsDbfs": -19.291440022596607,
+          "fullHapticRmsDbfs": -4.0518651516966555,
+          "descriptiveArousalAudioRmsSpearman": 0.978,
+          "hapticCarrierIDs": [
+            "sinF8Amp2",
+            "squareF8Amp3",
+            "squareF64Amp4"
+          ],
+          "hapticCarrierHz": [
+            8.0,
+            8.0,
+            64.0
+          ],
+          "renderWindowTargetVA": [
+            [
+              0.41999998688697815,
+              -0.6499999761581421
+            ],
+            [
+              0.034999996423721313,
+              0.0350000262260437
+            ],
+            [
+              -0.3499999940395355,
+              0.7200000286102295
+            ]
+          ],
+          "nearestAudioReferenceIds": [
+            "musicbox",
+            "cat",
+            "firealarm"
+          ],
+          "nearestAudioReferenceRatedVA": [
+            [
+              0.4749999940395355,
+              -0.4000000059604645
+            ],
+            [
+              0.054999999701976776,
+              0.05000000074505806
+            ],
+            [
+              -0.4025000035762787,
+              0.44749999046325684
+            ]
+          ],
+          "audioModelDiagnosticVA": [
+            [
+              -0.022297989577054977,
+              0.06771118938922882
+            ],
+            [
+              -0.05157852545380592,
+              0.09318502247333527
+            ],
+            [
+              -0.07015352696180344,
+              0.13044080138206482
+            ]
+          ],
+          "hapticAnchorEstimatedVA": [
+            [
+              0.32708999514579773,
+              -0.570376992225647
+            ],
+            [
+              0.022029999643564224,
+              0.08170899748802185
+            ],
+            [
+              -0.34038200974464417,
+              0.8514770269393921
+            ]
+          ],
+          "sha256": {
+            "soundscape": "4a081ab7f2d495572dde961a195360e217548e1ec82e68a6f0eacdab7cdd5e86",
+            "haptic": "4258e02090bd751d026f0f5c7143253b563b8ce88e98bfbf0d0adb3105cb96ff"
+          }
+        },
+        "via-high": {
+          "intervals": {
+            "early": {
+              "audioRmsDbfs": -15.42918132421354,
+              "hapticRmsDbfs": -0.7424077780631595,
+              "audioHighShareDb": -28.720116598201205,
+              "bandSharesDb": [
+                -6.189,
+                -1.463,
+                -13.671,
+                -26.04
+              ]
+            },
+            "middle": {
+              "audioRmsDbfs": -15.328492207151905,
+              "hapticRmsDbfs": -6.931541598599011,
+              "audioHighShareDb": -30.320441494348053,
+              "bandSharesDb": [
+                -2.241,
+                -4.532,
+                -13.131,
+                -26.387
+              ]
+            },
+            "late": {
+              "audioRmsDbfs": -24.625522260496684,
+              "hapticRmsDbfs": -10.586576997288716,
+              "audioHighShareDb": -30.43136898207902,
+              "bandSharesDb": [
+                -4.249,
+                -3.455,
+                -7.668,
+                -27.719
+              ]
+            }
+          },
+          "fullAudioRmsDbfs": -16.974733342811234,
+          "fullHapticRmsDbfs": -4.690324181830572,
+          "descriptiveArousalAudioRmsSpearman": 0.609,
+          "hapticCarrierIDs": [
+            "squareF64Amp4",
+            "squareF128Amp2",
+            "sinF8Amp2"
+          ],
+          "hapticCarrierHz": [
+            64.0,
+            128.0,
+            8.0
+          ],
+          "renderWindowTargetVA": [
+            [
+              -0.3499999940395355,
+              0.7200000286102295
+            ],
+            [
+              0.0,
+              0.75
+            ],
+            [
+              0.41999998688697815,
+              -0.6499999761581421
+            ]
+          ],
+          "nearestAudioReferenceIds": [
+            "firealarm",
+            "car",
+            "musicbox"
+          ],
+          "nearestAudioReferenceRatedVA": [
+            [
+              -0.4025000035762787,
+              0.44749999046325684
+            ],
+            [
+              -0.2874999940395355,
+              0.35499998927116394
+            ],
+            [
+              0.4749999940395355,
+              -0.4000000059604645
+            ]
+          ],
+          "audioModelDiagnosticVA": [
+            [
+              -0.0917242094874382,
+              0.09209468215703964
+            ],
+            [
+              -0.06622562557458878,
+              0.12899695336818695
+            ],
+            [
+              -0.03913867473602295,
+              0.08962277323007584
+            ]
+          ],
+          "hapticAnchorEstimatedVA": [
+            [
+              -0.34038200974464417,
+              0.8514770269393921
+            ],
+            [
+              -0.0574910007417202,
+              0.6163899898529053
+            ],
+            [
+              0.32708999514579773,
+              -0.570376992225647
+            ]
+          ],
+          "sha256": {
+            "soundscape": "a2255aa876d5702f434696bb75b5a4f0eabd4f807638f8856890b45d59372bd6",
+            "haptic": "1230e77e8cef5a53c337a6b1784357a5835ce0fdb8c05d5ba910f95ba54fae55"
+          }
+        },
+        "via-low": {
+          "intervals": {
+            "early": {
+              "audioRmsDbfs": -16.476856612862537,
+              "hapticRmsDbfs": -0.8366663200338391,
+              "audioHighShareDb": -29.621543328045377,
+              "bandSharesDb": [
+                -5.098,
+                -1.916,
+                -13.406,
+                -27.29
+              ]
+            },
+            "middle": {
+              "audioRmsDbfs": -25.521513316054655,
+              "hapticRmsDbfs": -10.740585794709059,
+              "audioHighShareDb": -36.45919797047307,
+              "bandSharesDb": [
+                -2.476,
+                -4.075,
+                -13.666,
+                -34.729
+              ]
+            },
+            "late": {
+              "audioRmsDbfs": -26.61258576358728,
+              "hapticRmsDbfs": -10.790454070621768,
+              "audioHighShareDb": -31.631454267115167,
+              "bandSharesDb": [
+                -5.134,
+                -3.095,
+                -6.951,
+                -29.066
+              ]
+            }
+          },
+          "fullAudioRmsDbfs": -21.525320687155087,
+          "fullHapticRmsDbfs": -5.263380481238897,
+          "descriptiveArousalAudioRmsSpearman": 0.731,
+          "hapticCarrierIDs": [
+            "squareF64Amp4",
+            "sinF4Amp2",
+            "sinF4Amp2"
+          ],
+          "hapticCarrierHz": [
+            64.0,
+            4.0,
+            4.0
+          ],
+          "renderWindowTargetVA": [
+            [
+              -0.3499999940395355,
+              0.7200000286102295
+            ],
+            [
+              0.0,
+              -0.75
+            ],
+            [
+              0.41999998688697815,
+              -0.6499999761581421
+            ]
+          ],
+          "nearestAudioReferenceIds": [
+            "firealarm",
+            "yawn",
+            "musicbox"
+          ],
+          "nearestAudioReferenceRatedVA": [
+            [
+              -0.4025000035762787,
+              0.44749999046325684
+            ],
+            [
+              0.03750000149011612,
+              -0.4399999976158142
+            ],
+            [
+              0.4749999940395355,
+              -0.4000000059604645
+            ]
+          ],
+          "audioModelDiagnosticVA": [
+            [
+              -0.05303603410720825,
+              0.06410838663578033
+            ],
+            [
+              -0.007655319757759571,
+              0.05754087120294571
+            ],
+            [
+              -0.004879808519035578,
+              0.0598694272339344
+            ]
+          ],
+          "hapticAnchorEstimatedVA": [
+            [
+              -0.34038200974464417,
+              0.8514770269393921
+            ],
+            [
+              0.31095799803733826,
+              -0.7151830196380615
+            ],
+            [
+              0.31095799803733826,
+              -0.7151830196380615
+            ]
+          ],
+          "sha256": {
+            "soundscape": "8d8d65deab3c1ba9d333cd054764697462e5b27f618509d61686385cd2f08915",
+            "haptic": "10d44164cb5ad2a29b871b2919be30905ddbdb828f36f5520d3d67e2d5c69add"
+          }
+        },
+        "via-vneg": {
+          "intervals": {
+            "early": {
+              "audioRmsDbfs": -15.816642189984123,
+              "hapticRmsDbfs": -0.7713243479622273,
+              "audioHighShareDb": -29.184105065811117,
+              "bandSharesDb": [
+                -5.391,
+                -1.761,
+                -13.759,
+                -26.58
+              ]
+            },
+            "middle": {
+              "audioRmsDbfs": -20.600835216486217,
+              "hapticRmsDbfs": -4.366724439329321,
+              "audioHighShareDb": -31.925270042184366,
+              "bandSharesDb": [
+                -2.601,
+                -4.315,
+                -11.019,
+                -28.883
+              ]
+            },
+            "late": {
+              "audioRmsDbfs": -25.743692423971332,
+              "hapticRmsDbfs": -10.689184603980298,
+              "audioHighShareDb": -31.72764752237635,
+              "bandSharesDb": [
+                -4.239,
+                -3.416,
+                -7.784,
+                -29.291
+              ]
+            }
+          },
+          "fullAudioRmsDbfs": -19.582000348437415,
+          "fullHapticRmsDbfs": -4.286213685416562,
+          "descriptiveArousalAudioRmsSpearman": 0.963,
+          "hapticCarrierIDs": [
+            "squareF64Amp4",
+            "sinF32Amp4",
+            "sinF8Amp2"
+          ],
+          "hapticCarrierHz": [
+            64.0,
+            32.0,
+            8.0
+          ],
+          "renderWindowTargetVA": [
+            [
+              -0.3499999940395355,
+              0.7200000286102295
+            ],
+            [
+              -0.3499999940395355,
+              0.0
+            ],
+            [
+              0.41999998688697815,
+              -0.6499999761581421
+            ]
+          ],
+          "nearestAudioReferenceIds": [
+            "firealarm",
+            "fly",
+            "musicbox"
+          ],
+          "nearestAudioReferenceRatedVA": [
+            [
+              -0.4025000035762787,
+              0.44749999046325684
+            ],
+            [
+              -0.3425000011920929,
+              0.13500000536441803
+            ],
+            [
+              0.4749999940395355,
+              -0.4000000059604645
+            ]
+          ],
+          "audioModelDiagnosticVA": [
+            [
+              -0.07198723405599594,
+              0.09059334546327591
+            ],
+            [
+              -0.033239107578992844,
+              0.08594711124897003
+            ],
+            [
+              -0.012435178272426128,
+              0.061693884432315826
+            ]
+          ],
+          "hapticAnchorEstimatedVA": [
+            [
+              -0.34038200974464417,
+              0.8514770269393921
+            ],
+            [
+              0.014661000110208988,
+              0.11065299808979034
+            ],
+            [
+              0.32708999514579773,
+              -0.570376992225647
+            ]
+          ],
+          "sha256": {
+            "soundscape": "35af239e5a769ca74af27e25f0263dda39b80a2bab30cec32fde273b174819a1",
+            "haptic": "f6ebd9120da0aa52c2af878371c6887812fcbc8c9c58f25cee16c32618f7c761"
+          }
+        },
+        "via-vpos": {
+          "intervals": {
+            "early": {
+              "audioRmsDbfs": -15.661690986400021,
+              "hapticRmsDbfs": -0.7582345754447479,
+              "audioHighShareDb": -29.54627732380836,
+              "bandSharesDb": [
+                -4.964,
+                -1.956,
+                -13.788,
+                -27.028
+              ]
+            },
+            "middle": {
+              "audioRmsDbfs": -21.316027964700485,
+              "hapticRmsDbfs": -10.165924417340568,
+              "audioHighShareDb": -29.537308667806958,
+              "bandSharesDb": [
+                -3.61,
+                -3.662,
+                -8.804,
+                -26.063
+              ]
+            },
+            "late": {
+              "audioRmsDbfs": -26.205360267778023,
+              "hapticRmsDbfs": -10.739039071441216,
+              "audioHighShareDb": -30.06150275410139,
+              "bandSharesDb": [
+                -5.423,
+                -3.149,
+                -6.438,
+                -27.446
+              ]
+            }
+          },
+          "fullAudioRmsDbfs": -19.700502916691786,
+          "fullHapticRmsDbfs": -4.970789864491991,
+          "descriptiveArousalAudioRmsSpearman": 0.953,
+          "hapticCarrierIDs": [
+            "squareF64Amp4",
+            "sinF64Amp2",
+            "sinF8Amp2"
+          ],
+          "hapticCarrierHz": [
+            64.0,
+            64.0,
+            8.0
+          ],
+          "renderWindowTargetVA": [
+            [
+              -0.3499999940395355,
+              0.7200000286102295
+            ],
+            [
+              0.3499999940395355,
+              0.0
+            ],
+            [
+              0.41999998688697815,
+              -0.6499999761581421
+            ]
+          ],
+          "nearestAudioReferenceIds": [
+            "firealarm",
+            "monkey",
+            "musicbox"
+          ],
+          "nearestAudioReferenceRatedVA": [
+            [
+              -0.4025000035762787,
+              0.44749999046325684
+            ],
+            [
+              0.33500000834465027,
+              0.02250000089406967
+            ],
+            [
+              0.4749999940395355,
+              -0.4000000059604645
+            ]
+          ],
+          "audioModelDiagnosticVA": [
+            [
+              -0.06096296012401581,
+              0.08759914338588715
+            ],
+            [
+              -0.04655373841524124,
+              0.09732963144779205
+            ],
+            [
+              -0.019946478307247162,
+              0.06572555005550385
+            ]
+          ],
+          "hapticAnchorEstimatedVA": [
+            [
+              -0.34038200974464417,
+              0.8514770269393921
+            ],
+            [
+              0.23941799998283386,
+              0.07681500166654587
+            ],
+            [
+              0.32708999514579773,
+              -0.570376992225647
+            ]
+          ],
+          "sha256": {
+            "soundscape": "e84c24acaf56a08df848fb7c175322412a692ebbcf5e089d6aafe9ad22cad30d",
+            "haptic": "a66a107af52325f4a39889f464446ed6a92cafdb731c9055fc3a7529a20986a0"
+          }
+        },
+        "via-a035-high": {
+          "intervals": {
+            "early": {
+              "audioRmsDbfs": -15.574406456792522,
+              "hapticRmsDbfs": -0.7524222236725263,
+              "audioHighShareDb": -29.061418083102378,
+              "bandSharesDb": [
+                -5.699,
+                -1.636,
+                -13.727,
+                -26.414
+              ]
+            },
+            "middle": {
+              "audioRmsDbfs": -16.926644420102033,
+              "hapticRmsDbfs": -6.8444357434899,
+              "audioHighShareDb": -32.34832253204058,
+              "bandSharesDb": [
+                -2.201,
+                -4.821,
+                -11.752,
+                -28.914
+              ]
+            },
+            "late": {
+              "audioRmsDbfs": -25.456124581460102,
+              "hapticRmsDbfs": -10.661760906385538,
+              "audioHighShareDb": -30.60820705720703,
+              "bandSharesDb": [
+                -4.466,
+                -3.401,
+                -7.356,
+                -28.002
+              ]
+            }
+          },
+          "fullAudioRmsDbfs": -18.025963568086947,
+          "fullHapticRmsDbfs": -4.494989502079491,
+          "descriptiveArousalAudioRmsSpearman": 0.92,
+          "hapticCarrierIDs": [
+            "squareF64Amp4",
+            "squareF64Amp2",
+            "sinF8Amp2"
+          ],
+          "hapticCarrierHz": [
+            64.0,
+            64.0,
+            8.0
+          ],
+          "renderWindowTargetVA": [
+            [
+              -0.3499999940395355,
+              0.7200000286102295
+            ],
+            [
+              0.0,
+              0.3499999940395355
+            ],
+            [
+              0.41999998688697815,
+              -0.6499999761581421
+            ]
+          ],
+          "nearestAudioReferenceIds": [
+            "firealarm",
+            "lion",
+            "musicbox"
+          ],
+          "nearestAudioReferenceRatedVA": [
+            [
+              -0.4025000035762787,
+              0.44749999046325684
+            ],
+            [
+              -0.07750000059604645,
+              0.23000000417232513
+            ],
+            [
+              0.4749999940395355,
+              -0.4000000059604645
+            ]
+          ],
+          "audioModelDiagnosticVA": [
+            [
+              -0.08186998218297958,
+              0.09493553638458252
+            ],
+            [
+              -0.05128950998187065,
+              0.11213593930006027
+            ],
+            [
+              -0.02692592889070511,
+              0.07264518737792969
+            ]
+          ],
+          "hapticAnchorEstimatedVA": [
+            [
+              -0.34038200974464417,
+              0.8514770269393921
+            ],
+            [
+              0.020562000572681427,
+              0.39232298731803894
+            ],
+            [
+              0.32708999514579773,
+              -0.570376992225647
+            ]
+          ],
+          "sha256": {
+            "soundscape": "1150175a62c45a7da50531b902192164fe540435277b5c68c9d9470a9d0ba8bb",
+            "haptic": "22caf2aa6abb5484b563eb4603a092e9748db7d8f94fbf197fea9ca34088cee8"
+          }
+        },
+        "via-a035-low": {
+          "intervals": {
+            "early": {
+              "audioRmsDbfs": -16.05188476785259,
+              "hapticRmsDbfs": -0.7926753324985887,
+              "audioHighShareDb": -29.451102805616657,
+              "bandSharesDb": [
+                -5.089,
+                -1.905,
+                -13.634,
+                -26.999
+              ]
+            },
+            "middle": {
+              "audioRmsDbfs": -24.408264166388687,
+              "hapticRmsDbfs": -7.233162392251968,
+              "audioHighShareDb": -31.914127124139988,
+              "bandSharesDb": [
+                -2.642,
+                -4.268,
+                -10.951,
+                -29.458
+              ]
+            },
+            "late": {
+              "audioRmsDbfs": -26.398171251139296,
+              "hapticRmsDbfs": -10.759976359418673,
+              "audioHighShareDb": -31.16951588241963,
+              "bandSharesDb": [
+                -5.077,
+                -3.217,
+                -6.752,
+                -28.604
+              ]
+            }
+          },
+          "fullAudioRmsDbfs": -20.800517118472904,
+          "fullHapticRmsDbfs": -4.877325507092186,
+          "descriptiveArousalAudioRmsSpearman": 0.921,
+          "hapticCarrierIDs": [
+            "squareF64Amp4",
+            "sinF16Amp3",
+            "sinF8Amp2"
+          ],
+          "hapticCarrierHz": [
+            64.0,
+            16.0,
+            8.0
+          ],
+          "renderWindowTargetVA": [
+            [
+              -0.3499999940395355,
+              0.7200000286102295
+            ],
+            [
+              0.0,
+              -0.3499999940395355
+            ],
+            [
+              0.41999998688697815,
+              -0.6499999761581421
+            ]
+          ],
+          "nearestAudioReferenceIds": [
+            "firealarm",
+            "gargle",
+            "musicbox"
+          ],
+          "nearestAudioReferenceRatedVA": [
+            [
+              -0.4025000035762787,
+              0.44749999046325684
+            ],
+            [
+              0.029999999329447746,
+              -0.2824999988079071
+            ],
+            [
+              0.4749999940395355,
+              -0.4000000059604645
+            ]
+          ],
+          "audioModelDiagnosticVA": [
+            [
+              -0.056930720806121826,
+              0.07965993881225586
+            ],
+            [
+              -0.01164188701659441,
+              0.07135982066392899
+            ],
+            [
+              -0.010194605216383934,
+              0.060317765921354294
+            ]
+          ],
+          "hapticAnchorEstimatedVA": [
+            [
+              -0.34038200974464417,
+              0.8514770269393921
+            ],
+            [
+              0.21016499400138855,
+              -0.2745150029659271
+            ],
+            [
+              0.32708999514579773,
+              -0.570376992225647
+            ]
+          ],
+          "sha256": {
+            "soundscape": "88241f1b76e5c406cd3041c3308c6a310ee39d21d508c3bee0db4de3d1b2101e",
+            "haptic": "c469c10832329849e853bdb4854ea7783eb9f1204bd4086018dce2a81a9b3d03"
+          }
+        }
+      },
+      "highMinusLow": {
+        "early": {
+          "audioRmsDbfs": 1.048,
+          "hapticRmsDbfs": 0.094,
+          "audioHighShareDb": 0.901,
+          "bandShareDifferencesDb": [
+            -1.091,
+            0.453,
+            -0.265,
+            1.25
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 0.765
+        },
+        "middle": {
+          "audioRmsDbfs": 10.193,
+          "hapticRmsDbfs": 3.809,
+          "audioHighShareDb": 6.139,
+          "bandShareDifferencesDb": [
+            0.235,
+            -0.457,
+            0.535,
+            8.342
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 2.392
+        },
+        "late": {
+          "audioRmsDbfs": 1.987,
+          "hapticRmsDbfs": 0.204,
+          "audioHighShareDb": 1.2,
+          "bandShareDifferencesDb": [
+            0.885,
+            -0.36,
+            -0.717,
+            1.347
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 0.827
+        }
+      },
+      "positiveMinusNegative": {
+        "early": {
+          "audioRmsDbfs": 0.155,
+          "hapticRmsDbfs": 0.013,
+          "audioHighShareDb": -0.362,
+          "bandShareDifferencesDb": [
+            0.427,
+            -0.195,
+            -0.029,
+            -0.448
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 0.275
+        },
+        "middle": {
+          "audioRmsDbfs": -0.715,
+          "hapticRmsDbfs": -5.799,
+          "audioHighShareDb": 2.388,
+          "bandShareDifferencesDb": [
+            -1.009,
+            0.653,
+            2.215,
+            2.82
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 1.674
+        },
+        "late": {
+          "audioRmsDbfs": -0.462,
+          "hapticRmsDbfs": -0.05,
+          "audioHighShareDb": 1.666,
+          "bandShareDifferencesDb": [
+            -1.184,
+            0.267,
+            1.346,
+            1.845
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 1.16
+        }
+      },
+      "equalSpanArousal": {
+        "early": {
+          "audioRmsDbfs": 0.477,
+          "hapticRmsDbfs": 0.04,
+          "audioHighShareDb": 0.39,
+          "bandShareDifferencesDb": [
+            -0.61,
+            0.269,
+            -0.093,
+            0.585
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 0.389
+        },
+        "middle": {
+          "audioRmsDbfs": 7.482,
+          "hapticRmsDbfs": 0.389,
+          "audioHighShareDb": -0.434,
+          "bandShareDifferencesDb": [
+            0.441,
+            -0.553,
+            -0.801,
+            0.544
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 0.585
+        },
+        "late": {
+          "audioRmsDbfs": 0.942,
+          "hapticRmsDbfs": 0.098,
+          "audioHighShareDb": 0.561,
+          "bandShareDifferencesDb": [
+            0.611,
+            -0.184,
+            -0.604,
+            0.602
+          ],
+          "meanAbsoluteBandShareDifferenceDb": 0.5
+        }
+      },
+      "listeningPairs": {
+        "via-high_then_low": {
+          "sharedGainDb": -0.75,
+          "commonGainLufsAndTruePeak": [
+            [
+              -20.88,
+              -1.37
+            ],
+            [
+              -24.87,
+              -1.2
+            ]
+          ],
+          "commonGainSHA256": "6370c14075757e998a8339abf290a85272b3c23fc720247260738f0133622e57",
+          "levelMatchedLUFS": [
+            -24.78,
+            -24.77
+          ],
+          "levelMatchedSHA256": "f769cbbc459873d51e67e5d322a099b70577b4c29a725f75143e2064c5882d30"
+        },
+        "via-vpos_then_vneg": {
+          "sharedGainDb": -0.74,
+          "commonGainLufsAndTruePeak": [
+            [
+              -23.24,
+              -1.2
+            ],
+            [
+              -23.14,
+              -1.26
+            ]
+          ],
+          "commonGainSHA256": "b02b1f35184778bc1abc9a29ec49154fb76ffc0002b3d8142dfc51d21c246f27",
+          "levelMatchedLUFS": [
+            -23.14,
+            -23.14
+          ],
+          "levelMatchedSHA256": "acbcdcb6b1efcd0558933a4c23488c4b86c3ec835dee1652fe9250de6c559969"
+        },
+        "via-a035-high_then_low": {
+          "sharedGainDb": -0.71,
+          "commonGainLufsAndTruePeak": [
+            [
+              -21.71,
+              -1.28
+            ],
+            [
+              -24.17,
+              -1.2
+            ]
+          ],
+          "commonGainSHA256": "286e2f3b292554da98d8a0d78e1261d82e02f1aa5164cb732d6e8d8eab464357",
+          "levelMatchedLUFS": [
+            -24.07,
+            -24.07
+          ],
+          "levelMatchedSHA256": "bef83ec975df20eaffa191bf37204328e6158d80d8eb7e304ac98b048e009e4f"
+        }
+      }
+    }
+  },
+  "fixedArousalControl": {
+    "scene": "coast",
+    "seed": 271828,
+    "arousal": 0,
+    "bandEdgesHz": [
+      [
+        80,
+        250
+      ],
+      [
+        250,
+        1000
+      ],
+      [
+        1000,
+        4000
+      ],
+      [
+        4000,
+        8000
+      ]
+    ],
+    "conditions": [
+      {
+        "v": -0.35,
+        "a": 0.0,
+        "reference": "fly",
+        "sceneSources": "Beach-02.flac,Beach-03.flac,Beach-05.flac,Beach-06.flac",
+        "bandShareDB": [
+          -3.66,
+          -2.818,
+          -13.373,
+          -30.845
+        ]
+      },
+      {
+        "v": 0.35,
+        "a": 0.0,
+        "reference": "monkey",
+        "sceneSources": "Beach-02.flac,Beach-03.flac,Beach-05.flac,Beach-06.flac",
+        "bandShareDB": [
+          -4.843,
+          -2.273,
+          -11.089,
+          -27.587
+        ]
+      }
+    ],
+    "listeningLUFS": [
+      -22.02,
+      -22.0
+    ],
+    "sha256": "440e524f7d9115910362f50b3d9f0c136f6294f964c8cdf9a9345f417999c1f2",
+    "secondStartSeconds": 5.7
+  }
+}

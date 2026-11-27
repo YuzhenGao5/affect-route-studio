@@ -1,0 +1,50 @@
+{
+  "coast": [
+    {
+      "id": "sea_waves",
+      "prompt": "Isolated sound effect of ocean surf, a single rolling wave swelling and receding across a sandy shore. Close, clear surf alone.",
+      "alternatePrompt": "Ocean surf. One long breaking wave washes up and draws back across sand."
+    },
+    {
+      "id": "pouring_water",
+      "prompt": "Isolated sound effect of a narrow stream of water pouring over a smooth rock. Close, clear liquid trickling from one steady source.",
+      "alternatePrompt": "Water pouring into a glass, a close gurgling liquid stream with distinct bubbling splashes."
+    }
+  ],
+  "forest": [
+    {
+      "id": "chirping_birds",
+      "prompt": "Isolated sound effect of a single woodland bird chirping, a clear melodic twitter from one bird close to the microphone.",
+      "alternatePrompt": "A robin whistles short bird calls on its own, with clear little pauses between the melodic tweets."
+    },
+    {
+      "id": "crickets",
+      "prompt": "Isolated sound effect of a field cricket chirping, a steady pattern of fine rhythmic insect trills from one cricket.",
+      "alternatePrompt": "A single cricket makes repeated high pitched chirrups, chirr chirr chirr."
+    }
+  ],
+  "street": [
+    {
+      "id": "engine",
+      "prompt": "Isolated sound effect of one vehicle engine running. A close, low continuous mechanical motor rumble with gently varying revs.",
+      "alternatePrompt": "A car engine idles close up and revs gently, with a deep vibrating motor hum."
+    },
+    {
+      "id": "footsteps",
+      "prompt": "Isolated sound effect of a single person walking on a hard pavement. A regular succession of clear shoe impacts from one walker.",
+      "alternatePrompt": "Slow, distinct footsteps on pavement. One pair of shoes, rhythmic heel then sole, step after step."
+    }
+  ],
+  "station": [
+    {
+      "id": "train",
+      "prompt": "Isolated sound effect of one moving train, a rolling metallic wheel-on-rail clatter that continues along the track.",
+      "alternatePrompt": "A moving railway train, train wheels turning on steel rails, characteristic rhythmic clickety clack."
+    },
+    {
+      "id": "clock_alarm",
+      "prompt": "Isolated sound effect of a single alarm buzzer, one device making a repeating bright alert tone in a steady pattern.",
+      "alternatePrompt": "One electronic alarm clock beeping repeatedly with distinct gaps between the beeps."
+    }
+  ]
+}

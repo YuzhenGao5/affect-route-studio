@@ -1,0 +1,348 @@
+{
+  "schemaVersion": 1,
+  "runtimeCondition": "AffectRouteRenderer.cs:152 uses suppressHiss && !theme.UsesService. RouteSoundTheme.cs:32 defines UsesService as Variant != texture. Both default UI and explicit raw bypass legacy waveform filter for grounded. The identical server 20 Hz filter applies to both.",
+  "verificationMethod": "Two new true Unity exports without -route-raw-audio were compared byte-for-byte with the previous matched coast exports made with that flag. The equivalence condition of the renderer is independent of scene.",
+  "independentlyReexportedCoast": {
+    "via-a035-high": {
+      "soundscape.wav": {
+        "rawSHA256": "5253fa2133836b38f3570a5d8d233533629222dbc40f3a2cb637559b24ee62f2",
+        "standardSHA256": "5253fa2133836b38f3570a5d8d233533629222dbc40f3a2cb637559b24ee62f2"
+      },
+      "haptic.wav": {
+        "rawSHA256": "3e14e4b159f71b3f36387eac158c828aaaa3a0aed2db43a036cb6139ce89d2b7",
+        "standardSHA256": "3e14e4b159f71b3f36387eac158c828aaaa3a0aed2db43a036cb6139ce89d2b7"
+      },
+      "route.json": {
+        "rawSHA256": "6cee59409532d07b2abaaaf24be210af4b04ad71324c88552a5191e6c2899923",
+        "standardSHA256": "6cee59409532d07b2abaaaf24be210af4b04ad71324c88552a5191e6c2899923"
+      }
+    },
+    "via-a035-low": {
+      "soundscape.wav": {
+        "rawSHA256": "aea7862f62f788be4900203120b0de6fcbfea80541049a3f512ed6feb6660807",
+        "standardSHA256": "aea7862f62f788be4900203120b0de6fcbfea80541049a3f512ed6feb6660807"
+      },
+      "haptic.wav": {
+        "rawSHA256": "f629f759c3e85ec80e9568bceb5f1f8848ad4483e9ce8cafaf086c7c54629c46",
+        "standardSHA256": "f629f759c3e85ec80e9568bceb5f1f8848ad4483e9ce8cafaf086c7c54629c46"
+      },
+      "route.json": {
+        "rawSHA256": "a5e82305cfd54e511bd7342bdb42774eab7c45af592b0934f8d2e86958d76a6c",
+        "standardSHA256": "a5e82305cfd54e511bd7342bdb42774eab7c45af592b0934f8d2e86958d76a6c"
+      }
+    }
+  },
+  "units": "dBFS digital RMS; absolute level of PCM16 divided by 32768. Haptic samples are digital drive values.",
+  "intervalsSeconds": {
+    "early": [
+      0.5,
+      2.5
+    ],
+    "middle": [
+      4.5,
+      6.5
+    ],
+    "late": [
+      8.5,
+      10.5
+    ]
+  },
+  "identicalPipelineMeasurements": {
+    "coast": {
+      "via-a035-high": {
+        "soundscape": {
+          "early": -14.9411,
+          "middle": -15.6811,
+          "late": -25.9375
+        },
+        "haptic": {
+          "early": -0.6976,
+          "middle": -6.7645,
+          "late": -10.7246
+        }
+      },
+      "via-a035-low": {
+        "soundscape": {
+          "early": -15.5791,
+          "middle": -24.2897,
+          "late": -27.0585
+        },
+        "haptic": {
+          "early": -0.7438,
+          "middle": -7.2031,
+          "late": -10.8277
+        }
+      },
+      "via-vpos": {
+        "soundscape": {
+          "early": -15.0766,
+          "middle": -21.3895,
+          "late": -27.0152
+        },
+        "haptic": {
+          "early": -0.7064,
+          "middle": -10.1587,
+          "late": -10.8217
+        }
+      },
+      "via-vneg": {
+        "soundscape": {
+          "early": -15.3014,
+          "middle": -20.3481,
+          "late": -26.0211
+        },
+        "haptic": {
+          "early": -0.723,
+          "middle": -4.3283,
+          "late": -10.7304
+        }
+      },
+      "down": {
+        "soundscape": {
+          "early": -14.964,
+          "middle": -20.2513,
+          "late": -27.3092
+        },
+        "haptic": {
+          "early": -0.6992,
+          "middle": -4.3391,
+          "late": -10.8513
+        }
+      },
+      "up": {
+        "soundscape": {
+          "early": -27.8592,
+          "middle": -20.0115,
+          "late": -15.0255
+        },
+        "haptic": {
+          "early": -10.91,
+          "middle": -3.79,
+          "late": -0.703
+        }
+      }
+    },
+    "forest": {
+      "via-a035-high": {
+        "soundscape": {
+          "early": -18.7446,
+          "middle": -18.3816,
+          "late": -26.2799
+        },
+        "haptic": {
+          "early": -0.9909,
+          "middle": -7.0002,
+          "late": -10.7676
+        }
+      },
+      "via-a035-low": {
+        "soundscape": {
+          "early": -19.2402,
+          "middle": -24.9815,
+          "late": -27.2862
+        },
+        "haptic": {
+          "early": -1.0363,
+          "middle": -7.288,
+          "late": -10.859
+        }
+      },
+      "via-vpos": {
+        "soundscape": {
+          "early": -18.9223,
+          "middle": -22.0324,
+          "late": -27.0193
+        },
+        "haptic": {
+          "early": -1.0065,
+          "middle": -10.2379,
+          "late": -10.8331
+        }
+      },
+      "via-vneg": {
+        "soundscape": {
+          "early": -19.0376,
+          "middle": -21.6778,
+          "late": -26.7128
+        },
+        "haptic": {
+          "early": -1.0174,
+          "middle": -4.4816,
+          "late": -10.8036
+        }
+      },
+      "down": {
+        "soundscape": {
+          "early": -18.7651,
+          "middle": -21.2263,
+          "late": -27.3376
+        },
+        "haptic": {
+          "early": -0.9928,
+          "middle": -4.4697,
+          "late": -10.8641
+        }
+      },
+      "up": {
+        "soundscape": {
+          "early": -27.5166,
+          "middle": -21.6748,
+          "late": -15.3654
+        },
+        "haptic": {
+          "early": -10.8824,
+          "middle": -3.9259,
+          "late": -0.7682
+        }
+      }
+    },
+    "street": {
+      "via-a035-high": {
+        "soundscape": {
+          "early": -13.0639,
+          "middle": -16.4644,
+          "late": -26.0328
+        },
+        "haptic": {
+          "early": -0.628,
+          "middle": -6.8754,
+          "late": -10.7229
+        }
+      },
+      "via-a035-low": {
+        "soundscape": {
+          "early": -13.618,
+          "middle": -23.5434,
+          "late": -26.7058
+        },
+        "haptic": {
+          "early": -0.6565,
+          "middle": -7.1623,
+          "late": -10.7935
+        }
+      },
+      "via-vpos": {
+        "soundscape": {
+          "early": -12.9851,
+          "middle": -20.6882,
+          "late": -26.5552
+        },
+        "haptic": {
+          "early": -0.6237,
+          "middle": -10.1516,
+          "late": -10.7768
+        }
+      },
+      "via-vneg": {
+        "soundscape": {
+          "early": -13.327,
+          "middle": -19.9755,
+          "late": -26.2162
+        },
+        "haptic": {
+          "early": -0.641,
+          "middle": -4.3644,
+          "late": -10.7416
+        }
+      },
+      "down": {
+        "soundscape": {
+          "early": -13.1281,
+          "middle": -19.5142,
+          "late": -26.7756
+        },
+        "haptic": {
+          "early": -0.631,
+          "middle": -4.3761,
+          "late": -10.8013
+        }
+      },
+      "up": {
+        "soundscape": {
+          "early": -28.0223,
+          "middle": -20.467,
+          "late": -19.3859
+        },
+        "haptic": {
+          "early": -10.971,
+          "middle": -3.826,
+          "late": -1.0463
+        }
+      }
+    },
+    "station": {
+      "via-a035-high": {
+        "soundscape": {
+          "early": -15.5744,
+          "middle": -16.9266,
+          "late": -25.4561
+        },
+        "haptic": {
+          "early": -0.7524,
+          "middle": -6.8444,
+          "late": -10.6618
+        }
+      },
+      "via-a035-low": {
+        "soundscape": {
+          "early": -16.0519,
+          "middle": -24.4083,
+          "late": -26.3982
+        },
+        "haptic": {
+          "early": -0.7927,
+          "middle": -7.2332,
+          "late": -10.76
+        }
+      },
+      "via-vpos": {
+        "soundscape": {
+          "early": -15.6617,
+          "middle": -21.316,
+          "late": -26.2054
+        },
+        "haptic": {
+          "early": -0.7582,
+          "middle": -10.1659,
+          "late": -10.739
+        }
+      },
+      "via-vneg": {
+        "soundscape": {
+          "early": -15.8166,
+          "middle": -20.6008,
+          "late": -25.7437
+        },
+        "haptic": {
+          "early": -0.7713,
+          "middle": -4.3667,
+          "late": -10.6892
+        }
+      },
+      "down": {
+        "soundscape": {
+          "early": -15.5815,
+          "middle": -20.5426,
+          "late": -26.4871
+        },
+        "haptic": {
+          "early": -0.7532,
+          "middle": -4.3795,
+          "late": -10.7703
+        }
+      },
+      "up": {
+        "soundscape": {
+          "early": -27.5175,
+          "middle": -20.3022,
+          "late": -15.8368
+        },
+        "haptic": {
+          "early": -10.8757,
+          "middle": -3.8109,
+          "late": -0.7546
+        }
+      }
+    }
+  }
+}

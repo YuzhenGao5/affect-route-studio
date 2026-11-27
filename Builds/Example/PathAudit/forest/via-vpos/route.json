@@ -1,0 +1,298 @@
+{
+    "schemaVersion": 5,
+    "seconds": 11,
+    "audioRate": 16000,
+    "vibrationRate": 2048,
+    "seed": 271828,
+    "themeId": "forest",
+    "environment": "forest",
+    "visualMapping": "va-hann-envelope-v2",
+    "trackRendering": "continuous-recording-clock-v1",
+    "audioPostprocess": "bypass",
+    "generator": "ezaudio-grounded-v1",
+    "modelVariant": "grounded",
+    "adapterSha256": "e20be5fb565464eb63f699256fabcb7eb3f35ab0c0dcfeee516993cae344b79c",
+    "recordingBankSha256": "db95966dc61fd806b33faffed1d46a3d97a5dab8510c2cfa113e88868e7ec33f",
+    "hapticEnvelope": "20ms-rms-0.05-full-scale-knee",
+    "referenceDataset": "NESSTI",
+    "referenceBankVersion": 1,
+    "start": {
+        "x": -0.3499999940395355,
+        "y": 0.7200000286102295
+    },
+    "via": {
+        "x": 0.3499999940395355,
+        "y": 0.0
+    },
+    "end": {
+        "x": 0.41999998688697817,
+        "y": -0.6499999761581421
+    },
+    "useVia": true,
+    "windows": [
+        {
+            "startSeconds": 0.0,
+            "targetTimeSeconds": 0.0,
+            "selectionMatch": 0.5118725299835205,
+            "match": 0.5118725299835205,
+            "target": {
+                "x": -0.3499999940395355,
+                "y": 0.7200000286102295
+            },
+            "referenceVA": {
+                "x": -0.4025000035762787,
+                "y": 0.44749999046325686
+            },
+            "audioVA": {
+                "x": -0.06437515467405319,
+                "y": 0.04394126310944557
+            },
+            "tactileVA": {
+                "x": -0.34038200974464419,
+                "y": 0.8514770269393921
+            },
+            "referenceId": "firealarm",
+            "referenceFile": "NESSTI/firealarm.wav",
+            "sound": "forest",
+            "vibration": "squareF64Amp4",
+            "referenceStartSeconds": 0.0,
+            "referenceDurationSeconds": 1.0004308223724366,
+            "soundSeed": 1930356246,
+            "windowVA": [
+                {
+                    "t": 0.0,
+                    "v": -0.3499999940395355,
+                    "a": 0.7200000286102295
+                },
+                {
+                    "t": 0.5,
+                    "v": -0.3336964547634125,
+                    "a": 0.7032306790351868
+                },
+                {
+                    "t": 1.0,
+                    "v": -0.288993239402771,
+                    "a": 0.6572502255439758
+                },
+                {
+                    "t": 1.5,
+                    "v": -0.22220134735107423,
+                    "a": 0.5885499715805054
+                },
+                {
+                    "t": 2.0,
+                    "v": -0.13963183760643006,
+                    "a": 0.5036213397979736
+                },
+                {
+                    "t": 2.5,
+                    "v": -0.04759577661752701,
+                    "a": 0.4089556634426117
+                },
+                {
+                    "t": 3.0,
+                    "v": 0.0475957989692688,
+                    "a": 0.3110443353652954
+                },
+                {
+                    "t": 3.5,
+                    "v": 0.13963182270526887,
+                    "a": 0.21637870371341706
+                },
+                {
+                    "t": 4.0,
+                    "v": 0.2222013920545578,
+                    "a": 0.13145001232624055
+                },
+                {
+                    "t": 4.5,
+                    "v": 0.2889932096004486,
+                    "a": 0.06274983286857605
+                },
+                {
+                    "t": 5.0,
+                    "v": 0.3336964547634125,
+                    "a": 0.016769343987107278
+                }
+            ],
+            "recordingSources": "Woodland-02.flac,Woodland-03.flac,Woodland-05.flac,Woodland-06.flac",
+            "groundedReferences": "firealarm,car,lion,whistle,helicopter,elephant,kookaburra,monkey"
+        },
+        {
+            "startSeconds": 3.0,
+            "targetTimeSeconds": 5.5,
+            "selectionMatch": 0.6008183360099793,
+            "match": 0.6008183360099793,
+            "target": {
+                "x": 0.3499999940395355,
+                "y": 0.0
+            },
+            "referenceVA": {
+                "x": 0.33500000834465029,
+                "y": 0.02250000089406967
+            },
+            "audioVA": {
+                "x": -0.03827107697725296,
+                "y": 0.08885719627141953
+            },
+            "tactileVA": {
+                "x": 0.23941799998283387,
+                "y": 0.07681500166654587
+            },
+            "referenceId": "monkey",
+            "referenceFile": "NESSTI/monkey.wav",
+            "sound": "forest",
+            "vibration": "sinF64Amp2",
+            "referenceStartSeconds": 0.0,
+            "referenceDurationSeconds": 0.9997051954269409,
+            "soundSeed": -1789989393,
+            "windowVA": [
+                {
+                    "t": 3.0,
+                    "v": 0.0475957989692688,
+                    "a": 0.3110443353652954
+                },
+                {
+                    "t": 3.5,
+                    "v": 0.13963182270526887,
+                    "a": 0.21637870371341706
+                },
+                {
+                    "t": 4.0,
+                    "v": 0.2222013920545578,
+                    "a": 0.13145001232624055
+                },
+                {
+                    "t": 4.5,
+                    "v": 0.2889932096004486,
+                    "a": 0.06274983286857605
+                },
+                {
+                    "t": 5.0,
+                    "v": 0.3336964547634125,
+                    "a": 0.016769343987107278
+                },
+                {
+                    "t": 5.5,
+                    "v": 0.3499999940395355,
+                    "a": 0.0
+                },
+                {
+                    "t": 6.0,
+                    "v": 0.3516303598880768,
+                    "a": -0.015139003284275532
+                },
+                {
+                    "t": 6.5,
+                    "v": 0.3561006784439087,
+                    "a": -0.056649100035429
+                },
+                {
+                    "t": 7.0,
+                    "v": 0.3627798557281494,
+                    "a": -0.11867015063762665
+                },
+                {
+                    "t": 7.5,
+                    "v": 0.3710367977619171,
+                    "a": -0.19534185528755189
+                },
+                {
+                    "t": 8.0,
+                    "v": 0.38024041056632998,
+                    "a": -0.280803918838501
+                }
+            ],
+            "recordingSources": "Woodland-02.flac,Woodland-03.flac,Woodland-05.flac,Woodland-06.flac",
+            "groundedReferences": "whistle,helicopter,elephant,kookaburra,monkey,whistlehuman,cow,rain"
+        },
+        {
+            "startSeconds": 6.0,
+            "targetTimeSeconds": 11.0,
+            "selectionMatch": 0.5703765749931336,
+            "match": 0.5703765749931336,
+            "target": {
+                "x": 0.41999998688697817,
+                "y": -0.6499999761581421
+            },
+            "referenceVA": {
+                "x": 0.4749999940395355,
+                "y": -0.4000000059604645
+            },
+            "audioVA": {
+                "x": -0.021313520148396493,
+                "y": 0.061337631195783618
+            },
+            "tactileVA": {
+                "x": 0.32708999514579775,
+                "y": -0.570376992225647
+            },
+            "referenceId": "musicbox",
+            "referenceFile": "NESSTI/musicbox.wav",
+            "sound": "forest",
+            "vibration": "sinF8Amp2",
+            "referenceStartSeconds": 0.0,
+            "referenceDurationSeconds": 1.0002721548080445,
+            "soundSeed": -1730885971,
+            "windowVA": [
+                {
+                    "t": 6.0,
+                    "v": 0.3516303598880768,
+                    "a": -0.015139003284275532
+                },
+                {
+                    "t": 6.5,
+                    "v": 0.3561006784439087,
+                    "a": -0.056649100035429
+                },
+                {
+                    "t": 7.0,
+                    "v": 0.3627798557281494,
+                    "a": -0.11867015063762665
+                },
+                {
+                    "t": 7.5,
+                    "v": 0.3710367977619171,
+                    "a": -0.19534185528755189
+                },
+                {
+                    "t": 8.0,
+                    "v": 0.38024041056632998,
+                    "a": -0.280803918838501
+                },
+                {
+                    "t": 8.5,
+                    "v": 0.3897595703601837,
+                    "a": -0.3691960573196411
+                },
+                {
+                    "t": 9.0,
+                    "v": 0.39896318316459658,
+                    "a": -0.4546581208705902
+                },
+                {
+                    "t": 9.5,
+                    "v": 0.40722012519836428,
+                    "a": -0.531329870223999
+                },
+                {
+                    "t": 10.0,
+                    "v": 0.413899302482605,
+                    "a": -0.593350887298584
+                },
+                {
+                    "t": 10.5,
+                    "v": 0.4183696210384369,
+                    "a": -0.6348609924316406
+                },
+                {
+                    "t": 11.0,
+                    "v": 0.41999998688697817,
+                    "a": -0.6499999761581421
+                }
+            ],
+            "recordingSources": "Woodland-02.flac,Woodland-03.flac,Woodland-05.flac,Woodland-06.flac",
+            "groundedReferences": "monkey,whistlehuman,cow,rain,canary,musicbox"
+        }
+    ]
+}

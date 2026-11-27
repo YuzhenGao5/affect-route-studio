@@ -1,0 +1,523 @@
+{
+    "schemaVersion": 4,
+    "seconds": 60,
+    "audioRate": 16000,
+    "vibrationRate": 2048,
+    "seed": 271828,
+    "themeId": "coast",
+    "environment": "coast",
+    "visualMapping": "va-hann-envelope-v2",
+    "trackRendering": "continuity-blend-v2",
+    "audioPostprocess": "adaptive-hiss-v1",
+    "generator": "coast-ddim40-reference-v2",
+    "referenceDataset": "NESSTI",
+    "referenceBankVersion": 1,
+    "start": {
+        "x": -0.3499999940395355,
+        "y": 0.7200000286102295
+    },
+    "via": {
+        "x": 0.0,
+        "y": 0.0
+    },
+    "end": {
+        "x": 0.41999998688697817,
+        "y": -0.6499999761581421
+    },
+    "useVia": false,
+    "windows": [
+        {
+            "startSeconds": 0.0,
+            "targetTimeSeconds": 0.0,
+            "selectionMatch": 0.4747049808502197,
+            "match": 0.4747049808502197,
+            "target": {
+                "x": -0.3499999940395355,
+                "y": 0.7200000286102295
+            },
+            "referenceVA": {
+                "x": -0.4025000035762787,
+                "y": 0.44749999046325686
+            },
+            "audioVA": {
+                "x": 0.04268384352326393,
+                "y": -0.004150516353547573
+            },
+            "tactileVA": {
+                "x": -0.34038200974464419,
+                "y": 0.8514770269393921
+            },
+            "referenceId": "firealarm",
+            "referenceFile": "NESSTI/firealarm.wav",
+            "sound": "wind",
+            "vibration": "squareF64Amp4",
+            "referenceStartSeconds": 0.0,
+            "referenceDurationSeconds": 1.0004308223724366,
+            "soundSeed": -1789989393
+        },
+        {
+            "startSeconds": 3.5,
+            "targetTimeSeconds": 6.0,
+            "selectionMatch": 0.46983906626701357,
+            "match": 0.46983906626701357,
+            "target": {
+                "x": -0.32843998074531557,
+                "y": 0.6816400289535523
+            },
+            "referenceVA": {
+                "x": -0.4025000035762787,
+                "y": 0.44749999046325686
+            },
+            "audioVA": {
+                "x": 0.014225509949028492,
+                "y": 0.02909638173878193
+            },
+            "tactileVA": {
+                "x": -0.34038200974464419,
+                "y": 0.8514770269393921
+            },
+            "referenceId": "firealarm",
+            "referenceFile": "NESSTI/firealarm.wav",
+            "sound": "wind",
+            "vibration": "squareF64Amp4",
+            "referenceStartSeconds": 0.0,
+            "referenceDurationSeconds": 1.0004308223724366,
+            "soundSeed": 835211222
+        },
+        {
+            "startSeconds": 6.875,
+            "targetTimeSeconds": 9.375,
+            "selectionMatch": 0.4747049808502197,
+            "match": 0.4747049808502197,
+            "target": {
+                "x": -0.299478143453598,
+                "y": 0.630110502243042
+            },
+            "referenceVA": {
+                "x": -0.4025000035762787,
+                "y": 0.44749999046325686
+            },
+            "audioVA": {
+                "x": -0.001981728244572878,
+                "y": -0.00491161085665226
+            },
+            "tactileVA": {
+                "x": -0.15990999341011048,
+                "y": 0.6219000220298767
+            },
+            "referenceId": "firealarm",
+            "referenceFile": "NESSTI/firealarm.wav",
+            "sound": "wind",
+            "vibration": "squareF64Amp3",
+            "referenceStartSeconds": 0.0,
+            "referenceDurationSeconds": 1.0004308223724366,
+            "soundSeed": 72215444
+        },
+        {
+            "startSeconds": 10.25,
+            "targetTimeSeconds": 12.75,
+            "selectionMatch": 0.4747049808502197,
+            "match": 0.4747049808502197,
+            "target": {
+                "x": -0.26046642661094668,
+                "y": 0.5607000589370728
+            },
+            "referenceVA": {
+                "x": -0.4025000035762787,
+                "y": 0.44749999046325686
+            },
+            "audioVA": {
+                "x": 0.01845671236515045,
+                "y": -0.03528307005763054
+            },
+            "tactileVA": {
+                "x": -0.15990999341011048,
+                "y": 0.6219000220298767
+            },
+            "referenceId": "firealarm",
+            "referenceFile": "NESSTI/firealarm.wav",
+            "sound": "wind",
+            "vibration": "squareF64Amp3",
+            "referenceStartSeconds": 0.0,
+            "referenceDurationSeconds": 1.0004308223724366,
+            "soundSeed": -580098082
+        },
+        {
+            "startSeconds": 13.75,
+            "targetTimeSeconds": 16.25,
+            "selectionMatch": 0.4909828305244446,
+            "match": 0.48703333735466006,
+            "target": {
+                "x": -0.21115323901176454,
+                "y": 0.4729609787464142
+            },
+            "referenceVA": {
+                "x": -0.2874999940395355,
+                "y": 0.35499998927116396
+            },
+            "audioVA": {
+                "x": 0.015040436759591103,
+                "y": 0.03789869323372841
+            },
+            "tactileVA": {
+                "x": -0.09314300119876862,
+                "y": 0.41568800806999209
+            },
+            "referenceId": "car",
+            "referenceFile": "NESSTI/car.wav",
+            "sound": "wind",
+            "vibration": "sinF64Amp4",
+            "referenceStartSeconds": 0.0,
+            "referenceDurationSeconds": 1.000793695449829,
+            "soundSeed": -146941742
+        },
+        {
+            "startSeconds": 17.25,
+            "targetTimeSeconds": 19.75,
+            "selectionMatch": 0.48703333735466006,
+            "match": 0.48703333735466006,
+            "target": {
+                "x": -0.15463463962078095,
+                "y": 0.3724019229412079
+            },
+            "referenceVA": {
+                "x": -0.2874999940395355,
+                "y": 0.35499998927116396
+            },
+            "audioVA": {
+                "x": 0.01921779476106167,
+                "y": 0.00826301984488964
+            },
+            "tactileVA": {
+                "x": -0.09314300119876862,
+                "y": 0.41568800806999209
+            },
+            "referenceId": "car",
+            "referenceFile": "NESSTI/car.wav",
+            "sound": "sea_waves",
+            "vibration": "sinF64Amp4",
+            "referenceStartSeconds": 0.0,
+            "referenceDurationSeconds": 1.000793695449829,
+            "soundSeed": 892787398
+        },
+        {
+            "startSeconds": 20.625,
+            "targetTimeSeconds": 23.125,
+            "selectionMatch": 0.48703333735466006,
+            "match": 0.48703333735466006,
+            "target": {
+                "x": -0.09502698481082916,
+                "y": 0.2663467526435852
+            },
+            "referenceVA": {
+                "x": -0.07750000059604645,
+                "y": 0.23000000417232514
+            },
+            "audioVA": {
+                "x": 0.03476986289024353,
+                "y": 0.03575436770915985
+            },
+            "tactileVA": {
+                "x": -0.09314300119876862,
+                "y": 0.41568800806999209
+            },
+            "referenceId": "lion",
+            "referenceFile": "NESSTI/lion.wav",
+            "sound": "wind",
+            "vibration": "sinF64Amp4",
+            "referenceStartSeconds": 0.0,
+            "referenceDurationSeconds": 0.9993650913238525,
+            "soundSeed": 30176860
+        },
+        {
+            "startSeconds": 24.0,
+            "targetTimeSeconds": 26.5,
+            "selectionMatch": 0.5023928880691528,
+            "match": 0.5023928880691528,
+            "target": {
+                "x": -0.03206931799650192,
+                "y": 0.15433114767074586
+            },
+            "referenceVA": {
+                "x": -0.07249999791383743,
+                "y": 0.11749999970197678
+            },
+            "audioVA": {
+                "x": 0.05008462071418762,
+                "y": -0.02599521167576313
+            },
+            "tactileVA": {
+                "x": 0.014661000110208989,
+                "y": 0.11065299808979035
+            },
+            "referenceId": "wolf",
+            "referenceFile": "NESSTI/wolf.wav",
+            "sound": "sea_waves",
+            "vibration": "sinF32Amp4",
+            "referenceStartSeconds": 0.0,
+            "referenceDurationSeconds": 0.9998412728309631,
+            "soundSeed": -1370763958
+        },
+        {
+            "startSeconds": 27.5,
+            "targetTimeSeconds": 30.0,
+            "selectionMatch": 0.49165982007980349,
+            "match": 0.49165982007980349,
+            "target": {
+                "x": 0.034999996423721316,
+                "y": 0.0350000262260437
+            },
+            "referenceVA": {
+                "x": 0.054999999701976779,
+                "y": 0.05000000074505806
+            },
+            "audioVA": {
+                "x": 0.0291950274258852,
+                "y": 0.007836929522454739
+            },
+            "tactileVA": {
+                "x": 0.014661000110208989,
+                "y": 0.11065299808979035
+            },
+            "referenceId": "cat",
+            "referenceFile": "NESSTI/cat.wav",
+            "sound": "sea_waves",
+            "vibration": "sinF32Amp4",
+            "referenceStartSeconds": 0.0,
+            "referenceDurationSeconds": 1.0000226497650147,
+            "soundSeed": 2003913467
+        },
+        {
+            "startSeconds": 31.0,
+            "targetTimeSeconds": 33.5,
+            "selectionMatch": 0.5320945382118225,
+            "match": 0.5320945382118225,
+            "target": {
+                "x": 0.10206931084394455,
+                "y": -0.08433109521865845
+            },
+            "referenceVA": {
+                "x": 0.07999999821186066,
+                "y": -0.08500000089406967
+            },
+            "audioVA": {
+                "x": 0.027953121811151506,
+                "y": -0.011976038105785847
+            },
+            "tactileVA": {
+                "x": 0.15298999845981599,
+                "y": -0.031863000243902209
+            },
+            "referenceId": "footsteps",
+            "referenceFile": "NESSTI/footsteps.wav",
+            "sound": "sea_waves",
+            "vibration": "sinF32Amp3",
+            "referenceStartSeconds": 0.0,
+            "referenceDurationSeconds": 0.9998866319656372,
+            "soundSeed": -779102258
+        },
+        {
+            "startSeconds": 34.375,
+            "targetTimeSeconds": 36.875,
+            "selectionMatch": 0.5810339450836182,
+            "match": 0.5810339450836182,
+            "target": {
+                "x": 0.1650269329547882,
+                "y": -0.19634661078453065
+            },
+            "referenceVA": {
+                "x": 0.13249999284744264,
+                "y": -0.16249999403953553
+            },
+            "audioVA": {
+                "x": 0.025503506883978845,
+                "y": -0.016628796234726907
+            },
+            "tactileVA": {
+                "x": 0.29131999611854555,
+                "y": -0.17437799274921418
+            },
+            "referenceId": "duck",
+            "referenceFile": "NESSTI/duck.wav",
+            "sound": "rain",
+            "vibration": "sinF32Amp2",
+            "referenceStartSeconds": 0.0,
+            "referenceDurationSeconds": 1.0002267360687256,
+            "soundSeed": 1994783176
+        },
+        {
+            "startSeconds": 37.75,
+            "targetTimeSeconds": 40.25,
+            "selectionMatch": 0.587318480014801,
+            "match": 0.587318480014801,
+            "target": {
+                "x": 0.22463469207286836,
+                "y": -0.30240195989608767
+            },
+            "referenceVA": {
+                "x": 0.26750001311302187,
+                "y": -0.2574999928474426
+            },
+            "audioVA": {
+                "x": 0.050792351365089419,
+                "y": 0.06816192716360092
+            },
+            "tactileVA": {
+                "x": 0.21016499400138856,
+                "y": -0.2745150029659271
+            },
+            "referenceId": "windchimes",
+            "referenceFile": "NESSTI/windchimes.wav",
+            "sound": "wind",
+            "vibration": "sinF16Amp3",
+            "referenceStartSeconds": 0.0,
+            "referenceDurationSeconds": 0.9995238184928894,
+            "soundSeed": -692182939
+        },
+        {
+            "startSeconds": 41.25,
+            "targetTimeSeconds": 43.75,
+            "selectionMatch": 0.5547463893890381,
+            "match": 0.5547463893890381,
+            "target": {
+                "x": 0.28115326166152956,
+                "y": -0.40296095609664919
+            },
+            "referenceVA": {
+                "x": 0.23000000417232514,
+                "y": -0.36500000953674319
+            },
+            "audioVA": {
+                "x": 0.031308937817811969,
+                "y": -0.043157875537872317
+            },
+            "tactileVA": {
+                "x": 0.3205440044403076,
+                "y": -0.39010900259017947
+            },
+            "referenceId": "cricket",
+            "referenceFile": "NESSTI/cricket.wav",
+            "sound": "rain",
+            "vibration": "sinF16Amp2",
+            "referenceStartSeconds": 0.0,
+            "referenceDurationSeconds": 0.9993423819541931,
+            "soundSeed": -552157881
+        },
+        {
+            "startSeconds": 44.75,
+            "targetTimeSeconds": 47.25,
+            "selectionMatch": 0.5547463893890381,
+            "match": 0.5547463893890381,
+            "target": {
+                "x": 0.33046644926071169,
+                "y": -0.49070003628730776
+            },
+            "referenceVA": {
+                "x": 0.23000000417232514,
+                "y": -0.36500000953674319
+            },
+            "audioVA": {
+                "x": 0.02737998403608799,
+                "y": -0.023215366527438165
+            },
+            "tactileVA": {
+                "x": 0.3205440044403076,
+                "y": -0.39010900259017947
+            },
+            "referenceId": "cricket",
+            "referenceFile": "NESSTI/cricket.wav",
+            "sound": "rain",
+            "vibration": "sinF16Amp2",
+            "referenceStartSeconds": 0.0,
+            "referenceDurationSeconds": 0.9993423819541931,
+            "soundSeed": -794900069
+        },
+        {
+            "startSeconds": 48.125,
+            "targetTimeSeconds": 50.625,
+            "selectionMatch": 0.546901285648346,
+            "match": 0.546901285648346,
+            "target": {
+                "x": 0.36947813630104067,
+                "y": -0.5601104497909546
+            },
+            "referenceVA": {
+                "x": 0.4749999940395355,
+                "y": -0.4000000059604645
+            },
+            "audioVA": {
+                "x": 0.03571790084242821,
+                "y": -0.003980667795985937
+            },
+            "tactileVA": {
+                "x": 0.32708999514579775,
+                "y": -0.570376992225647
+            },
+            "referenceId": "musicbox",
+            "referenceFile": "NESSTI/musicbox.wav",
+            "sound": "wind",
+            "vibration": "sinF8Amp2",
+            "referenceStartSeconds": 0.0,
+            "referenceDurationSeconds": 1.0002721548080445,
+            "soundSeed": -2041563832
+        },
+        {
+            "startSeconds": 51.5,
+            "targetTimeSeconds": 54.0,
+            "selectionMatch": 0.5808967351913452,
+            "match": 0.5808967351913452,
+            "target": {
+                "x": 0.39844000339508059,
+                "y": -0.6116399765014648
+            },
+            "referenceVA": {
+                "x": 0.4749999940395355,
+                "y": -0.4000000059604645
+            },
+            "audioVA": {
+                "x": 0.01731903664767742,
+                "y": 0.022324280813336374
+            },
+            "tactileVA": {
+                "x": 0.32708999514579775,
+                "y": -0.570376992225647
+            },
+            "referenceId": "musicbox",
+            "referenceFile": "NESSTI/musicbox.wav",
+            "sound": "wind",
+            "vibration": "sinF8Amp2",
+            "referenceStartSeconds": 0.0,
+            "referenceDurationSeconds": 1.0002721548080445,
+            "soundSeed": -1421711213
+        },
+        {
+            "startSeconds": 55.0,
+            "targetTimeSeconds": 60.0,
+            "selectionMatch": 0.5808967351913452,
+            "match": 0.5808967351913452,
+            "target": {
+                "x": 0.41999998688697817,
+                "y": -0.6499999761581421
+            },
+            "referenceVA": {
+                "x": 0.4749999940395355,
+                "y": -0.4000000059604645
+            },
+            "audioVA": {
+                "x": 0.03285994008183479,
+                "y": -0.0021290325094014408
+            },
+            "tactileVA": {
+                "x": 0.32708999514579775,
+                "y": -0.570376992225647
+            },
+            "referenceId": "musicbox",
+            "referenceFile": "NESSTI/musicbox.wav",
+            "sound": "wind",
+            "vibration": "sinF8Amp2",
+            "referenceStartSeconds": 0.0,
+            "referenceDurationSeconds": 1.0002721548080445,
+            "soundSeed": -466215293
+        }
+    ]
+}

@@ -1,0 +1,119 @@
+{
+    "schemaVersion": 4,
+    "seconds": 11,
+    "audioRate": 16000,
+    "vibrationRate": 2048,
+    "seed": 271828,
+    "themeId": "station",
+    "environment": "sky",
+    "visualMapping": "va-hann-envelope-v2",
+    "trackRendering": "continuity-blend-v2",
+    "audioPostprocess": "bypass",
+    "generator": "ezaudio-eigenscape-v1",
+    "modelVariant": "eigenscape",
+    "adapterSha256": "e20be5fb565464eb63f699256fabcb7eb3f35ab0c0dcfeee516993cae344b79c",
+    "referenceDataset": "NESSTI",
+    "referenceBankVersion": 1,
+    "start": {
+        "x": -0.3499999940395355,
+        "y": 0.7200000286102295
+    },
+    "via": {
+        "x": 0.0,
+        "y": 0.0
+    },
+    "end": {
+        "x": 0.41999998688697817,
+        "y": -0.6499999761581421
+    },
+    "useVia": false,
+    "windows": [
+        {
+            "startSeconds": 0.0,
+            "targetTimeSeconds": 0.0,
+            "selectionMatch": 0.5205469727516174,
+            "match": 0.5205469727516174,
+            "target": {
+                "x": -0.3499999940395355,
+                "y": 0.7200000286102295
+            },
+            "referenceVA": {
+                "x": -0.4025000035762787,
+                "y": 0.44749999046325686
+            },
+            "audioVA": {
+                "x": -0.023381683975458146,
+                "y": 0.0350581631064415
+            },
+            "tactileVA": {
+                "x": -0.34038200974464419,
+                "y": 0.8514770269393921
+            },
+            "referenceId": "firealarm",
+            "referenceFile": "NESSTI/firealarm.wav",
+            "sound": "station",
+            "vibration": "squareF64Amp4",
+            "referenceStartSeconds": 0.0,
+            "referenceDurationSeconds": 1.0004308223724366,
+            "soundSeed": 1930356246
+        },
+        {
+            "startSeconds": 3.0,
+            "targetTimeSeconds": 5.5,
+            "selectionMatch": 0.44618791341781618,
+            "match": 0.44618791341781618,
+            "target": {
+                "x": 0.034999996423721316,
+                "y": 0.0350000262260437
+            },
+            "referenceVA": {
+                "x": 0.054999999701976779,
+                "y": 0.05000000074505806
+            },
+            "audioVA": {
+                "x": 0.01832687482237816,
+                "y": 0.011320511810481549
+            },
+            "tactileVA": {
+                "x": 0.014661000110208989,
+                "y": 0.11065299808979035
+            },
+            "referenceId": "cat",
+            "referenceFile": "NESSTI/cat.wav",
+            "sound": "station",
+            "vibration": "sinF32Amp4",
+            "referenceStartSeconds": 0.0,
+            "referenceDurationSeconds": 1.0000226497650147,
+            "soundSeed": -1789989393
+        },
+        {
+            "startSeconds": 6.0,
+            "targetTimeSeconds": 11.0,
+            "selectionMatch": 0.578502357006073,
+            "match": 0.578502357006073,
+            "target": {
+                "x": 0.41999998688697817,
+                "y": -0.6499999761581421
+            },
+            "referenceVA": {
+                "x": 0.4749999940395355,
+                "y": -0.4000000059604645
+            },
+            "audioVA": {
+                "x": -0.03465030714869499,
+                "y": 0.060760341584682468
+            },
+            "tactileVA": {
+                "x": 0.32708999514579775,
+                "y": -0.570376992225647
+            },
+            "referenceId": "musicbox",
+            "referenceFile": "NESSTI/musicbox.wav",
+            "sound": "station",
+            "vibration": "sinF8Amp2",
+            "referenceStartSeconds": 0.0,
+            "referenceDurationSeconds": 1.0002721548080445,
+            "soundSeed": -1730885971
+        }
+    ]
+}

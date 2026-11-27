@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "themes": [
+    {
+      "id": "coast",
+      "displayName": "月下海岸",
+      "environment": "coast",
+      "weights": "AffectToolkit/coast_runtime",
+      "modelVersion": "coast-ddim40-reference-v2",
+      "categories": ["sea_waves", "wind", "rain"]
+    },
+    {
+      "id": "forest",
+      "displayName": "山间林地",
+      "environment": "forest",
+      "weights": "AffectToolkit/forest_runtime",
+      "modelVersion": "forest-ddim40-reference-v2",
+      "categories": ["chirping_birds", "crickets", "rain"]
+    }
+  ]
+}

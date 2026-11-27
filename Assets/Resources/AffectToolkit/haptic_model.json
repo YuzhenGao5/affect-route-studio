@@ -1,0 +1,342 @@
+{
+  "schemaVersion": 1,
+  "sourceDoi": "10.5523/bris.1vj7fcw8m7gzl2uo35fsb3l4zn",
+  "candidates": [
+    {
+      "id": "sinF2Amp2",
+      "shape": "sine",
+      "frequency": 2.0,
+      "amplitude": 0.5,
+      "valence": 0.272146,
+      "arousal": -0.824527
+    },
+    {
+      "id": "squareF2Amp2",
+      "shape": "square",
+      "frequency": 2.0,
+      "amplitude": 0.5,
+      "valence": 0.070652,
+      "arousal": -0.196077
+    },
+    {
+      "id": "sinF2Amp3",
+      "shape": "sine",
+      "frequency": 2.0,
+      "amplitude": 0.75,
+      "valence": 0.245618,
+      "arousal": -0.789697
+    },
+    {
+      "id": "squareF2Amp3",
+      "shape": "square",
+      "frequency": 2.0,
+      "amplitude": 0.75,
+      "valence": 0.029932,
+      "arousal": -0.101107
+    },
+    {
+      "id": "sinF2Amp4",
+      "shape": "sine",
+      "frequency": 2.0,
+      "amplitude": 1.0,
+      "valence": 0.219089,
+      "arousal": -0.754867
+    },
+    {
+      "id": "squareF2Amp4",
+      "shape": "square",
+      "frequency": 2.0,
+      "amplitude": 1.0,
+      "valence": -0.010789,
+      "arousal": -0.006137
+    },
+    {
+      "id": "sinF4Amp2",
+      "shape": "sine",
+      "frequency": 4.0,
+      "amplitude": 0.5,
+      "valence": 0.310958,
+      "arousal": -0.715183
+    },
+    {
+      "id": "squareF4Amp2",
+      "shape": "square",
+      "frequency": 4.0,
+      "amplitude": 0.5,
+      "valence": 0.105991,
+      "arousal": -0.149321
+    },
+    {
+      "id": "sinF4Amp3",
+      "shape": "sine",
+      "frequency": 4.0,
+      "amplitude": 0.75,
+      "valence": 0.256479,
+      "arousal": -0.653432
+    },
+    {
+      "id": "squareF4Amp3",
+      "shape": "square",
+      "frequency": 4.0,
+      "amplitude": 0.75,
+      "valence": 0.03732,
+      "arousal": -0.02743
+    },
+    {
+      "id": "sinF4Amp4",
+      "shape": "sine",
+      "frequency": 4.0,
+      "amplitude": 1.0,
+      "valence": 0.202,
+      "arousal": -0.591681
+    },
+    {
+      "id": "squareF4Amp4",
+      "shape": "square",
+      "frequency": 4.0,
+      "amplitude": 1.0,
+      "valence": -0.03135,
+      "arousal": 0.094461
+    },
+    {
+      "id": "sinF8Amp2",
+      "shape": "sine",
+      "frequency": 8.0,
+      "amplitude": 0.5,
+      "valence": 0.32709,
+      "arousal": -0.570377
+    },
+    {
+      "id": "squareF8Amp2",
+      "shape": "square",
+      "frequency": 8.0,
+      "amplitude": 0.5,
+      "valence": 0.118651,
+      "arousal": -0.067103
+    },
+    {
+      "id": "sinF8Amp3",
+      "shape": "sine",
+      "frequency": 8.0,
+      "amplitude": 0.75,
+      "valence": 0.244661,
+      "arousal": -0.481704
+    },
+    {
+      "id": "squareF8Amp3",
+      "shape": "square",
+      "frequency": 8.0,
+      "amplitude": 0.75,
+      "valence": 0.02203,
+      "arousal": 0.081709
+    },
+    {
+      "id": "sinF8Amp4",
+      "shape": "sine",
+      "frequency": 8.0,
+      "amplitude": 1.0,
+      "valence": 0.162232,
+      "arousal": -0.393032
+    },
+    {
+      "id": "squareF8Amp4",
+      "shape": "square",
+      "frequency": 8.0,
+      "amplitude": 1.0,
+      "valence": -0.074591,
+      "arousal": 0.230522
+    },
+    {
+      "id": "sinF16Amp2",
+      "shape": "sine",
+      "frequency": 16.0,
+      "amplitude": 0.5,
+      "valence": 0.320544,
+      "arousal": -0.390109
+    },
+    {
+      "id": "squareF16Amp2",
+      "shape": "square",
+      "frequency": 16.0,
+      "amplitude": 0.5,
+      "valence": 0.108634,
+      "arousal": 0.050577
+    },
+    {
+      "id": "sinF16Amp3",
+      "shape": "sine",
+      "frequency": 16.0,
+      "amplitude": 0.75,
+      "valence": 0.210165,
+      "arousal": -0.274515
+    },
+    {
+      "id": "squareF16Amp3",
+      "shape": "square",
+      "frequency": 16.0,
+      "amplitude": 0.75,
+      "valence": -0.015938,
+      "arousal": 0.226311
+    },
+    {
+      "id": "sinF16Amp4",
+      "shape": "sine",
+      "frequency": 16.0,
+      "amplitude": 1.0,
+      "valence": 0.099785,
+      "arousal": -0.158921
+    },
+    {
+      "id": "squareF16Amp4",
+      "shape": "square",
+      "frequency": 16.0,
+      "amplitude": 1.0,
+      "valence": -0.140509,
+      "arousal": 0.402045
+    },
+    {
+      "id": "sinF32Amp2",
+      "shape": "sine",
+      "frequency": 32.0,
+      "amplitude": 0.5,
+      "valence": 0.29132,
+      "arousal": -0.174378
+    },
+    {
+      "id": "squareF32Amp2",
+      "shape": "square",
+      "frequency": 32.0,
+      "amplitude": 0.5,
+      "valence": 0.075937,
+      "arousal": 0.203719
+    },
+    {
+      "id": "sinF32Amp3",
+      "shape": "sine",
+      "frequency": 32.0,
+      "amplitude": 0.75,
+      "valence": 0.15299,
+      "arousal": -0.031863
+    },
+    {
+      "id": "squareF32Amp3",
+      "shape": "square",
+      "frequency": 32.0,
+      "amplitude": 0.75,
+      "valence": -0.076585,
+      "arousal": 0.406374
+    },
+    {
+      "id": "sinF32Amp4",
+      "shape": "sine",
+      "frequency": 32.0,
+      "amplitude": 1.0,
+      "valence": 0.014661,
+      "arousal": 0.110653
+    },
+    {
+      "id": "squareF32Amp4",
+      "shape": "square",
+      "frequency": 32.0,
+      "amplitude": 1.0,
+      "valence": -0.229106,
+      "arousal": 0.60903
+    },
+    {
+      "id": "sinF64Amp2",
+      "shape": "sine",
+      "frequency": 64.0,
+      "amplitude": 0.5,
+      "valence": 0.239418,
+      "arousal": 0.076815
+    },
+    {
+      "id": "squareF64Amp2",
+      "shape": "square",
+      "frequency": 64.0,
+      "amplitude": 0.5,
+      "valence": 0.020562,
+      "arousal": 0.392323
+    },
+    {
+      "id": "sinF64Amp3",
+      "shape": "sine",
+      "frequency": 64.0,
+      "amplitude": 0.75,
+      "valence": 0.073138,
+      "arousal": 0.246251
+    },
+    {
+      "id": "squareF64Amp3",
+      "shape": "square",
+      "frequency": 64.0,
+      "amplitude": 0.75,
+      "valence": -0.15991,
+      "arousal": 0.6219
+    },
+    {
+      "id": "sinF64Amp4",
+      "shape": "sine",
+      "frequency": 64.0,
+      "amplitude": 1.0,
+      "valence": -0.093143,
+      "arousal": 0.415688
+    },
+    {
+      "id": "squareF64Amp4",
+      "shape": "square",
+      "frequency": 64.0,
+      "amplitude": 1.0,
+      "valence": -0.340382,
+      "arousal": 0.851477
+    },
+    {
+      "id": "sinF128Amp2",
+      "shape": "sine",
+      "frequency": 128.0,
+      "amplitude": 0.5,
+      "valence": 0.164837,
+      "arousal": 0.36347
+    },
+    {
+      "id": "squareF128Amp2",
+      "shape": "square",
+      "frequency": 128.0,
+      "amplitude": 0.5,
+      "valence": -0.057491,
+      "arousal": 0.61639
+    },
+    {
+      "id": "sinF128Amp3",
+      "shape": "sine",
+      "frequency": 128.0,
+      "amplitude": 0.75,
+      "valence": -0.029394,
+      "arousal": 0.559828
+    },
+    {
+      "id": "squareF128Amp3",
+      "shape": "square",
+      "frequency": 128.0,
+      "amplitude": 0.75,
+      "valence": -0.265913,
+      "arousal": 0.872888
+    },
+    {
+      "id": "sinF128Amp4",
+      "shape": "sine",
+      "frequency": 128.0,
+      "amplitude": 1.0,
+      "valence": -0.223624,
+      "arousal": 0.756186
+    },
+    {
+      "id": "squareF128Amp4",
+      "shape": "square",
+      "frequency": 128.0,
+      "amplitude": 1.0,
+      "valence": -0.474336,
+      "arousal": 1.0
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "seed": 271828,
+  "scene": "coast",
+  "rawDurationSeconds": 5,
+  "textureClass": "sea_waves",
+  "references": [
+    "firealarm",
+    "musicbox"
+  ],
+  "listeningOrder": "firealarm, 0.7s silence, musicbox",
+  "levelTargetLUFS": -22.0,
+  "intervalsForMidVsEarlySeconds": [
+    [
+      2.6,
+      3.4
+    ],
+    [
+      0.4,
+      1.2
+    ]
+  ],
+  "scope": "Isolated generator outputs before Unity candidate selection, hiss processing or route transitions. Same seed within each method. Levels of all four listening clips matched. Acoustic metrics measured before level matching.",
+  "metrics": {
+    "texture": {
+      "firealarm": {
+        "sha256": "e8c2375a233fb98a6c79693406d5d49d208fd5b5236a28d482f6885caf458f78",
+        "peakTimeSecondsBy200msRms": 0.7,
+        "actualReferenceLevelCorrelation": 0.9562,
+        "midVsEarlyDb": -9.36,
+        "listeningLUFS": -21.99
+      },
+      "musicbox": {
+        "sha256": "1c1c92f433f93b44c5d1430e10f8e09a7d79b6ca506b253cda3a177329f02ab3",
+        "peakTimeSecondsBy200msRms": 2.9,
+        "actualReferenceLevelCorrelation": 0.9186,
+        "midVsEarlyDb": 6.09,
+        "listeningLUFS": -22.0
+      }
+    },
+    "eigenscape": {
+      "firealarm": {
+        "sha256": "d79e85f3fcbd0e59a39834610798e95a5dbc50f37a1960f68f67baf3291d29ba",
+        "peakTimeSecondsBy200msRms": 0.5,
+        "actualReferenceLevelCorrelation": 0.9788,
+        "midVsEarlyDb": -8.35,
+        "listeningLUFS": -21.99
+      },
+      "musicbox": {
+        "sha256": "40e7e706a18e426e6729d0133164404f3dc117e9bb16216818d6377d460b69e5",
+        "peakTimeSecondsBy200msRms": 2.9,
+        "actualReferenceLevelCorrelation": 0.9685,
+        "midVsEarlyDb": 3.6,
+        "listeningLUFS": -22.0
+      }
+    }
+  }
+}

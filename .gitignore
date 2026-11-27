@@ -1,0 +1,16 @@
+/Builds/*
+!/Builds/AffectRoute-Desktop/
+!/Builds/AffectRoute-PCVR/
+!/Builds/Example/
+/Builds/AffectRoute-*/Exports/
+/Library/
+/Logs/
+/Temp/
+/Obj/
+/UserSettings/
+/*.csproj
+/*.sln
+/.vs/
+
+__pycache__/
+*.py[cod]
