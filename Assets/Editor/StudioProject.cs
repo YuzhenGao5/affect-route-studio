@@ -35,15 +35,21 @@ namespace AffectRoute.Editor
         private static void ScheduleFirstOpen()
         {
             if (!Application.isBatchMode)
-                EditorApplication.delayCall += OpenStudioOnFirstImport;
+                EditorApplication.update += OpenStudioOnFirstImport;
         }
 
         private static void OpenStudioOnFirstImport()
         {
             string marker = Path.GetFullPath(Path.Combine(Application.dataPath, "../Library/AffectRouteStudioOpened"));
-            if (File.Exists(marker) || EditorApplication.isPlayingOrWillChangePlaymode) return;
+            if (File.Exists(marker) || EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                EditorApplication.update -= OpenStudioOnFirstImport;
+                return;
+            }
+            if (EditorApplication.isCompiling || EditorApplication.isUpdating) return;
             var active = SceneManager.GetActiveScene();
-            if (!active.IsValid()) return;
+            if (!active.IsValid() || !active.isLoaded) return;
+            EditorApplication.update -= OpenStudioOnFirstImport;
             if (string.IsNullOrEmpty(active.path) && !active.isDirty && SceneManager.sceneCount == 1)
                 active = EditorSceneManager.OpenScene(ScenePath);
             File.WriteAllText(marker, active.path);

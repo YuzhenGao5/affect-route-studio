@@ -1,0 +1,108 @@
+{
+  "format": "affect-route-models-v1",
+  "partBytes": 1073741824,
+  "totalBytes": 6869247299,
+  "parts": [
+    {
+      "name": "affect-route-models-v1.part01-of-07.bin",
+      "bytes": 1073741824,
+      "sha256": "edb3814ee63f487c9d38f43e8d3e05f858be1713f31f59d4a44380c9090f1419"
+    },
+    {
+      "name": "affect-route-models-v1.part02-of-07.bin",
+      "bytes": 1073741824,
+      "sha256": "f227728f3ae69fa87cddef04ed6cbc7acdeedf550ac59afaa006d4764ed02120"
+    },
+    {
+      "name": "affect-route-models-v1.part03-of-07.bin",
+      "bytes": 1073741824,
+      "sha256": "df11e19a70eef0e2197b84530cb36d02b17312922b9cc89c4f547e124a066e08"
+    },
+    {
+      "name": "affect-route-models-v1.part04-of-07.bin",
+      "bytes": 1073741824,
+      "sha256": "d5881d34ce3c00279ea85e9562a815d16982cce5559fecb8d5ed55f692f947b3"
+    },
+    {
+      "name": "affect-route-models-v1.part05-of-07.bin",
+      "bytes": 1073741824,
+      "sha256": "a2b4f8829e4264c2acccd87722c53a9e7191c2239f0189a8b7f897dbc3566510"
+    },
+    {
+      "name": "affect-route-models-v1.part06-of-07.bin",
+      "bytes": 1073741824,
+      "sha256": "5d185d7a8ec31166f56dd0b8ec18f531a3b5690a0fddb10486f6fe26d5eae455"
+    },
+    {
+      "name": "affect-route-models-v1.part07-of-07.bin",
+      "bytes": 426796355,
+      "sha256": "87daf6a96118c6a415f906b4cfc4ae96e5602e28a22b6d5149330c45a0c6c27a"
+    }
+  ],
+  "files": [
+    {
+      "path": "weights/dit.pt",
+      "offset": 0,
+      "bytes": 2387669060,
+      "sha256": "eef9eb97ac411574c44ce3f34ce6ca034f65111923f3fdb4f75dc835db43d563",
+      "upstream": "https://huggingface.co/OpenSound/EzAudio/resolve/58579e864ba3220a2962d3db4e11f903272bc999/ckpts/s3/ezaudio_s3_l.pt",
+      "license": "MIT"
+    },
+    {
+      "path": "weights/control.pt",
+      "offset": 2387669060,
+      "bytes": 1165074763,
+      "sha256": "63fc1b6497570be35bed1833b1402f7a4487cd34acffca527ac8eb44b75427c1",
+      "upstream": "https://huggingface.co/OpenSound/EzAudio/resolve/58579e864ba3220a2962d3db4e11f903272bc999/ckpts/controlnet/s3_l_energy.pt",
+      "license": "MIT"
+    },
+    {
+      "path": "weights/vae.pt",
+      "offset": 3552743823,
+      "bytes": 183037614,
+      "sha256": "3cb13e2699fa922ce6a2b3b4f53c270ec64156e0cc3f3e3645e10cdf98b740dc",
+      "upstream": "https://huggingface.co/OpenSound/EzAudio/resolve/58579e864ba3220a2962d3db4e11f903272bc999/ckpts/vae/1m.pt",
+      "license": "MIT"
+    },
+    {
+      "path": "weights/flan/model.safetensors",
+      "offset": 3735781437,
+      "bytes": 3132668804,
+      "sha256": "a9dd06ce490f139af36e9eb77dd3758b4fd07a08a73d5a1abe5ff2591e2d388e",
+      "upstream": "https://huggingface.co/google/flan-t5-large/resolve/0613663d0d48ea86ba8cb3d7a44f0f65dc596a2a/model.safetensors",
+      "license": "Apache-2.0"
+    },
+    {
+      "path": "weights/flan/config.json",
+      "offset": 6868450241,
+      "bytes": 662,
+      "sha256": "bfa5beeb5a4630a97f043f071b9b5d858c842604cff5db874680f33b56090c8c",
+      "upstream": "https://huggingface.co/google/flan-t5-large/resolve/0613663d0d48ea86ba8cb3d7a44f0f65dc596a2a/config.json",
+      "license": "Apache-2.0"
+    },
+    {
+      "path": "weights/flan/spiece.model",
+      "offset": 6868450903,
+      "bytes": 791656,
+      "sha256": "d60acb128cf7b7f2536e8f38a5b18a05535c9e14c7a355904270e15b0945ea86",
+      "upstream": "https://huggingface.co/google/flan-t5-large/resolve/0613663d0d48ea86ba8cb3d7a44f0f65dc596a2a/spiece.model",
+      "license": "Apache-2.0"
+    },
+    {
+      "path": "weights/flan/tokenizer_config.json",
+      "offset": 6869242559,
+      "bytes": 2539,
+      "sha256": "5d19985330a9123285cc583fc60616d083aa9df7435812b5d8bb3e749f435d56",
+      "upstream": "https://huggingface.co/google/flan-t5-large/resolve/0613663d0d48ea86ba8cb3d7a44f0f65dc596a2a/tokenizer_config.json",
+      "license": "Apache-2.0"
+    },
+    {
+      "path": "weights/flan/special_tokens_map.json",
+      "offset": 6869245098,
+      "bytes": 2201,
+      "sha256": "5c87151ef0f72a99d1f766a4c418bd2a1f90aaa30a8e22fe5eca9641daebb64f",
+      "upstream": "https://huggingface.co/google/flan-t5-large/resolve/0613663d0d48ea86ba8cb3d7a44f0f65dc596a2a/special_tokens_map.json",
+      "license": "Apache-2.0"
+    }
+  ]
+}

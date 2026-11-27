@@ -1,0 +1,34 @@
+{
+  "model": "texture",
+  "theme": "coast",
+  "routeSeed": 1009232580,
+  "duration": 60,
+  "markers": [
+    "AFFECT_ROUTE_GENERATED duration=60 seed=1009232580 windows=17 previewSeconds=0.427 totalSeconds=2.334",
+    "ROUTE_AUDIO_RESET rebuilt generated clip",
+    "ROUTE_PLAYBACK OK seconds=60 joins=32 listenerPeak=0.5045202",
+    "ROUTE_BATCH OK model=texture scene=coast visual=coast windows=17"
+  ],
+  "exitCode": 0,
+  "defaultEndpointSessionFound": true,
+  "processSessionMuted": false,
+  "sessionVolume": 1.0,
+  "processSessionPeakFS": 0.621826,
+  "activeObservations": 710,
+  "secondsFromFirstToLastSignal": 59.86,
+  "observation": "Unity master mixer and the Windows render-session meter for the test player process, sampled without capturing audio. The physical school machine and headphones were not available.",
+  "regressions": {
+    "editor-school": [
+      "SCHOOL_EDITOR_MUTE correctly blocked playback and identified Game toolbar",
+      "SCHOOL_EDITOR_AUDIO firstPlayback listenerPeak=0.2690325",
+      "SCHOOL_EDITOR_AUDIO OK reloaded clip and replayed; listenerPeak=0.4273095"
+    ],
+    "partial-playback": [
+      "AFFECT_ROUTE_STREAM started after 3 windows, rendered and played concurrently",
+      "AFFECT_ROUTE_SMOKE OK early audition, repeat/new seed, 20/60/120 s, cancellation, WAV export, reverse with waypoint, end-of-track, waveform sink scheduling"
+    ]
+  },
+  "unityEditorVersion": "6000.2.9f1",
+  "sourceSha256": "e1c1acbd804c270499dba417c6072337bfc2ad9f38952cb70691362e754b5236",
+  "desktopAssemblySha256": "c1959b38dc93f80c3b2cc847c681600991c081a6dff52c7a9277dbe4e3cdf284"
+}

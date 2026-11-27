@@ -1,4 +1,4 @@
-param([string]$DataDirectory)
+param([string]$DataDirectory, [string]$ModelPackDirectory)
 $ErrorActionPreference = 'Stop'
 $pinnedCommit = '86f18268117dde73bb274401c610e639e4a8fae1'
 $root = & (Join-Path $PSScriptRoot 'Resolve-EzAudioData.ps1') $DataDirectory
@@ -7,6 +7,20 @@ $env:TEMP = New-Item -ItemType Directory -Force -Path (Join-Path $root 'tmp')
 $env:TMP = $env:TEMP
 $env:PIP_CACHE_DIR = Join-Path $root 'pip'
 $env:HF_HOME = Join-Path $root 'hf'
+
+if (!$ModelPackDirectory) {
+    $bundled = Join-Path $PSScriptRoot '../../Models'
+    if (Test-Path -LiteralPath $bundled) {
+        $ModelPackDirectory = (Resolve-Path -LiteralPath $bundled).Path
+        $catalog = Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot 'upstream-models-v1.json') | ConvertFrom-Json
+        foreach ($part in $catalog.parts) {
+            $file = Get-Item -LiteralPath (Join-Path $ModelPackDirectory $part.name) -ErrorAction SilentlyContinue
+            if (!$file -or $file.Length -ne $part.bytes) {
+                throw 'Missing model bytes. Run git lfs install and git lfs pull at the repository root, then rerun the installer.'
+            }
+        }
+    }
+}
 
 function Run([string]$Executable, [string[]]$Arguments) {
     & $Executable @Arguments
@@ -32,4 +46,8 @@ $wheel = Join-Path $wheelDir 'torch-2.7.0+cu128-cp312-cp312-win_amd64.whl'
 Run $python @((Join-Path $PSScriptRoot 'fetch_weights.py'), $root, '--asset', 'torch')
 Run $python @('-m', 'pip', 'install', $wheel, 'torchaudio==2.7.0+cu128', '--extra-index-url', 'https://download.pytorch.org/whl/cu128')
 Run $python @('-m', 'pip', 'install', '-r', (Join-Path $PSScriptRoot 'requirements.txt'))
-Run $python @((Join-Path $PSScriptRoot 'fetch_weights.py'), $root)
+if ($ModelPackDirectory) {
+    Run $python @((Join-Path $PSScriptRoot 'model_pack.py'), 'restore', '--data', $root, '--pack', $ModelPackDirectory)
+} else {
+    Run $python @((Join-Path $PSScriptRoot 'fetch_weights.py'), $root)
+}

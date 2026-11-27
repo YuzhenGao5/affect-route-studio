@@ -22,9 +22,11 @@
 | 实录引导扩散 | 从主题录音出发，随路线改变事件层、相对能量和频谱。 |
 | 单声源情绪生成 | 每条路线确定一个声源类别，从噪声生成完整音轨。种子控制声源选择与具体演绎。 |
 
-后四种模式需要本地 EzAudio 服务。新电脑先安装 Git、64 位 Python 3.12 和兼容 CUDA 12.8 的 NVIDIA 驱动，在仓库根目录的 PowerShell 运行以下命令。安装期间建议预留 20–25 GB，首次安装需要联网。安装器会下载并校验公开权重，随包提供项目微调权重和 VA 参考数据。
+后四种模式需要本地 EzAudio 服务。新电脑先安装 Git、64 位 Python 3.12 和兼容 CUDA 12.8 的 NVIDIA 驱动，在仓库根目录的 PowerShell 运行以下命令。基础模型通过 Git LFS 保存在仓库的 Models 目录，七个分片共 6.40 GiB。安装器从本地分片校验并恢复权重，首次安装还需要联网获取 Python、PyTorch 等依赖。若机器同时保留 Git 缓存、模型分片和解包后的运行环境，建议预留约 40 GB。[模型清单与离线恢复](Training/ezaudio/MODEL-PACK.zh-CN.md)
 
 ```powershell
+git lfs install
+git lfs pull
 .\Training\ezaudio\Install-EzAudio.ps1
 .\Training\ezaudio\Open-SoloStudio.cmd
 ```
