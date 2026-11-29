@@ -12,7 +12,7 @@
 
 桌面播放器位于 [Builds/AffectRoute-Desktop/AffectRoute.exe](Builds/AffectRoute-Desktop/AffectRoute.exe)。要使用头显，先在厂商软件中启用 OpenXR 运行时，再运行 [Builds/AffectRoute-PCVR/AffectRoute.exe](Builds/AffectRoute-PCVR/AffectRoute.exe)。移动播放器时复制对应的整个目录。
 
-## 五种声音模式
+## 六种声音模式
 
 | 模式 | 输入与生成方式 |
 |---|---|
@@ -21,8 +21,9 @@
 | EigenScape 微调 | 使用在实际场景录音上训练的 LoRA，按主题和参考包络生成音频。 |
 | 实录引导扩散 | 从主题录音出发，随路线改变事件层、相对能量和频谱。 |
 | 单声源情绪生成 | 每条路线确定一个声源类别，从噪声生成完整音轨。种子控制声源选择与具体演绎。 |
+| 实录情绪混音 | 用唤醒度控制实录底声包络，用效价匹配同场景前景素材。多个评分相近的候选可按种子随机选择。 |
 
-后四种模式需要本地 EzAudio 服务。新电脑先安装 Git、64 位 Python 3.12 和兼容 CUDA 12.8 的 NVIDIA 驱动，在仓库根目录的 PowerShell 运行以下命令。基础模型通过 Git LFS 保存在仓库的 Models 目录，七个分片共 6.40 GiB。安装器从本地分片校验并恢复权重，首次安装还需要联网获取 Python、PyTorch 等依赖。若机器同时保留 Git 缓存、模型分片和解包后的运行环境，建议预留约 40 GB。[模型清单与离线恢复](Training/ezaudio/MODEL-PACK.zh-CN.md)
+EzAudio 预训练、EigenScape 微调、实录引导扩散和单声源情绪生成需要本地 EzAudio 服务。新电脑先安装 Git、64 位 Python 3.12 和兼容 CUDA 12.8 的 NVIDIA 驱动，在仓库根目录的 PowerShell 运行以下命令。基础模型通过 Git LFS 保存在仓库的 Models 目录，七个分片共 6.40 GiB。安装器从本地分片校验并恢复权重，首次安装还需要联网获取 Python、PyTorch 等依赖。若机器同时保留 Git 缓存、模型分片和解包后的运行环境，建议预留约 40 GB。[模型清单与离线恢复](Training/ezaudio/MODEL-PACK.zh-CN.md)
 
 ```powershell
 git lfs install
@@ -32,6 +33,10 @@ git lfs pull
 ```
 
 有本地 D 盘时默认安装到 `D:\AffectToolkitData\ez-route`，其余电脑使用 `%LOCALAPPDATA%\AffectToolkitData\ez-route`。如需自选位置，在运行上述命令前设置 `$env:AFFECTROUTE_EZAUDIO_HOME`。在 Editor 中使用服务时，另开 PowerShell 运行 `Training/ezaudio/Start-EzAudio.ps1`。[安装说明](Training/ezaudio/README.zh-CN.md) · [单声源模型、数据与实验](Training/ezaudio/SOLO.zh-CN.md) · [训练与测试记录](Training/ezaudio/solo-training-report.json)
+
+**实录情绪混音**在 Unity 内离线渲染，覆盖海岸、林地、街道和车站。已有本地资源时，点击编辑器顶部的模式按钮切换即可。新工作区先从 `AffectRouteData` 装配 [本地资源](Training/va_curve/README.md#unity-实录情绪混音)。同一种子和设置可重复生成，更换种子可改变固定底声的起点和多个近分候选中的前景选择。要在桌面播放器中使用该模式，请从当前 Unity 工程构建播放器。
+
+换电脑或继续开发时，从[项目交接](HANDOFF.md)开始，里面有当前版本、数据目录、复现参数和验证结果。
 
 ## 在 Unity 中开发
 

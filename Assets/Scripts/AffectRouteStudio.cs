@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
@@ -16,7 +17,7 @@ namespace SmaAudioSpace
         public AffectRouteScore Draft = new AffectRouteScore { start = new Vector2(-.35f,.72f), end = new Vector2(.42f,-.65f), seconds = 60 };
         public AffectRouteTracks Tracks { get; private set; }
         public bool Busy => pending != null;
-        public int Seed { get; private set; } = 271828;
+        public int Seed { get; private set; }
         public bool CanPlay => Playing || Tracks != null && hasAudioSignal && uploadedSamples > 0 &&
             (uploadedSamples == Tracks.Audio.Length || !soundTheme.IsSolo && outputs.Count == 0 &&
                 uploadedSamples >= 7 * Tracks.Score.audioRate);
@@ -30,10 +31,12 @@ namespace SmaAudioSpace
         public string LastExport { get; private set; }
         public string ThemeId => soundTheme?.Id ?? "coast";
         public string ModelVariant => soundTheme?.Variant ?? "texture";
+        internal LayeredForegroundDensity ForegroundDensity => Draft.layeredForegroundDensity;
         public string ModelLabel => ModelVariant switch
         {
             "pretrained" => "EzAudio 预训练", "eigenscape" => "EigenScape 微调",
-            "grounded" => "实录引导扩散", "solo" => "单声源情绪生成", _ => "本地纹理模型"
+            "grounded" => "实录引导扩散", "solo" => "单声源情绪生成",
+            LayeredRouteAudio.Variant => "实录情绪混音", _ => "本地纹理模型"
         };
         public string[] ThemeIds { get; private set; } = Array.Empty<string>();
         private RouteSoundTheme.Definition[] themes = Array.Empty<RouteSoundTheme.Definition>();
@@ -90,11 +93,20 @@ namespace SmaAudioSpace
                 model = probe.Status == TaskStatus.RanToCompletion && probe.Result ? "grounded" : "texture";
             }
             suppressHiss = Array.IndexOf(args, "-route-raw-audio") < 0;
-            int seedIndex=Array.IndexOf(args,"-route-seed");
-            if(seedIndex>=0 && seedIndex+1<args.Length && int.TryParse(args[seedIndex+1],out int savedSeed))
-                Seed=savedSeed;
+            Seed = int.TryParse(Argument(args, "-route-seed", null), out int savedSeed) ? savedSeed : RandomSeed();
+            if (Array.IndexOf(args, "-route-scene-only-foreground") >= 0)
+                Draft.layeredMatchForegroundToBed = false;
             try
             {
+                Draft.layeredForegroundDensity = Argument(args, "-route-foreground-density", "standard").ToLowerInvariant() switch
+                {
+                    "off" => LayeredForegroundDensity.Off,
+                    "sparse" => LayeredForegroundDensity.Sparse,
+                    "standard" => LayeredForegroundDensity.Standard,
+                    "dense" => LayeredForegroundDensity.Dense,
+                    "extra-dense" => LayeredForegroundDensity.ExtraDense,
+                    _ => throw new ArgumentException("前景密度请选择 off、sparse、standard、dense 或 extra-dense。")
+                };
                 string duration = Argument(args, "-route-seconds", Draft.seconds.ToString());
                 if (!int.TryParse(duration, out int seconds) || seconds < 5 || seconds > 180)
                     throw new ArgumentException("Route duration must be between 5 and 180 seconds.");
@@ -173,7 +185,8 @@ namespace SmaAudioSpace
             string next = ModelVariant switch
             {
                 "texture" => "grounded", "grounded" => "pretrained", "pretrained" => "eigenscape",
-                "eigenscape" => "solo", _ => "texture"
+                "eigenscape" => "solo", "solo" when LayeredRouteAudio.IsInstalled => LayeredRouteAudio.Variant,
+                _ => "texture"
             };
             string id = ThemeId;
             if (!RouteSoundTheme.List(next).Any(theme => theme.id == id)) id = "coast";
@@ -263,6 +276,14 @@ namespace SmaAudioSpace
                         pending=null;
                         cancellation.Dispose(); cancellation=null;
                         Status=Playing ? "双轨已生成，正在播放" : "双轨已生成，可以播放或导出";
+                        var coverage = Tracks.Score.layeredForegroundCoverage;
+                        if (coverage != null)
+                            Status += coverage.plannedCount == 0 ? " · 前景已关闭" :
+                                $" · 前景 {Tracks.Score.layeredForeground.Length}/{coverage.plannedCount} 次";
+                        int uncovered = coverage?.skipped?.Length ?? 0;
+                        int repeatGaps = coverage?.skippedForRepeatSpacing?.Length ?? 0;
+                        if (uncovered > 0) Status += $" · {uncovered} 处缺少合适效价素材";
+                        if (repeatGaps > 0) Status += $" · {repeatGaps} 处留出前景间隔";
                     }
                 }
                 catch (Exception e) { AbandonGeneration(); ClearTracks(); ReportError(e); }
@@ -361,18 +382,34 @@ namespace SmaAudioSpace
             Status="路线已修改，请生成双轨";
         }
 
+        internal void ToggleLayeredForegroundMatch()
+        {
+            if (Busy || Playing || soundTheme?.IsLayered != true) return;
+            Draft.layeredMatchForegroundToBed = !Draft.layeredMatchForegroundToBed;
+            Edited();
+            Generate();
+        }
+
+        internal void SetForegroundDensity(LayeredForegroundDensity density)
+        {
+            if (Busy || Playing || soundTheme?.IsLayered != true || density == ForegroundDensity) return;
+            Draft.layeredForegroundDensity = density;
+            Generate();
+        }
+
         public void Generate()
         {
             if (Busy || rendererCore==null) return;
             ClearTracks();
             previewSeconds=-1; generationSeconds=0; generationClock.Restart();
-            var tracks=AffectRouteRenderer.CreateTracks(Draft.start,Draft.end,Draft.seconds,Draft.useVia,Draft.via,Seed,soundTheme);
+            var renderer = rendererCore;
+            var tracks = renderer.CreateThemeTracks(Draft.start, Draft.end, Draft.seconds, Draft.useVia, Draft.via,
+                Seed, Draft.layeredMatchForegroundToBed, ForegroundDensity);
             Tracks=tracks;
             try { CreatePlaybackClip(tracks); }
             catch (Exception e) { ClearTracks(); ReportError(e); return; }
             cancellation=new CancellationTokenSource();
             var token=cancellation.Token;
-            var renderer=rendererCore;
             Status=ModelLabel+" · 正在生成音景和震动…";
             pending=Task.Run(()=>renderer.RenderInto(tracks,token),token);
         }
@@ -386,10 +423,18 @@ namespace SmaAudioSpace
 
         private static int NextVariationSeed(int previous, bool changeSource)
         {
-            int next = Guid.NewGuid().GetHashCode() & int.MaxValue;
+            int next = RandomSeed();
             // Each solo theme has two sources, selected server-side by route seed % 2.
             if (changeSource && (next & 1) == (previous & 1)) return next ^ 1;
             return next == previous ? next ^ 1 : next;
+        }
+
+        private static int RandomSeed()
+        {
+            var bytes = new byte[sizeof(int)];
+            using var random = RandomNumberGenerator.Create();
+            random.GetBytes(bytes);
+            return BitConverter.ToInt32(bytes, 0) & int.MaxValue;
         }
 
         private void AbandonGeneration()

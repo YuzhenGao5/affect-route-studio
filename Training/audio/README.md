@@ -43,3 +43,66 @@ Call `ToolkitAudioModel.Load()` on the Unity main thread. Call `model.Predict(mo
 | Pearson correlation | 0.055 | 0.300 |
 
 Valence has little predictive signal in held-out NESSTI sounds. Arousal shows a modest association. The table reports performance on the original one-second stimuli. Applying the estimator to synthesized scene textures transfers it to a different audio distribution. Use the exported estimate as a diagnostic when inspecting a rendered window. Actual listener responses to these textures require a separate evaluation.
+
+## Plan an acoustic curve before rendering
+
+`affect_mapping.py` fits a separate ridge model with four features measured from each original NESSTI clip. They are digital RMS level in dBFS, high-to-low frequency energy ratio, amplitude modulation depth, and spectral flux. The report compares the full fit with a training-fold mean and a digital-level-only fit using leave-one-clip-out and five-fold validation. It includes 1,000 bootstrap refits for the coefficient intervals and paired held-out MAE comparisons. The optional Table S3 adds a rough label-noise reference under independent rating errors. [Official Table S3](https://journals.plos.org/plosone/article/file?type=supplementary&id=10.1371/journal.pone.0073382.s003)
+
+Run from the Unity project folder. Set `$data` to the existing external dataset directory and `$calibration` to the approved bed and any existing mix WAVs used for calibration.
+
+```powershell
+python -m pip install -r Training/audio/requirements.txt scipy matplotlib
+$data = (Resolve-Path ../AffectRouteData).Path
+$run = Join-Path $data 'emotion-acoustic-run'
+$calibration = @(
+    (Join-Path $data 'Coast-Field-Demo-072f2b58/01-continuous-field-bed.wav'),
+    (Join-Path $data 'stable-audio-3/examples/two-point-routes/a-to-b-sound.wav')
+)
+python Training/audio/affect_mapping.py --cache (Join-Path $data 'nessti') `
+    --output (Join-Path $run 'mapping.json') --report (Join-Path $run 'validation.json')
+python Training/audio/plan_affect_route.py --model (Join-Path $run 'mapping.json') `
+    --calibration-wav $calibration --start 0.43 -0.62 --end -0.43 0.74 --duration 20 `
+    --output (Join-Path $run 'A-to-B')
+python Training/audio/plot_affect_route.py --curve (Join-Path $run 'A-to-B/curve.csv') `
+    --output (Join-Path $run 'A-to-B/target-curve.png')
+```
+
+Pass `--study-sd` and the downloaded Table S3 DOCX to include the optional estimate. This example uses a nominal gain limit of ±1.55 dB and a rate limit of 1 dB/s. The planner uses a representative one-second profile from the supplied WAVs, clips the requested arousal endpoints to the observed and calibrated range, and uses smoothstep interpolation between those endpoints. The other acoustic features stay at the measured profile values. The CSV includes the original VA targets, feasible and predicted arousal, the planned features, and the level envelope in dB and linear amplitude. The JSON checks provide the gap to requested arousal, feature range coverage, gain calibration, rank correlation, maximum gain slope, time reversal, valence separation, and repeatability.
+
+Range coverage refers to individual NESSTI feature ranges and a scalar gain probe of the selected window. Values outside the calibrated arousal range stay visible in the report. The round-trip and rank checks verify the inverse computation. Validating feature tracking requires measuring the rendered mix. Validating the intended emotion requires listener responses. This workflow runs offline before sound rendering and has no Unity dependency.
+
+## Coastal soundscape ordinal controls
+
+`plan_coast_ordinal.py` converts two VA coordinates into a bed gain envelope, a foreground wave rate, and a foreground attack envelope. It uses the previous NESSTI result (leave-one-clip-out arousal r = 0.230; digital-level-only r = 0.268) as evidence for the direction of the level control. Within-sound experiments on environmental sounds support increasing intensity and tempo as cues to perceived arousal. Using the number of foreground waves and the envelope rise time as controls for this coast scene is an authored design. [Ma and Thompson, 2015](https://doi.org/10.1073/pnas.1515087112)
+
+| Control | A = −1 | A = +1 |
+| --- | ---: | ---: |
+| Bed gain | −1.55 dB | +1.55 dB |
+| Foreground wave rate | 6/min | 24/min |
+| Foreground envelope rise | 550 ms | 160 ms |
+
+The anchors stay fixed across routes, so identical arousal values yield identical control values. Smoothstep determines progress between route endpoints. The planner integrates the rate inside a symmetric 1.15 s boundary guard, uses whole events spaced one unit apart on the integrated rate clock, and splits the remaining phase evenly between both ends. Each wave has the planned rise to its anchor and a 1.05 s release. Swapping endpoints reflects the gain, rate, rise and wave anchor times. The individual event envelopes still rise before their peaks and decay afterward. The input valence remains available for other modalities.
+
+```powershell
+$data = (Resolve-Path ../AffectRouteData).Path
+$plan = Join-Path $data 'coast-ordinal-example'
+$bed = Join-Path $data 'Coast-Field-Demo-072f2b58/01-continuous-field-bed.wav'
+$effect = Join-Path $data 'stable-audio-3/examples/stable-audio-3-near-wave.wav'
+python Training/audio/plan_coast_ordinal.py --start 0.43 -0.62 --end -0.43 0.74 --duration 20 --output $plan
+python Training/audio/plot_coast_ordinal.py --curve (Join-Path $plan 'curve.csv') `
+    --events (Join-Path $plan 'events.json') --output (Join-Path $plan 'target-curve.png')
+python Training/audio/probe_coast_ordinal.py --curve (Join-Path $plan 'curve.csv') `
+    --events (Join-Path $plan 'events.json') --bed $bed --foreground $effect --output (Join-Path $plan 'probe.json')
+```
+
+`curve.csv` contains the continuous controls, including linear gain coefficients. `events.json` contains the discrete wave windows, rate integration, bounds coverage, and engineering checks. `probe.json` measures feasibility with the existing assets in memory, including peak headroom and acoustic rise compared with the envelope setting. The event rate is a command for the foreground layer. The bed has its own waves. Report coverage within authored controls, acoustic feature tracking, perceived eventfulness and felt arousal as distinct outcomes.
+
+### External cue benchmark
+
+`emo_soundscapes_benchmark.py` uses the official Emo-Soundscapes release to test how the cues predict one perceived-emotion ranking per six-second clip. It evaluates 600 original recordings with held-out Freesound uploader groups. The two temporal predictors measure peaks and rises in a clip's RMS envelope. The test gave arousal Pearson r of 0.812 for digital level alone, 0.864 for four acoustic predictors and 0.864 with the additional envelope predictors. This provides an external check on cue predictability. Scene sensitivity, event audibility and felt arousal need measurements on the coastal stimuli. [Emo-Soundscapes dataset and paper](https://www.metacreation.net/projects/emo-soundscapes)
+
+```powershell
+$corpus = Join-Path $data 'emo-soundscapes'
+python Training/audio/emo_soundscapes_benchmark.py --archive (Join-Path $corpus 'Emo-Soundscapes.zip') `
+    --report (Join-Path $corpus 'validation.json')
+```

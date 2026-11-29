@@ -29,9 +29,10 @@ namespace SmaAudioSpace
         public string ModelVersion { get; }
         public string[] Categories { get; }
         public string Variant { get; }
-        public bool UsesService => Variant != "texture";
+        public bool UsesService => Variant != "texture" && !IsLayered;
         public bool IsGrounded => Variant == "grounded";
         public bool IsSolo => Variant == "solo";
+        public bool IsLayered => Variant == LayeredRouteAudio.Variant;
         public bool UsesContinuousSource => IsGrounded || IsSolo;
 
         private RouteSoundTheme(Definition definition, string variant, byte[] weights = null)
@@ -40,9 +41,9 @@ namespace SmaAudioSpace
             DisplayName = definition.displayName;
             Environment = definition.environment;
             Variant = variant;
-            ModelVersion = UsesService ? "ezaudio-" + variant + "-v1" : definition.modelVersion;
-            Categories = UsesService ? new[] { Id } : (string[])definition.categories.Clone();
-            if (!UsesService) sampler = new ToolkitTextureDiffusion(weights, Categories);
+            ModelVersion = IsLayered ? LayeredRouteAudio.Version : UsesService ? "ezaudio-" + variant + "-v1" : definition.modelVersion;
+            Categories = UsesService || IsLayered ? new[] { Id } : (string[])definition.categories.Clone();
+            if (!UsesService && !IsLayered) sampler = new ToolkitTextureDiffusion(weights, Categories);
         }
 
         /// <summary>Read the installed sound packs on Unity's main thread.</summary>
@@ -71,6 +72,7 @@ namespace SmaAudioSpace
                 case "eigenscape":
                 case "grounded":
                 case "solo":
+                case LayeredRouteAudio.Variant:
                     return new[]
                     {
                         Array.Find(catalog.themes, t => t.id == "coast"),
@@ -97,7 +99,7 @@ namespace SmaAudioSpace
         {
             if (UsesService) return EzAudioClient.Render(Variant, Id, reference, seed, score, offset, windowVA, token, out origin);
             origin = default;
-            return sampler.Generate(category, seed, reference.envelope);
+            return TextureSampler.Generate(category, seed, reference.envelope);
         }
 
         // The installed texture packs also support direct sampling outside the route editor.

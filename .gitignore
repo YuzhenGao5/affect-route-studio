@@ -11,6 +11,12 @@
 /*.csproj
 /*.sln
 /.vs/
+/Assets/Resources/AffectToolkit/Layered/
+/Assets/Resources/AffectToolkit/Layered.meta
+/Assets/_Recovery/
+/Assets/_Recovery.meta
+/Exports/
+/forest-emotion-route.wav
 
 __pycache__/
 *.py[cod]

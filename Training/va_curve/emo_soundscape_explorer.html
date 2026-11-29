@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emo-Soundscapes 声音坐标图</title>
+<style>
+  :root { color-scheme: light; --ink: #142e35; --muted: #49636a; --paper: #f1f5f2; --teal: #136959; --line: #d3e0d9; --ochre: #a34a15; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.5 system-ui, "Microsoft YaHei", sans-serif; }
+  main { max-width: 1200px; margin: auto; padding: 36px 24px 48px; }
+  h1, h2, p { margin: 0; }
+  h1 { font-size: clamp(26px, 5vw, 43px); line-height: 1.2; letter-spacing: -.04em; }
+  h2 { font-size: 18px; font-weight: 700; }
+  p { color: var(--muted); }
+  header { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 24px; }
+  header p { font-size: 14px; max-width: 390px; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(315px, 1fr); gap: 18px; align-items: start; }
+  section { min-width: 0; padding: 20px; background: #fff; border: 1px solid var(--line); border-radius: 15px; }
+  .heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+  .heading p, .note, .hover { font-size: 13px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--muted); font-size: 13px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .line, .dot { display: inline-block; width: 21px; border-top: 3px solid var(--teal); }
+  .line.dashed { border-top: 2px dashed var(--ochre); }
+  .dot { width: 7px; height: 7px; border: 0; border-radius: 100%; background: #50788e; }
+  canvas { display: block; width: 100%; }
+  #scatter { height: clamp(310px, 45vw, 412px); cursor: crosshair; }
+  #wave { height: 175px; }
+  .hover { min-height: 2.8em; color: var(--muted); margin-top: 2px; overflow-wrap: anywhere; }
+  form { margin-top: 16px; }
+  .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  fieldset { min-width: 0; margin: 0; padding: 8px 10px 11px; border: 1px solid var(--line); border-radius: 9px; }
+  fieldset div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  legend { font-weight: 650; padding: 0 5px; }
+  label { display: block; color: var(--muted); font-size: 12px; }
+  input[type=number] { width: 100%; border: 1px solid #b9ccc5; border-radius: 6px; padding: 7px 5px; font: inherit; color: var(--ink); }
+  input[type=range] { accent-color: var(--teal); width: 100%; }
+  :focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+  .actions { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; margin: 12px 0; }
+  .duration { width: 76px; }
+  button { cursor: pointer; border: 1px solid var(--line); border-radius: 7px; background: #fff; color: var(--teal); padding: 8px 11px; font: 650 14px system-ui, sans-serif; }
+  button.primary, button[aria-pressed=true] { border-color: var(--teal); background: var(--teal); color: #fff; }
+  button:disabled { opacity: .5; cursor: default; }
+  .pick { display: flex; gap: 7px; margin-top: 13px; }
+  #result { margin: 12px 0 14px; padding: 10px; border-left: 3px solid var(--teal); background: #eff6f2; color: var(--ink); font-size: 13px; }
+  .detail { margin-top: 18px; }
+  .source-list { margin: 5px 0 8px; padding-left: 18px; overflow-wrap: anywhere; font-size: 13px; }
+  .source-list li { margin: 2px 0; }
+  details { margin-top: 12px; color: var(--muted); font-size: 13px; }
+  summary { cursor: pointer; }
+  dl { display: grid; grid-template-columns: 1fr auto; gap: 3px 10px; margin: 7px 0; }
+  dt, dd { margin: 0; }
+  .export { display: inline-flex; margin-top: 12px; }
+  .error { color: #9e332b; }
+  @media (max-width: 775px) { .grid { grid-template-columns: 1fr; } header { align-items: start; flex-direction: column; } main { padding: 22px 12px; } section { padding: 15px; } }
+</style>
+<main>
+  <header>
+    <h1>Emo-Soundscapes 声音坐标图</h1>
+    <p>选择 A、B，沿路线组合邻近录音的声学特征和相对振幅包络。</p>
+  </header>
+  <div class="grid">
+    <section aria-labelledby="map-title">
+      <div class="heading"><h2 id="map-title">效价–唤醒度坐标</h2><p id="count"></p></div>
+      <div class="legend" aria-label="图例"><span><i class="dot"></i>录音预测位置</span><span><i class="line dashed"></i>选定路线</span><span><i class="line"></i>用于组合的路线</span></div>
+      <canvas id="scatter" role="img" aria-label="录音散点图。横轴效价，纵轴唤醒度。可点击选择 A 或 B，也可以用右侧数值输入。"></canvas>
+      <p id="hover" class="hover">移动到散点附近可查看录音名称、预测位置和标注。</p>
+      <div class="heading detail"><h2 id="wave-title">目标振幅包络</h2><p>浅色是拼接，绿色是平滑</p></div>
+      <canvas id="wave" role="img" aria-labelledby="wave-title" aria-label="沿路线组合并平滑后的均方根振幅包络，横轴时间。"></canvas>
+      <label for="inspect">查看时间点 <output id="at"></output></label>
+      <input id="inspect" type="range" min="0" max="1000" value="500" step="1">
+    </section>
+    <section aria-labelledby="controls-title">
+      <h2 id="controls-title">路线</h2>
+      <p class="note">两个轴的可选范围都是 −1 到 +1。录音的预测位置可能超出此范围，能组合的区域以散点外边界为准。</p>
+      <div class="pick" aria-label="点击坐标图时设置的端点">
+        <button id="pick-a" type="button" aria-pressed="true">选 A</button>
+        <button id="pick-b" type="button" aria-pressed="false">选 B</button>
+      </div>
+      <form id="controls">
+        <div class="fields">
+          <fieldset><legend>A 起点</legend><div>
+            <label>效价<input id="a-v" type="number" min="-1" max="1" step="any" value="0.43" required></label>
+            <label>唤醒度<input id="a-a" type="number" min="-1" max="1" step="any" value="-0.62" required></label>
+          </div></fieldset>
+          <fieldset><legend>B 终点</legend><div>
+            <label>效价<input id="b-v" type="number" min="-1" max="1" step="any" value="-0.43" required></label>
+            <label>唤醒度<input id="b-a" type="number" min="-1" max="1" step="any" value="0.74" required></label>
+          </div></fieldset>
+        </div>
+        <div class="actions">
+          <label class="duration">时长 (秒)<input id="duration" type="number" min="0.02" max="120" step="any" value="20" required></label>
+          <button type="submit" class="primary">生成包络</button>
+          <button id="swap" type="button">交换 A/B</button>
+        </div>
+      </form>
+      <p id="result" role="status" aria-live="polite"></p>
+      <h2>此时的来源录音</h2>
+      <p class="note" id="source-xy"></p>
+      <ul class="source-list" id="sources"></ul>
+      <details><summary>查看组合后的声学特征</summary><dl id="features"></dl></details>
+      <button type="button" id="download" class="export">下载包络 CSV</button>
+    </section>
+  </div>
+</main>
+<script id="map-data" type="application/json">__EMO_MAP_JSON__</script>
+<script>
+"use strict";
+
+const SAMPLE_RATE = 50;
+const TOLERANCE = 1e-9;
+
+function clamp(value, low, high) {
+  return Math.min(high, Math.max(low, value));
+}
+
+function prepareMesh(data) {
+  const records = data.records;
+  const triangles = data.triangles.map(indices => {
+    const [a, b, c] = indices.map(index => records[index].predicted);
+    const determinant = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+    return {
+      indices, a, b, c, determinant,
+      bounds: [Math.min(a[0], b[0], c[0]), Math.max(a[0], b[0], c[0]),
+               Math.min(a[1], b[1], c[1]), Math.max(a[1], b[1], c[1])]
+    };
+  });
+  const edges = data.boundary.map((index, i) => [index, data.boundary[(i + 1) % data.boundary.length]]);
+  return {records, triangles, edges};
+}
+
+function matchPoint(mesh, point) {
+  const [x, y] = point;
+  for (const triangle of mesh.triangles) {
+    const {a, b, c, determinant, bounds, indices} = triangle;
+    if (x < bounds[0] - TOLERANCE || x > bounds[1] + TOLERANCE ||
+        y < bounds[2] - TOLERANCE || y > bounds[3] + TOLERANCE || !determinant) continue;
+    const dx = x - a[0];
+    const dy = y - a[1];
+    const u = (dx * (c[1] - a[1]) - dy * (c[0] - a[0])) / determinant;
+    const v = (dy * (b[0] - a[0]) - dx * (b[1] - a[1])) / determinant;
+    const weights = [1 - u - v, u, v];
+    if (weights.every(weight => weight >= -TOLERANCE)) {
+      const positive = weights.map(weight => weight < TOLERANCE ? 0 : weight);
+      const sum = positive.reduce((total, weight) => total + weight, 0);
+      return {point, indices, weights: positive.map(weight => weight / sum), inside: true};
+    }
+  }
+
+  let best = null;
+  let bestDistance = Infinity;
+  for (const indices of mesh.edges) {
+    const [a, b] = indices.map(index => mesh.records[index].predicted);
+    const dx = b[0] - a[0];
+    const dy = b[1] - a[1];
+    const lengthSquared = dx * dx + dy * dy;
+    if (!lengthSquared) continue;
+    const u = clamp(((x - a[0]) * dx + (y - a[1]) * dy) / lengthSquared, 0, 1);
+    const projected = [a[0] + u * dx, a[1] + u * dy];
+    const distance = (x - projected[0]) ** 2 + (y - projected[1]) ** 2;
+    if (distance < bestDistance) {
+      best = {point: projected, indices, weights: [1 - u, u], inside: distance <= TOLERANCE ** 2};
+      bestDistance = distance;
+    }
+  }
+  if (!best) throw new Error("数据缺少有效的声音坐标边界。");
+  return best;
+}
+
+function blend(mesh, match, field) {
+  const first = mesh.records[match.indices[0]][field];
+  const result = new Float64Array(first.length);
+  match.indices.forEach((index, i) => {
+    const values = mesh.records[index][field];
+    for (let j = 0; j < result.length; j++) result[j] += values[j] * match.weights[i];
+  });
+  return result;
+}
+
+function routePoint(a, b, seconds, duration) {
+  if (seconds === 0) return a;
+  if (seconds === duration) return b;
+  const phase = seconds / duration;
+  const eased = phase * phase * (3 - 2 * phase);
+  return a.map((value, axis) => value + (b[axis] - value) * eased);
+}
+
+function interpolateBin(values, phase) {
+  const position = clamp(phase * values.length - 0.5, 0, values.length - 1);
+  const lower = Math.floor(position);
+  const upper = Math.min(lower + 1, values.length - 1);
+  return values[lower] + (values[upper] - values[lower]) * (position - lower);
+}
+
+function smooth(values, timestep, seconds) {
+  if (!(seconds > 0)) return Array.from(values);
+  const radius = Math.min(values.length - 1, Math.ceil(4 * seconds / timestep));
+  const weights = Array.from({length: 2 * radius + 1}, (_, i) => Math.exp(-0.5 * (((i - radius) * timestep) / seconds) ** 2));
+  const total = weights.reduce((sum, weight) => sum + weight, 0);
+  return Array.from(values, (_, i) => {
+    let smoothed = 0;
+    for (let j = 0; j < weights.length; j++) {
+      smoothed += weights[j] * values[clamp(i + j - radius, 0, values.length - 1)];
+    }
+    return smoothed / total;
+  });
+}
+
+function planRoute(data, mesh, a, b, duration) {
+  const steps = Math.ceil(duration * SAMPLE_RATE);
+  const timestep = duration / steps;
+  const rows = Array.from({length: steps + 1}, (_, i) => {
+    const time = duration * (i / steps);
+    const requested = routePoint(a, b, time, duration);
+    return {time, requested, match: matchPoint(mesh, requested), combined: 0, smoothed: 0};
+  });
+  const frameSteps = Math.ceil(duration / data.frame_step_seconds);
+  const mix = new Float64Array(rows.length);
+  const weight = new Float64Array(rows.length);
+  const width = data.envelope_seconds;
+  for (let i = 0; i <= frameSteps; i++) {
+    const center = duration * (i / frameSteps);
+    const sample = clamp(center / timestep, 0, steps);
+    const left = Math.floor(sample);
+    const right = Math.min(left + 1, steps);
+    const phaseAtCenter = sample - left;
+    const shape = blend(mesh, rows[left].match, "envelope");
+    if (phaseAtCenter > TOLERANCE) {
+      const next = blend(mesh, rows[right].match, "envelope");
+      for (let bin = 0; bin < shape.length; bin++) {
+        shape[bin] += (next[bin] - shape[bin]) * phaseAtCenter;
+      }
+    }
+    for (let j = 0; j < rows.length; j++) {
+      const phase = (rows[j].time - center) / width + 0.5;
+      if (phase <= 0 || phase >= 1) continue;
+      const window = Math.sin(Math.PI * phase) ** 2;
+      mix[j] += window * interpolateBin(shape, phase);
+      weight[j] += window;
+    }
+  }
+  const combined = mix.map((value, i) => value / weight[i]);
+  const smoothed = smooth(combined, timestep, data.smoothing_seconds);
+  rows.forEach((row, i) => {
+    row.combined = combined[i];
+    row.smoothed = smoothed[i];
+  });
+  return rows;
+}
+
+function curveCsv(data, mesh, rows) {
+  const header = ["seconds", "requested_valence", "requested_arousal", "used_valence", "used_arousal", "inside_hull",
+    "recording_label_valence_blend", "recording_label_arousal_blend", "source_1_id", "source_1_weight",
+    "source_2_id", "source_2_weight", "source_3_id", "source_3_weight", ...data.feature_names, "combined_rms", "smoothed_rms"];
+  const body = rows.map(row => {
+    const match = row.match;
+    const sources = match.indices.flatMap((index, i) => [mesh.records[index].id, match.weights[i]]);
+    if (sources.length === 4) sources.push(sources[2], 0);
+    return [row.time, ...row.requested, ...match.point, Number(match.inside), ...blend(mesh, match, "rating"),
+      ...sources, ...blend(mesh, match, "features"), row.combined, row.smoothed].join(",");
+  });
+  return [header.join(","), ...body].join("\n") + "\n";
+}
+
+function setupCanvas(canvas, bounds, margins) {
+  const ratio = window.devicePixelRatio || 1;
+  const width = canvas.clientWidth;
+  const height = canvas.clientHeight;
+  canvas.width = Math.round(width * ratio);
+  canvas.height = Math.round(height * ratio);
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  ctx.font = "12px system-ui, Microsoft YaHei, sans-serif";
+  const [lowX, highX, lowY, highY] = bounds;
+  const [left, top, right, bottom] = margins;
+  const plotWidth = width - left - right;
+  const plotHeight = height - top - bottom;
+  const x = value => left + (value - lowX) / (highX - lowX) * plotWidth;
+  const y = value => top + (highY - value) / (highY - lowY) * plotHeight;
+  const invert = (px, py) => [lowX + (px - left) / plotWidth * (highX - lowX), highY - (py - top) / plotHeight * (highY - lowY)];
+  return {ctx, x, y, invert, inside: (px, py) => px >= left && px <= width - right && py >= top && py <= height - bottom};
+}
+
+function plotLine(plot, points, color, width, dash = []) {
+  const {ctx, x, y} = plot;
+  ctx.beginPath();
+  points.forEach(([u, v], index) => index ? ctx.lineTo(x(u), y(v)) : ctx.moveTo(x(u), y(v)));
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.setLineDash(dash);
+  ctx.stroke();
+  ctx.setLineDash([]);
+}
+
+function drawScatter(canvas, data, rows, a, b) {
+  const xs = data.records.map(record => record.predicted[0]);
+  const ys = data.records.map(record => record.predicted[1]);
+  const lowX = Math.min(-1.04, ...xs) - .025;
+  const highX = Math.max(1.04, ...xs) + .025;
+  const lowY = Math.min(-1.04, ...ys) - .025;
+  const highY = Math.max(1.04, ...ys) + .025;
+  const plot = setupCanvas(canvas, [lowX, highX, lowY, highY], [51, 17, 14, 40]);
+  const {ctx, x, y} = plot;
+  if (data.boundary.length) {
+    const outline = [...data.boundary, data.boundary[0]].map(index => data.records[index].predicted);
+    ctx.beginPath();
+    outline.forEach(([u, v], i) => i ? ctx.lineTo(x(u), y(v)) : ctx.moveTo(x(u), y(v)));
+    ctx.fillStyle = "#e4f3eb";
+    ctx.fill();
+    plotLine(plot, outline, "#91b8a8", 1.4);
+  }
+  for (let tick = Math.ceil(lowX * 2) / 2; tick <= highX; tick += .5) {
+    plotLine(plot, [[tick, lowY], [tick, highY]], tick === 0 ? "#a4bbb3" : "#e1eae5", 1);
+    ctx.fillStyle = "#49636a";
+    ctx.textAlign = "center";
+    ctx.fillText(tick, x(tick), y(lowY) + 15);
+  }
+  for (let tick = Math.ceil(lowY * 2) / 2; tick <= highY; tick += .5) {
+    plotLine(plot, [[lowX, tick], [highX, tick]], tick === 0 ? "#a4bbb3" : "#e1eae5", 1);
+    ctx.fillStyle = "#49636a";
+    ctx.textAlign = "right";
+    ctx.fillText(tick, x(lowX) - 6, y(tick) + 4);
+  }
+  plotLine(plot, [[-1, -1], [-1, 1], [1, 1], [1, -1], [-1, -1]], "#9cb2ae", 1, [3, 5]);
+  ctx.fillStyle = "#244b50";
+  ctx.textAlign = "center";
+  ctx.fillText("效价 V", (x(lowX) + x(highX)) / 2, y(lowY) + 34);
+  ctx.save();
+  ctx.translate(13, (y(lowY) + y(highY)) / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.fillText("唤醒度 A", 0, 0);
+  ctx.restore();
+
+  ctx.fillStyle = "#577e90b0";
+  for (const record of data.records) {
+    ctx.beginPath();
+    ctx.arc(x(record.predicted[0]), y(record.predicted[1]), 2.1, 0, 2 * Math.PI);
+    ctx.fill();
+  }
+  if (rows.length) {
+    plotLine(plot, rows.map(row => row.requested), "#a34a15", 2, [5, 5]);
+    plotLine(plot, rows.map(row => row.match.point), "#136959", 2.6);
+  }
+  [[a, "A", "#a34a15"], [b, "B", "#174763"]].forEach(([point, label, color]) => {
+    ctx.beginPath();
+    ctx.arc(x(point[0]), y(point[1]), 8.5, 0, 2 * Math.PI);
+    ctx.fillStyle = color;
+    ctx.fill();
+    ctx.fillStyle = "white";
+    ctx.textAlign = "center";
+    ctx.fillText(label, x(point[0]), y(point[1]) + 4);
+  });
+  return plot;
+}
+
+function drawWave(canvas, rows, selected) {
+  const duration = rows.at(-1).time;
+  const maximum = Math.max(...rows.map(row => row.combined), .001);
+  const upper = Number((maximum * 1.12).toPrecision(2));
+  const plot = setupCanvas(canvas, [0, duration, 0, upper], [44, 9, 8, 29]);
+  const {ctx, x, y} = plot;
+  ctx.fillStyle = "#49636a";
+  for (const fraction of [0, .25, .5, .75, 1]) {
+    const time = duration * fraction;
+    const height = upper * fraction;
+    plotLine(plot, [[time, 0], [time, upper]], "#e1eae5", 1);
+    plotLine(plot, [[0, height], [duration, height]], "#e1eae5", 1);
+    ctx.textAlign = fraction === 0 ? "left" : fraction === 1 ? "right" : "center";
+    ctx.fillText(Number(time.toFixed(2)) + " 秒", x(time), y(0) + 19);
+    ctx.textAlign = "right";
+    ctx.fillText(Number(height.toPrecision(2)), x(0) - 5, y(height) + 4);
+  }
+  plotLine(plot, rows.map(row => [row.time, row.combined]), "#a3b9b7", 1.1);
+  plotLine(plot, rows.map(row => [row.time, row.smoothed]), "#136959", 2.3);
+  const row = rows[selected];
+  plotLine(plot, [[row.time, 0], [row.time, upper]], "#a34a15", 1, [3, 4]);
+  ctx.beginPath();
+  ctx.arc(x(row.time), y(row.smoothed), 3, 0, 2 * Math.PI);
+  ctx.fillStyle = "#a34a15";
+  ctx.fill();
+}
+
+function startExplorer(data) {
+  const mesh = prepareMesh(data);
+  const get = id => document.getElementById(id);
+  const scatter = get("scatter");
+  const wave = get("wave");
+  const inspect = get("inspect");
+  const controls = get("controls");
+  const result = get("result");
+  const hover = get("hover");
+  const defaultHover = hover.textContent;
+  const format = point => "(" + point.map(value => value.toFixed(2)).join(", ") + ")";
+  const fields = {a: [get("a-v"), get("a-a")], b: [get("b-v"), get("b-a")]};
+  let endpoint = "a";
+  let a;
+  let b;
+  let plot;
+  let rows;
+  get("count").textContent = `${data.records.length} 条原始录音`;
+
+  function setEndpoint(name) {
+    endpoint = name;
+    get("pick-a").setAttribute("aria-pressed", String(name === "a"));
+    get("pick-b").setAttribute("aria-pressed", String(name === "b"));
+  }
+
+  function inspectTime() {
+    const selected = Number(inspect.value);
+    const row = rows[selected];
+    get("at").textContent = `${row.time.toFixed(2)} 秒`;
+    get("source-xy").textContent = `请求 ${format(row.requested)} · 用于组合 ${format(row.match.point)}`;
+    const sourceItems = row.match.indices.map((index, i) => [mesh.records[index], row.match.weights[i]])
+      .filter(([, weight]) => weight > 1e-6).sort((left, right) => right[1] - left[1]);
+    get("sources").replaceChildren(...sourceItems.map(([record, weight]) => {
+      const item = document.createElement("li");
+      item.textContent = `${(weight * 100).toFixed(1)}% · ${record.name} · Freesound ${record.id}`;
+      return item;
+    }));
+    const acoustic = blend(mesh, row.match, "features");
+    const featureRows = data.feature_names.flatMap((name, i) => {
+      const title = document.createElement("dt");
+      const value = document.createElement("dd");
+      title.textContent = name;
+      value.textContent = Number(acoustic[i].toPrecision(5));
+      return [title, value];
+    });
+    get("features").replaceChildren(...featureRows);
+    drawWave(wave, rows, selected);
+  }
+
+  function refresh(preserveTime = true) {
+    if (!controls.reportValidity()) return;
+    const fraction = preserveTime ? Number(inspect.value) / Number(inspect.max) : .5;
+    a = fields.a.map(input => input.valueAsNumber);
+    b = fields.b.map(input => input.valueAsNumber);
+    rows = planRoute(data, mesh, a, b, get("duration").valueAsNumber);
+    const coverage = rows.filter(row => row.match.inside).length / rows.length;
+    inspect.max = rows.length - 1;
+    inspect.value = Math.round(fraction * Number(inspect.max));
+    result.textContent = `${rows.length.toLocaleString()} 个采样点 · ${(coverage * 100).toFixed(1)}% 请求点在预测坐标范围内。超出范围的点投影到最近边界。`;
+    plot = drawScatter(scatter, data, rows, a, b);
+    inspectTime();
+  }
+
+  function pointerPosition(event) {
+    const rect = scatter.getBoundingClientRect();
+    return [event.clientX - rect.left, event.clientY - rect.top];
+  }
+
+  scatter.addEventListener("click", event => {
+    const position = pointerPosition(event);
+    if (!plot.inside(...position)) return;
+    const values = plot.invert(...position);
+    fields[endpoint].forEach((input, i) => input.value = clamp(values[i], -1, 1).toFixed(3));
+    setEndpoint(endpoint === "a" ? "b" : "a");
+    refresh();
+  });
+  scatter.addEventListener("pointermove", event => {
+    const [px, py] = pointerPosition(event);
+    let closest = null;
+    let distance = 12 ** 2;
+    for (const record of data.records) {
+      const squared = (plot.x(record.predicted[0]) - px) ** 2 + (plot.y(record.predicted[1]) - py) ** 2;
+      if (squared < distance) {
+        closest = record;
+        distance = squared;
+      }
+    }
+    hover.textContent = closest ? `${closest.name} · Freesound ${closest.id} · 预测 ${format(closest.predicted)} · 标注 ${format(closest.rating)}` : defaultHover;
+  });
+  scatter.addEventListener("pointerleave", () => hover.textContent = defaultHover);
+  get("pick-a").addEventListener("click", () => setEndpoint("a"));
+  get("pick-b").addEventListener("click", () => setEndpoint("b"));
+  get("swap").addEventListener("click", () => {
+    fields.a.forEach((input, i) => {
+      const next = fields.b[i].value;
+      fields.b[i].value = input.value;
+      input.value = next;
+    });
+    refresh();
+  });
+  controls.addEventListener("submit", event => {
+    event.preventDefault();
+    refresh();
+  });
+  inspect.addEventListener("input", inspectTime);
+  get("download").addEventListener("click", () => {
+    const url = URL.createObjectURL(new Blob([curveCsv(data, mesh, rows)], {type: "text/csv;charset=utf-8"}));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "emo-soundscapes-target-envelope.csv";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 0);
+  });
+  new ResizeObserver(() => {
+    if (!rows) return;
+    plot = drawScatter(scatter, data, rows, a, b);
+    drawWave(wave, rows, Number(inspect.value));
+  }).observe(get("map-title").parentElement.parentElement);
+  refresh(false);
+}
+
+if (typeof document !== "undefined") {
+  try {
+    startExplorer(JSON.parse(document.getElementById("map-data").textContent));
+  } catch (error) {
+    const message = document.getElementById("result");
+    message.textContent = "无法加载声音坐标图。" + error.message;
+    message.classList.add("error");
+    document.getElementById("download").disabled = true;
+  }
+}
+</script>

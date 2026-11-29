@@ -38,7 +38,9 @@ namespace SmaAudioSpace
         Font font;
         Point selected;
         readonly List<Control> controls = new List<Control>();
-        Control play, scenePlay, themeSelector, modelSelector, generate, variation;
+        Control play, scenePlay, themeSelector, modelSelector, generate, variation, foregroundMatch;
+        readonly List<Control> foregroundDensityButtons = new List<Control>();
+        Text foregroundDensityLabel;
         Text sceneClock;
         Text coordinates, status, clock, help, wavePlaceholder, seedValue;
         Text windowTarget, windowReference, windowSound, windowTouch, windowSource;
@@ -104,7 +106,10 @@ namespace SmaAudioSpace
             Label("愉悦", 214, 397, 84, 25, 15, Muted, TextAnchor.MiddleRight);
             coordinates = Label("", 24, 424, 327, 29, 16, Ink);
 
-            Label("体验时长", 394, 79, 212, 30, 22, Ink, bold: true);
+            Label("体验时长", 394, 79, 112, 30, 22, Ink, bold: true);
+            foregroundMatch = Button("按背景选音源", 520, 78, 150, 32, host.ToggleLayeredForegroundMatch,
+                () => CanEdit() && host.ForegroundDensity != LayeredForegroundDensity.Off,
+                () => host.Draft.layeredMatchForegroundToBed);
             int[] durations = { 20, 60, 120 };
             for (int i = 0; i < durations.Length; i++)
             {
@@ -114,8 +119,14 @@ namespace SmaAudioSpace
             }
             Label("生成种子", 685, 79, 178, 30, 17, Muted, TextAnchor.MiddleRight);
             seedValue = Label("", 685, 115, 178, 36, 21, Ink, TextAnchor.MiddleRight);
-            Label("震动波形", 394, 171, 228, 33, 22, Ink, bold: true);
-            clock = Label("", 685, 170, 178, 33, 17, Muted, TextAnchor.MiddleRight);
+            Label("震动波形", 394, 171, 90, 33, 22, Ink, bold: true);
+            foregroundDensityLabel = Label("前景密度", 489, 171, 62, 33, 15, Muted);
+            AddForegroundDensityButton("关", 555, 30, LayeredForegroundDensity.Off);
+            AddForegroundDensityButton("稀", 589, 30, LayeredForegroundDensity.Sparse);
+            AddForegroundDensityButton("标准", 623, 40, LayeredForegroundDensity.Standard);
+            AddForegroundDensityButton("密", 667, 30, LayeredForegroundDensity.Dense);
+            AddForegroundDensityButton("更密", 701, 40, LayeredForegroundDensity.ExtraDense);
+            clock = Label("", 747, 170, 116, 33, 16, Muted, TextAnchor.MiddleRight);
             Box("Wave surface", new Rect(394, 214, 470, 121), Recess);
             Label("全程", 403, 228, 48, 30, 15, Mint);
             Label("局部", 403, 282, 48, 30, 15, Gold);
@@ -191,6 +202,12 @@ namespace SmaAudioSpace
 
         bool CanEdit() => !host.Busy && !host.Playing;
         bool CanPlay() => host.Playing || host.CanPlay;
+
+        void AddForegroundDensityButton(string title, int x, int width, LayeredForegroundDensity density)
+        {
+            foregroundDensityButtons.Add(Button(title, x, 169, width, 36,
+                () => host.SetForegroundDensity(density), CanEdit, () => host.ForegroundDensity == density));
+        }
 
         void SetDuration(int seconds)
         {
@@ -349,15 +366,26 @@ namespace SmaAudioSpace
             var point = selected == Point.Start ? d.start : selected == Point.End ? d.end : d.via;
             string name = selected == Point.Start ? "A 起点" : selected == Point.End ? "B 终点" : "途经点";
             SetText(coordinates, $"{name}     效价 {point.x:+0.00;-0.00;0.00}    唤醒 {point.y:+0.00;-0.00;0.00}");
-            string time = host.Busy && !host.Playing
-                ? $"已生成 {(wave.rate > 0 ? readySamples / wave.rate : 0)} / {d.seconds} 秒"
-                : $"{Mathf.FloorToInt(fraction * d.seconds)} / {d.seconds} 秒";
-            SetText(clock, time);
+            bool showForegroundControls = host.ModelVariant == LayeredRouteAudio.Variant;
+            bool generating = host.Busy && !host.Playing;
+            int elapsed = generating ? (wave.rate > 0 ? readySamples / wave.rate : 0) :
+                Mathf.FloorToInt(fraction * d.seconds);
+            string elapsedText = $"{elapsed} / {d.seconds} 秒";
+            string time = generating ? "已生成 " + elapsedText : elapsedText;
+            SetText(clock, showForegroundControls ? elapsedText : time);
             string themeName = host.ThemeLabel(host.ThemeId);
             SetText(modelSelector.text, host.ModelLabel + "  ›");
             SetText(generate.text, host.Busy ? "取消生成" : "同种子生成");
             SetText(variation.text, host.ModelVariant == "solo" ? "换声源生成" : "新种子生成");
             SetText(themeSelector.text, themeName + "   ›");
+            if (foregroundDensityLabel.gameObject.activeSelf != showForegroundControls)
+            {
+                foregroundDensityLabel.gameObject.SetActive(showForegroundControls);
+                SetControlVisible(foregroundMatch, showForegroundControls);
+                foreach (var button in foregroundDensityButtons)
+                    SetControlVisible(button, showForegroundControls);
+            }
+            SetText(foregroundMatch.text, d.layeredMatchForegroundToBed ? "按背景选音源  开" : "按背景选音源  关");
             SetText(sceneClock, themeName + "\n" + time);
             SetText(seedValue, host.Seed.ToString());
             SetText(play.text, host.Playing ? "停止" : host.Busy ? "试听" : "播放");
@@ -414,6 +442,12 @@ namespace SmaAudioSpace
         static void SetText(Text target, string value)
         {
             if (target.text != value) target.text = value;
+        }
+
+        static void SetControlVisible(Control control, bool visible)
+        {
+            control.background.gameObject.SetActive(visible);
+            control.text.gameObject.SetActive(visible);
         }
 
         static string SoloSourceName(string source) => source switch

@@ -45,6 +45,17 @@ namespace SmaAudioSpace
         public string hapticEnvelope;
         public string referenceDataset;
         public int referenceBankVersion;
+        public string layeredBed, layeredBedSourceCategory, layeredBedSourceUrl, layeredBedEnvelope;
+        public float layeredBedHighShelfHz;
+        public float[] layeredBedHighShelfDb;
+        public float layeredBedOffsetSeconds, layeredBedMixTrimDb, layeredOutputGain;
+        public int layeredControlRate;
+        public float[] layeredTargetBedRms;
+        public LayeredForegroundEvent[] layeredForeground;
+        public LayeredForegroundCoverage layeredForegroundCoverage;
+        public bool layeredMatchForegroundToBed = true;
+        public LayeredForegroundDensity layeredForegroundDensity = LayeredForegroundDensity.Standard;
+        public LayeredMixDiagnostics layeredMix;
         public Vector2 start, via, end;
         public bool useVia;
         public RouteWindow[] windows;
@@ -66,6 +77,7 @@ namespace SmaAudioSpace
         public readonly AffectRouteScore Score;
         public readonly float[] Audio, Vibration;
         internal readonly int[] WindowTicks;
+        private readonly float[] audioWeights;
         private int publishedTicks, publishedWindows;
         public int ReadyVibrationSamples => Volatile.Read(ref publishedTicks) * Score.vibrationRate / 8;
         public int ReadyAudioSamples => Volatile.Read(ref publishedTicks) * Score.audioRate / 8;
@@ -77,6 +89,7 @@ namespace SmaAudioSpace
             score.windows = new RouteWindow[ticks.Length];
             Audio = new float[score.seconds * score.audioRate];
             Vibration = new float[score.seconds * score.vibrationRate];
+            audioWeights = score.audioRate == AffectRouteRenderer.AudioRate ? LegacyAudioWeights : VisualWeights(score.audioRate);
         }
 
         internal void Publish(int window, int finalizedTicks)
@@ -85,14 +98,14 @@ namespace SmaAudioSpace
             Volatile.Write(ref publishedTicks, finalizedTicks);
         }
 
-        private static readonly float[] AudioWeights = VisualWeights(AffectRouteRenderer.AudioRate);
+        private static readonly float[] LegacyAudioWeights = VisualWeights(AffectRouteRenderer.AudioRate);
         private static readonly float[] HapticWeights = VisualWeights(AffectRouteRenderer.VibrationRate);
 
         // Apply a causal, normalized Hann window at the DSP timestamp. Padding with silence
         // at playback start keeps the visual onset smooth and the result independent of frame rate.
         public Vector2 SceneEnvelopes(double seconds)
         {
-            return new Vector2(Mathf.Clamp01(5f * RecentRms(Audio, Score.audioRate, ReadyAudioSamples, seconds, AudioWeights)),
+            return new Vector2(Mathf.Clamp01(5f * RecentRms(Audio, Score.audioRate, ReadyAudioSamples, seconds, audioWeights)),
                 Mathf.Clamp01(RecentRms(Vibration, Score.vibrationRate, ReadyVibrationSamples, seconds, HapticWeights)));
         }
 
@@ -147,6 +160,7 @@ namespace SmaAudioSpace
         private readonly AffectReferenceBank references;
         private readonly ToolkitMatchModel matcher;
         private readonly RouteAnchor[] anchors;
+        private readonly LayeredRouteAudio layered;
 
         public AffectRouteRenderer() : this(RouteSoundTheme.Load("coast")) {}
 
@@ -160,9 +174,13 @@ namespace SmaAudioSpace
             if (library == null || library.schemaVersion != 1 || library.candidates == null || library.candidates.Length < 1)
                 throw new InvalidDataException("Missing or invalid FeelMusic model.");
             anchors = library.candidates;
-            references = AffectReferenceBank.Load();
             audioModel = ToolkitAudioModel.Load();
-            matcher = ToolkitMatchModel.Load();
+            if (theme.IsLayered) layered = LayeredRouteAudio.Load(theme.Id);
+            else
+            {
+                references = AffectReferenceBank.Load();
+                matcher = ToolkitMatchModel.Load();
+            }
         }
 
         private Sound SampleSound(int category, int seed, RatedSoundReference reference, AffectRouteScore score,
@@ -229,25 +247,45 @@ namespace SmaAudioSpace
         }
 
         public static AffectRouteTracks CreateTracks(Vector2 start, Vector2 end, int seconds, bool useVia, Vector2 via, int seed,
-            RouteSoundTheme theme = null)
+            RouteSoundTheme theme = null, bool layeredMatchForegroundToBed = true,
+            LayeredForegroundDensity layeredForegroundDensity = LayeredForegroundDensity.Standard) =>
+            CreateTracks(start, end, seconds, useVia, via, seed, theme, layeredMatchForegroundToBed, layeredForegroundDensity,
+                theme?.IsLayered == true ? LayeredRouteAudio.InstalledAudioRate : AudioRate);
+
+        public AffectRouteTracks CreateThemeTracks(Vector2 start, Vector2 end, int seconds, bool useVia, Vector2 via, int seed,
+            bool layeredMatchForegroundToBed = true,
+            LayeredForegroundDensity layeredForegroundDensity = LayeredForegroundDensity.Standard) =>
+            CreateTracks(start, end, seconds, useVia, via, seed, soundTheme, layeredMatchForegroundToBed, layeredForegroundDensity,
+                layered?.AudioRate ?? AudioRate);
+
+        private static AffectRouteTracks CreateTracks(Vector2 start, Vector2 end, int seconds, bool useVia, Vector2 via, int seed,
+            RouteSoundTheme theme, bool layeredMatchForegroundToBed, LayeredForegroundDensity layeredForegroundDensity, int audioRate)
         {
             if (seconds < BlockSeconds || seconds > 180) throw new ArgumentOutOfRangeException(nameof(seconds));
             var score = new AffectRouteScore { start = start, end = end, via = via, useVia = useVia, seconds = seconds, seed = seed,
-                audioRate = AudioRate, vibrationRate = VibrationRate };
+                audioRate = audioRate, vibrationRate = VibrationRate };
             if (theme != null)
             {
                 score.themeId = theme.Id;
                 score.environment = theme.Environment;
                 score.generator = theme.ModelVersion;
                 score.modelVariant = theme.Variant;
-                if (theme.UsesContinuousSource)
+                if (theme.IsLayered)
+                {
+                    score.schemaVersion = 9;
+                    score.trackRendering = LayeredRouteAudio.Version;
+                    score.hapticEnvelope = "arousal-rms-64hz-carrier-v1";
+                    score.layeredMatchForegroundToBed = layeredMatchForegroundToBed;
+                    score.layeredForegroundDensity = layeredForegroundDensity;
+                }
+                else if (theme.UsesContinuousSource)
                 {
                     score.schemaVersion = theme.IsSolo ? 6 : 5;
                     score.trackRendering = theme.IsSolo ? "continuous-single-source-generation-v1" : "continuous-recording-clock-v1";
                     score.hapticEnvelope = "20ms-rms-0.05-full-scale-knee";
                 }
             }
-            // All starts are on the 1/8-second grid, exactly representable at both sample rates.
+            // All starts are on the 1/8-second grid, exactly representable at all supported rates.
             var offsets = new List<int> { 0 };
             int last = (seconds - BlockSeconds) * 8;
             if (last > 0)
@@ -263,6 +301,13 @@ namespace SmaAudioSpace
             var score = tracks.Score;
             if (score.themeId != soundTheme.Id || score.generator != soundTheme.ModelVersion)
                 throw new InvalidOperationException("Route and sound model describe different themes.");
+            if (score.audioRate != (layered?.AudioRate ?? AudioRate))
+                throw new InvalidOperationException("The route and sound renderer use different sample rates.");
+            if (layered != null)
+            {
+                RenderLayered(tracks, cancellation);
+                return;
+            }
             score.referenceDataset = references.dataset;
             score.referenceBankVersion = references.schemaVersion;
             score.audioPostprocess = suppressHiss ? SceneHissProcessor.Version : "bypass";
@@ -357,6 +402,35 @@ namespace SmaAudioSpace
                 tracks.Publish(k,lastWindow ? score.seconds * 8 : offsets[k+1]);
                 previousAnchor = anchor;
             }
+        }
+
+        private void RenderLayered(AffectRouteTracks tracks, CancellationToken cancellation)
+        {
+            var score = tracks.Score;
+            var carrier = Array.Find(anchors, anchor => anchor.id == "sinF64Amp2");
+            if (carrier == null) throw new InvalidDataException("Missing FeelMusic 64 Hz carrier.");
+            score.referenceDataset = "Emo-Soundscapes";
+            score.referenceBankVersion = 1;
+            score.audioPostprocess = "layered-constrained-mix-v5";
+            var controls = layered.Render(tracks, carrier, cancellation);
+            int audioRate = score.audioRate;
+            var window = new float[BlockSeconds * audioRate];
+            for (int k = 0; k < tracks.WindowTicks.Length; k++)
+            {
+                cancellation.ThrowIfCancellationRequested();
+                int tick = tracks.WindowTicks[k];
+                float offset = tick / 8f;
+                float time = k == 0 ? 0 : k == tracks.WindowTicks.Length - 1 ? score.seconds : offset + .5f * BlockSeconds;
+                float progress = time / score.seconds;
+                int frame = Mathf.RoundToInt(progress * (controls.ReferenceIds.Length - 1));
+                Array.Copy(tracks.Audio, tick * audioRate / 8, window, 0, window.Length);
+                score.windows[k] = new RouteWindow { startSeconds = offset, targetTimeSeconds = time, target = score.At(progress),
+                    referenceId = controls.ReferenceIds[frame], referenceFile = controls.ReferenceFiles[frame],
+                    referenceVA = controls.ReferenceVA[frame], audioVA = audioModel.Predict(window, audioRate),
+                    sound = score.layeredBed, soundSeed = score.seed, recordingSources = score.layeredBed,
+                    tactileVA = new Vector2(carrier.valence, carrier.arousal), vibration = carrier.id };
+            }
+            tracks.Publish(tracks.WindowTicks.Length - 1, score.seconds * 8);
         }
 
         private static float TactileDistance(RouteAnchor h, Vector2 target) =>

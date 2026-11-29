@@ -1,0 +1,141 @@
+{
+  "schema_version": 3,
+  "nessti_manifest": "Foreground-Valence-1127/datasets/nessti/manifest.csv",
+  "nessti_audio_root": "Foreground-Valence-1127/datasets/nessti/audio",
+  "nessti_release": "https://data.imaging.org.au/Nessti/",
+  "nessti_study": "https://doi.org/10.1371/journal.pone.0073382",
+  "naturalistic": {
+    "release": "https://osf.io/7wqnm/",
+    "study": "https://doi.org/10.1038/s41597-026-08034-0",
+    "license": "CC BY-NC-SA 4.0, with source attribution",
+    "archive": "Foreground-Valence-1127/datasets/naturalistic/Sounds.zip",
+    "archive_sha256": "7d3f13d18ecde5271106d83253b5798e36b2702209aa2776822182a0a5d95758",
+    "ratings": "Foreground-Valence-1127/datasets/naturalistic/Author_Analysis/Author_Rating_Means.csv",
+    "ratings_sha256": "a9fb1a226fe9f1f4a4629b939260791d0cec94093daff8c529f583c6fa0d413f",
+    "metadata": "Foreground-Valence-1127/datasets/naturalistic/Meta_Data/Meta_Data.xlsx"
+  },
+  "aad": {
+    "release": "https://doi.org/10.5281/zenodo.18922642",
+    "license": "AAD release CC BY-SA 4.0, BBC source terms apply to recordings",
+    "source_terms": "https://sound-effects.bbcrewind.co.uk/licensing",
+    "ratings": "Affective-Audio-Dataset-18922642/AAD Full Dataset rev1.csv",
+    "ratings_sha256": "a835ed711eb5db7e7dad8b08e041ce488afb2aae32fadb308b236e64a0fc1751",
+    "audio_root": "Affective-Audio-Dataset-18922642/shortlist-audio"
+  },
+  "themes": [
+    {
+      "id": "coast",
+      "bed_source": "shore waves",
+      "foreground_valence_fade_distance": 0.06,
+      "beds": [
+        {
+          "path": "Single-Source-Beds-1129/coast/anraana-466649-24k-mono.wav",
+          "name": "Kudaka Island soft shore waves",
+          "source_url": "https://freesound.org/people/anraana/sounds/466649/",
+          "download_url": "https://cdn.freesound.org/previews/466/466649_4654383-hq.ogg",
+          "download_start_seconds": 0,
+          "attribution": "anraana",
+          "license": "CC0 1.0",
+          "wav_sha256": "afa7777497c7c8a93a7bd0437efd6a53f409357a0cb594750fc1714986b873b4",
+          "start_seconds": 5.75,
+          "duration_seconds": 80
+        }
+      ]
+    },
+    {
+      "id": "forest",
+      "bed_source": "wind in leaves",
+      "foreground_valence_fade_distance": 0.06,
+      "steady_bed_envelope": true,
+      "beds": [
+        {
+          "path": "Single-Source-Beds-1129/forest/Forest-Wind-Anya-523389-86s-32s.wav",
+          "name": "Wind in tree branches and leaves",
+          "source_url": "https://freesound.org/people/Anya_Media/sounds/523389/",
+          "download_url": "https://cdn.freesound.org/previews/523/523389_2010973-hq.mp3",
+          "download_start_seconds": 86,
+          "attribution": "Anya_Media",
+          "license": "CC0 1.0",
+          "wav_sha256": "356f9647df3add97d65c1801883377c54d62ec1818a3156f60e47df624c68276",
+          "start_seconds": 0,
+          "duration_seconds": 32
+        }
+      ]
+    },
+    {
+      "id": "street",
+      "bed_source": "distant road traffic",
+      "foreground_valence_fade_distance": 0.06,
+      "beds": [
+        {
+          "path": "Single-Source-Beds-1129/street/Street-DistantRoad-658451.wav",
+          "name": "Distant road traffic",
+          "source_url": "https://freesound.org/people/Tom_Kaszuba/sounds/658451/",
+          "download_url": "https://cdn.freesound.org/previews/658/658451_11673893-hq.mp3",
+          "download_start_seconds": 9,
+          "attribution": "Tom_Kaszuba",
+          "license": "CC0 1.0",
+          "wav_sha256": "9cb7a0ad306865b9ef5f0defc9197108a995fd5ebb897690dcf92eb0253b8cba",
+          "start_seconds": 9,
+          "duration_seconds": 55
+        }
+      ]
+    },
+    {
+      "id": "station",
+      "bed_source": "ventilation fan",
+      "foreground_valence_fade_distance": 0.06,
+      "beds": [
+        {
+          "path": "Single-Source-Beds-1129/station/Station-Ventilation-349686.wav",
+          "name": "Mechanical ventilation fan",
+          "source_url": "https://freesound.org/people/thaighaudio/sounds/349686/",
+          "download_url": "https://cdn.freesound.org/previews/349/349686_2205380-hq.mp3",
+          "download_start_seconds": 2,
+          "attribution": "thaighaudio",
+          "license": "CC0 1.0",
+          "wav_sha256": "508dc8541098a7139a1aeea4e89c7c559f36811c8ebcacc007ab21592002907a",
+          "start_seconds": 0,
+          "duration_seconds": 55
+        }
+      ]
+    }
+  ],
+  "foreground": [
+    { "clip_id": "nessti-bat", "render_role": "point", "scenes": { "forest": 0.71 } },
+    { "clip_id": "nessti-bicycle", "render_role": "point", "scenes": { "street": 0.97 } },
+    { "clip_id": "nessti-cricket", "render_role": "point", "scenes": { "forest": 0.95 } },
+    { "clip_id": "nessti-door", "render_role": "point", "scenes": { "street": 0.90, "station": 0.88 } },
+    { "clip_id": "nessti-footsteps", "render_role": "point", "scenes": { "forest": 0.74, "street": 1.0, "station": 0.96 } },
+    { "clip_id": "nessti-ocean", "render_role": "texture", "scenes": { "coast": 1.0 } },
+    { "clip_id": "nessti-owl", "render_role": "point", "scenes": { "forest": 1.0 } },
+    { "clip_id": "nessti-pigeon", "render_role": "point", "scenes": { "street": 0.87 } },
+    { "clip_id": "nessti-train", "render_role": "texture", "scenes": { "station": 1.0 } },
+    { "clip_id": "nessti-waterbubbling", "render_role": "point", "scenes": { "coast": 0.77 } },
+    { "clip_id": "nessti-coin", "render_role": "point", "scenes": { "station": 0.85 }, "wav_sha256": "a53e16c31d69fd4c119adece7913ef63bed869baf197d4116ae2cfa6a94b66aa" },
+    { "clip_id": "nessti-doorknob", "render_role": "point", "scenes": { "street": 0.91, "station": 0.87 }, "sharp": true, "wav_sha256": "175acca3418a2114730aa2555b5ccf5124f40d13dde296c05ada7e9c63d7f5eb" },
+    { "clip_id": "nessti-frog", "render_role": "point", "scenes": { "forest": 0.91 }, "wav_sha256": "5a552147970c87714cdbeac3d5853f47345aed131f2338e73939bd7d99a3ee68" },
+    { "clip_id": "naturalistic-me20", "render_role": "point", "scenes": { "station": 0.84 }, "naturalistic_member": "Sounds/Mechanical_Electronic/ME20.wav", "wav_sha256": "2c70d43988d1b6111609779f727fa889ded923af5595c87307b8a8aefd6cfc80" },
+    { "clip_id": "naturalistic-nw1", "render_role": "texture", "scenes": { "forest": 0.88 }, "naturalistic_member": "Sounds/Natural_Water_Weather/NW01.wav", "wav_sha256": "a1452f97cd2a32c0a8dd1d5f7bfdc09a76df96ea55cdaebe84fa80ebd7f796a8" },
+    { "clip_id": "naturalistic-nw2", "render_role": "texture", "scenes": { "forest": 0.78 }, "naturalistic_member": "Sounds/Natural_Water_Weather/NW02.wav", "wav_sha256": "0b7ba71feb398e3421ddeffb88e291f23a1946def9819ba69df87333ec7623ef" },
+    { "clip_id": "naturalistic-oa23", "render_role": "point", "scenes": { "forest": 0.90 }, "naturalistic_member": "Sounds/Other_Animals/OA23.wav", "wav_sha256": "ded7fefa78a321b830e43515feed874801903abff3e6afe2b3bbb90cbb30eb19" },
+    { "clip_id": "naturalistic-oa25", "render_role": "point", "scenes": { "forest": 0.90 }, "naturalistic_member": "Sounds/Other_Animals/OA25.wav", "wav_sha256": "05de871826945f2a43da1e94756b665a459c340d9bb69cb79dd5fb2f85d53c00" },
+    { "clip_id": "naturalistic-tr24", "render_role": "point", "scenes": { "coast": 0.80 }, "naturalistic_member": "Sounds/Transportation/TR24.wav", "wav_sha256": "1c34458663f76c6e8246a677938e4cee0dfec4034bca18362c9f5fc24c4ee8d2" },
+    { "clip_id": "naturalistic-tr25", "render_role": "point", "scenes": { "street": 0.89 }, "naturalistic_member": "Sounds/Transportation/TR25.wav", "wav_sha256": "c9c999e59ea195b3fbaf6fcfebf2b9cf4e8626e96d6ee5480eec85ceb5e3a891" },
+    { "clip_id": "naturalistic-tr26", "render_role": "point", "scenes": { "street": 0.93 }, "naturalistic_member": "Sounds/Transportation/TR26.wav", "wav_sha256": "0f4b92cdcf7099d44296378935986c73979c3e47ad1d687ce7da7afccceae65b" },
+    { "clip_id": "aad-001", "render_role": "texture", "scenes": { "forest": 0.93 }, "aad_id": 1, "aad_file": "1.wav", "category": "tree creak", "wav_sha256": "eeccac43c25db9980ae95d9658e699d39e660a6730011240fd95295427eb96f1" },
+    { "clip_id": "aad-038", "render_role": "texture", "scenes": { "station": 0.98 }, "aad_id": 38, "aad_file": "38.wav", "category": "underground train", "wav_sha256": "e751de65f12f1d39b14e25dbde888ec0681cfaefc4c4eae73c885acf295747c8" },
+    { "clip_id": "aad-147", "render_role": "texture", "scenes": { "coast": 0.86 }, "aad_id": 147, "aad_file": "147.wav", "category": "lapping water", "wav_sha256": "2caf4610e3a1638232500379cab11e695104509b98370638510e90bec1d28c07" },
+    { "clip_id": "aad-175", "render_role": "point", "scenes": { "forest": 0.94 }, "aad_id": 175, "aad_file": "175.wav", "category": "nightingale", "sharp": true, "wav_sha256": "017196a5f34b7c5b204dcfb395b383bd7a7794bd935f475562e4e2eed6b5d03d" },
+    { "clip_id": "aad-202", "render_role": "texture", "scenes": { "forest": 0.77 }, "aad_id": 202, "aad_file": "202.wav", "category": "pond frogs", "wav_sha256": "d988b324cabf0dfdedb43369735b66ef78717a1e1fbf5e07c016d058e38ee32d" },
+    { "clip_id": "aad-218", "render_role": "texture", "scenes": { "station": 0.87 }, "aad_id": 218, "aad_file": "218.wav", "category": "carriage doors and rail", "wav_sha256": "5d3e98c3ef256c2928e73c0a8e31ac7dd6c3dc7bb37fa09598054a508d5a66af" },
+    { "clip_id": "aad-317", "render_role": "texture", "scenes": { "station": 0.98 }, "aad_id": 317, "aad_file": "317.wav", "category": "goods train", "wav_sha256": "e791da3b66d8f67382b32d8b21914a0a8e5c9d919edbc0cb6ccc7bea6960cab4" },
+    { "clip_id": "aad-349", "render_role": "point", "scenes": { "forest": 0.84 }, "aad_id": 349, "aad_file": "349.wav", "category": "pigeon landing and coo", "wav_sha256": "1371b9c0f7a9816814615bb40606c2e7778db846b17d84e1a0c48b6337c942e8" },
+    { "clip_id": "aad-370", "render_role": "texture", "scenes": { "forest": 0.93 }, "aad_id": 370, "aad_file": "370.wav", "category": "robin calls", "sharp": true, "wav_sha256": "bd1983a0138bd0b5b20cb1a600eaf2a47efc9908447d32083dfd2dcdfebb2f7f" },
+    { "clip_id": "aad-413", "render_role": "point", "scenes": { "street": 0.95 }, "aad_id": 413, "aad_file": "413.wav", "category": "motorcycle pass", "wav_sha256": "c05e5991f0da38ff9ce1717d1e89e30ad8186da98e504828aa49fe67f4d6bbd1" },
+    { "clip_id": "aad-529", "render_role": "point", "scenes": { "street": 0.94 }, "aad_id": 529, "aad_file": "529.wav", "category": "bicycle freewheel", "sharp": true, "wav_sha256": "57676ef18e8b9102f7b42c2481442fa9946006068a93f49c64d30b78046de4f5" },
+    { "clip_id": "aad-577", "render_role": "point", "scenes": { "street": 0.95 }, "aad_id": 577, "aad_file": "577.wav", "category": "car approach and stop", "wav_sha256": "df6b3a69a3f0649f9da824ad1163e5ffc460c43b571c76e975e368a1e5419a3a" },
+    { "clip_id": "aad-687", "render_role": "texture", "scenes": { "coast": 1.0 }, "aad_id": 687, "aad_file": "687.wav", "category": "sea from cliff", "wav_sha256": "e09865a6c0c752b6b776c3cdeb1371ad9908f48437b884d11bb2259729e11221" },
+    { "clip_id": "aad-737", "render_role": "texture", "scenes": { "coast": 1.0 }, "aad_id": 737, "aad_file": "737.wav", "category": "sea loch shore", "wav_sha256": "3c6170d3020ce647cee4a85dcde971f24ef650424f5389a30fd0a3019a0b6b2a" }
+  ]
+}
