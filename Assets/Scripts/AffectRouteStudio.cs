@@ -16,21 +16,33 @@ namespace SmaAudioSpace
     {
         public AffectRouteScore Draft = new AffectRouteScore { start = new Vector2(-.35f,.72f), end = new Vector2(.42f,-.65f), seconds = 60 };
         public AffectRouteTracks Tracks { get; private set; }
-        public bool Busy => pending != null;
+        public bool Busy => pending != null || foregroundEdit != null;
         public int Seed { get; private set; }
-        public bool CanPlay => Playing || Tracks != null && hasAudioSignal && uploadedSamples > 0 &&
+        public bool CanPlay => Playing || foregroundEdit == null && Tracks != null && hasAudioSignal && uploadedSamples > 0 &&
             (uploadedSamples == Tracks.Audio.Length || !soundTheme.IsSolo && outputs.Count == 0 &&
                 uploadedSamples >= 7 * Tracks.Score.audioRate);
         public bool Playing { get; private set; }
+        public bool Auditioning => Playing && fullClipBeforeAudition;
+        public bool HasEventOmission => beforeOmission != null;
+        public LayeredForegroundEvent OmittedEvent { get; private set; }
+        public bool EditingForeground => foregroundEdit != null;
+        public bool CanOmitEvent => !Busy && !Playing && CanPlay && string.IsNullOrEmpty(restoredStudyFolder) &&
+            soundTheme.IsLayered && (HasEventOmission || Tracks.Score.layeredForeground?.Length > 0);
+        private bool PlaybackHasStarted => Playing && !buffering && lastPlaybackSample > playbackStartSample;
         public float Progress { get; private set; }
         public string Status
         {
-            get => Playing && !string.IsNullOrEmpty(outputReadout) ? status + " · " + outputReadout : status;
+            get => status + (Playing && !string.IsNullOrEmpty(outputReadout) ? " · " + outputReadout : "") +
+                (string.IsNullOrEmpty(foregroundIssue) ? "" : " · 声源动作暂不可用");
             private set => status = value;
         }
         public string LastExport { get; private set; }
+        private string recentLayeredExport, restoredStudyFolder;
+        public bool CanRestoreExport => !Busy && !Playing && !string.IsNullOrEmpty(recentLayeredExport);
         public string ThemeId => soundTheme?.Id ?? "coast";
         public string ModelVariant => soundTheme?.Variant ?? "texture";
+        public bool ShowForegroundVisuals { get; private set; } = true;
+        public string ForegroundEventSummary => foregroundCues ? foregroundCues.Summary : "";
         internal LayeredForegroundDensity ForegroundDensity => Draft.layeredForegroundDensity;
         public string ModelLabel => ModelVariant switch
         {
@@ -43,12 +55,22 @@ namespace SmaAudioSpace
         private RouteSoundTheme soundTheme;
         private bool suppressHiss = true;
         private AffectRouteEnvironment environment;
+        private ForegroundCuePlayer foregroundCues;
+        private string foregroundIssue;
+        // Unity retains the selected identifiers across a live Editor assembly reload.
+        private string loadedVariant, loadedTheme;
+        [NonSerialized] private bool runtimeStarted;
         private AffectRoutePanel panel;
         private AffectRouteRenderer rendererCore;
         private AudioSource player;
+        private AudioClip fullClipBeforeAudition;
+        private int playbackStartSample, playbackEndSample;
         private AudioListener listener;
         private Camera view;
         private Task pending;
+        private Task<AffectRouteTracks> foregroundEdit;
+        private AffectRouteTracks beforeOmission;
+        private LayeredForegroundEvent requestedOmission;
         private CancellationTokenSource cancellation;
         private int uploadedSamples;
         private bool hasAudioSignal;
@@ -63,8 +85,16 @@ namespace SmaAudioSpace
         private Vector3 origin;
         private readonly Vector3 seat = new Vector3(0,1.55f,0);
         private readonly List<IAffectWaveformOutput> outputs = new List<IAffectWaveformOutput>();
+        private readonly HashSet<int> variationSeeds = new HashSet<int>();
 
         private IEnumerator Start()
+        {
+            if (runtimeStarted) yield break;
+            runtimeStarted = true;
+            yield return Initialize(false);
+        }
+
+        private IEnumerator Initialize(bool restoreDraft)
         {
             var cameraObject = new GameObject("Seated listener", typeof(Camera), typeof(AudioListener));
             cameraObject.tag = "MainCamera";
@@ -85,46 +115,70 @@ namespace SmaAudioSpace
                 if (component is IAffectWaveformOutput output) outputs.Add(output);
             Application.onBeforeRender += TrackHead;
             string[] args=Environment.GetCommandLineArgs();
-            string model = Argument(args, "-route-model", null);
+            if (!restoreDraft) ShowForegroundVisuals = Array.IndexOf(args, "-route-no-foreground-visuals") < 0;
+            string replay = restoreDraft ? restoredStudyFolder : Argument(args, "-route-replay", null);
+            try { recentLayeredExport = LayeredStudy.FindLatest(ExportRoot()); }
+            catch (Exception e) { Debug.LogWarning("Cannot locate recent study: " + e.Message); }
+            string model = !string.IsNullOrWhiteSpace(replay) ? LayeredRouteAudio.Variant :
+                restoreDraft ? loadedVariant ?? Argument(args, "-route-model", LayeredRouteAudio.IsInstalled ? "layered" : "texture")
+                : Argument(args, "-route-model", null);
             if (model == null && !args.Any(arg => arg == "-route-smoke" || arg == "-route-theme-smoke" || arg == "-route-render-once"))
             {
-                var probe = EzAudioClient.GroundedReady();
-                while (!probe.IsCompleted) yield return null;
-                model = probe.Status == TaskStatus.RanToCompletion && probe.Result ? "grounded" : "texture";
+                if (LayeredRouteAudio.IsInstalled) model = LayeredRouteAudio.Variant;
+                else
+                {
+                    var probe = EzAudioClient.GroundedReady();
+                    while (!probe.IsCompleted) yield return null;
+                    model = probe.Status == TaskStatus.RanToCompletion && probe.Result ? "grounded" : "texture";
+                }
             }
             suppressHiss = Array.IndexOf(args, "-route-raw-audio") < 0;
-            Seed = int.TryParse(Argument(args, "-route-seed", null), out int savedSeed) ? savedSeed : RandomSeed();
-            if (Array.IndexOf(args, "-route-scene-only-foreground") >= 0)
-                Draft.layeredMatchForegroundToBed = false;
             try
             {
-                Draft.layeredForegroundDensity = Argument(args, "-route-foreground-density", "standard").ToLowerInvariant() switch
+                if (!restoreDraft)
                 {
-                    "off" => LayeredForegroundDensity.Off,
-                    "sparse" => LayeredForegroundDensity.Sparse,
-                    "standard" => LayeredForegroundDensity.Standard,
-                    "dense" => LayeredForegroundDensity.Dense,
-                    "extra-dense" => LayeredForegroundDensity.ExtraDense,
-                    _ => throw new ArgumentException("前景密度请选择 off、sparse、standard、dense 或 extra-dense。")
-                };
-                string duration = Argument(args, "-route-seconds", Draft.seconds.ToString());
-                if (!int.TryParse(duration, out int seconds) || seconds < 5 || seconds > 180)
-                    throw new ArgumentException("Route duration must be between 5 and 180 seconds.");
-                Draft.seconds = seconds;
-                Draft.start = ReadPoint(args, "-route-start", Draft.start);
-                Draft.end = ReadPoint(args, "-route-end", Draft.end);
-                if (Array.IndexOf(args, "-route-via") >= 0)
-                {
-                    Draft.via = ReadPoint(args, "-route-via", Draft.via);
-                    Draft.useVia = true;
+                    Seed = int.TryParse(Argument(args, "-route-seed", null), out int savedSeed) ? savedSeed : RandomSeed();
+                    if (Array.IndexOf(args, "-route-scene-only-foreground") >= 0)
+                        Draft.layeredMatchForegroundToBed = false;
+                    string coverage = Argument(args, "-route-foreground-coverage", Argument(args, "-route-foreground-density", "33"));
+                    Draft.layeredForegroundDensity = coverage.Trim().TrimEnd('%').ToLowerInvariant() switch
+                    {
+                        "off" or "0" => LayeredForegroundDensity.Off,
+                        "sparse" or "15" => LayeredForegroundDensity.Sparse,
+                        "standard" or "33" => LayeredForegroundDensity.Standard,
+                        "dense" or "extra-dense" or "50" => LayeredForegroundDensity.Dense,
+                        _ => throw new ArgumentException("前景时长占比请选择 off、15、33 或 50。")
+                    };
+                    string trim = Argument(args, "-route-foreground-level-db", "0");
+                    if (!float.TryParse(trim, NumberStyles.Float, CultureInfo.InvariantCulture, out float foregroundLevel) ||
+                        !(foregroundLevel >= AffectRouteScore.MinForegroundLevelDb && foregroundLevel <= AffectRouteScore.MaxForegroundLevelDb))
+                        throw new ArgumentException("前景音量调整范围为 −12 至 +6 dB。");
+                    Draft.layeredForegroundLevelDb = foregroundLevel;
+                    string duration = Argument(args, "-route-seconds", Draft.seconds.ToString());
+                    if (!int.TryParse(duration, out int seconds) || seconds < 5 || seconds > 180)
+                        throw new ArgumentException("Route duration must be between 5 and 180 seconds.");
+                    Draft.seconds = seconds;
+                    Draft.start = ReadPoint(args, "-route-start", Draft.start);
+                    Draft.end = ReadPoint(args, "-route-end", Draft.end);
+                    if (Array.IndexOf(args, "-route-via") >= 0)
+                    {
+                        Draft.via = ReadPoint(args, "-route-via", Draft.via);
+                        Draft.useVia = true;
+                    }
+                    if (Array.IndexOf(args, "-route-reverse") >= 0) (Draft.start, Draft.end) = (Draft.end, Draft.start);
                 }
-                if (Array.IndexOf(args, "-route-reverse") >= 0) (Draft.start, Draft.end) = (Draft.end, Draft.start);
-                LoadTheme(Argument(args, "-route-theme", "coast"), model ?? "texture");
+                string theme = restoreDraft ? loadedTheme ?? Argument(args, "-route-theme", "coast") : Argument(args, "-route-theme", "coast");
+                LoadTheme(theme, model ?? "texture", replayOnly: !string.IsNullOrWhiteSpace(replay));
             }
             catch (Exception e) { ReportError(e); }
             panel=gameObject.AddComponent<AffectRoutePanel>();
             panel.Initialize(view,this);
-            Generate();
+            if (string.IsNullOrWhiteSpace(replay)) Generate();
+            else if (!OpenLayeredStudy(replay) && Array.IndexOf(args, "-route-render-once") >= 0)
+            {
+                Application.Quit(39);
+                yield break;
+            }
             if (Array.IndexOf(args, "-route-render-once") >= 0)
                 StartCoroutine(RenderAndExport());
             if (Array.IndexOf(Environment.GetCommandLineArgs(), "-route-smoke") >= 0)
@@ -158,12 +212,16 @@ namespace SmaAudioSpace
             return new Vector2(valence, arousal);
         }
 
-        private void LoadTheme(string id, string variant)
+        private void LoadTheme(string id, string variant, bool replayOnly = false)
         {
             var next = RouteSoundTheme.Load(id, variant);
-            var nextRenderer = new AffectRouteRenderer(next, suppressHiss);
+            var nextRenderer = replayOnly ? null : new AffectRouteRenderer(next, suppressHiss);
             environment.SetTheme(next.Environment);
+            if (!next.IsLayered) environment.SetListeningSite(null);
             soundTheme = next;
+            loadedVariant = variant;
+            loadedTheme = id;
+            SetForegroundTheme(next.Environment);
             rendererCore = nextRenderer;
             themes = RouteSoundTheme.List(variant);
             ThemeIds = themes.Select(theme => theme.id).ToArray();
@@ -206,13 +264,61 @@ namespace SmaAudioSpace
             else Generate();
         }
 
+        private void SetForegroundTheme(string environmentId)
+        {
+            try
+            {
+                if (!foregroundCues)
+                {
+                    var root = new GameObject("Foreground sounds");
+                    root.transform.SetParent(environment.transform, false);
+                    foregroundCues = root.AddComponent<ForegroundCuePlayer>();
+                }
+                foregroundCues.SetTheme(environmentId);
+                foregroundIssue = null;
+            }
+            catch (Exception e) { RetireForeground(e); }
+        }
+
+        private void BindForeground(AffectRouteScore score)
+        {
+            if (!foregroundCues && score != null) SetForegroundTheme(soundTheme.Environment);
+            try
+            {
+                if (score?.layeredForeground != null && environment) environment.SetListeningSite(score);
+                if (foregroundCues) foregroundCues.Bind(score);
+            }
+            catch (Exception e) { RetireForeground(e); }
+        }
+
+        private void PresentForeground(float seconds, bool active)
+        {
+            if (!foregroundCues) return;
+            try { foregroundCues.Present(seconds, active, ShowForegroundVisuals); }
+            catch (Exception e) { RetireForeground(e); }
+        }
+
+        // Optional scene motion must not discard an already rendered pair of PCM tracks.
+        private void RetireForeground(Exception error)
+        {
+            foregroundIssue = error.Message;
+            if (foregroundCues)
+            {
+                var broken = foregroundCues.gameObject;
+                foregroundCues = null;
+                broken.SetActive(false);
+                Destroy(broken);
+            }
+            Debug.LogWarning("声源动作暂停：" + error);
+        }
+
         private void LateUpdate()
         {
             if (environment==null || soundTheme==null) return;
             var tracks=Tracks;
             var score=tracks?.Score ?? Draft;
             double seconds = Progress * score.seconds;
-            PresentScene(score,tracks,seconds,Playing && !buffering && lastPlaybackSample > 0);
+            PresentScene(score,tracks,seconds,PlaybackHasStarted);
         }
 
         private void PresentScene(AffectRouteScore score,AffectRouteTracks tracks,double seconds,bool active)
@@ -220,10 +326,21 @@ namespace SmaAudioSpace
             var target=score.At((float)(seconds/Math.Max(1,score.seconds)));
             var energy=active && tracks!=null ? tracks.SceneEnvelopes(seconds) : Vector2.zero;
             environment.Present(target.x,target.y,energy.x,energy.y,(float)seconds);
+            float cueTime = Playing || Progress >= 1 ? (float)seconds : 0;
+            PresentForeground(cueTime, active && soundTheme.IsLayered && tracks != null);
+        }
+
+        public void ToggleForegroundVisuals()
+        {
+            ShowForegroundVisuals = !ShowForegroundVisuals;
+            if (foregroundCues && soundTheme?.IsLayered == true && Tracks != null)
+                PresentForeground((Playing || Progress >= 1 ? Progress : 0) * Tracks.Score.seconds,
+                    PlaybackHasStarted);
         }
 
         private void TrackHead()
         {
+            if (!view) return;
             var head=InputDevices.GetDeviceAtXRNode(XRNode.Head);
             if (!head.isValid) { haveOrigin=false; return; }
             if (!head.TryGetFeatureValue(CommonUsages.centerEyeRotation,out Quaternion rotation) &&
@@ -261,6 +378,8 @@ namespace SmaAudioSpace
                     int available=Tracks.ReadyAudioSamples;
                     if (available>uploadedSamples)
                     {
+                        // Layered publishes the entire mix and its final event list together.
+                        if (uploadedSamples == 0 && soundTheme.IsLayered) BindForeground(Tracks.Score);
                         UploadAudio(uploadedSamples, available-uploadedSamples);
                         uploadedSamples=available;
                         if (previewSeconds<0 && CanPlay) previewSeconds=generationClock.Elapsed.TotalSeconds;
@@ -276,18 +395,11 @@ namespace SmaAudioSpace
                         pending=null;
                         cancellation.Dispose(); cancellation=null;
                         Status=Playing ? "双轨已生成，正在播放" : "双轨已生成，可以播放或导出";
-                        var coverage = Tracks.Score.layeredForegroundCoverage;
-                        if (coverage != null)
-                            Status += coverage.plannedCount == 0 ? " · 前景已关闭" :
-                                $" · 前景 {Tracks.Score.layeredForeground.Length}/{coverage.plannedCount} 次";
-                        int uncovered = coverage?.skipped?.Length ?? 0;
-                        int repeatGaps = coverage?.skippedForRepeatSpacing?.Length ?? 0;
-                        if (uncovered > 0) Status += $" · {uncovered} 处缺少合适效价素材";
-                        if (repeatGaps > 0) Status += $" · {repeatGaps} 处留出前景间隔";
                     }
                 }
                 catch (Exception e) { AbandonGeneration(); ClearTracks(); ReportError(e); }
             }
+            if (foregroundEdit != null && foregroundEdit.IsCompleted) FinishForegroundEdit();
             if (Playing) UpdatePlayback();
         }
 
@@ -332,7 +444,7 @@ namespace SmaAudioSpace
             int rate = Tracks.Score.audioRate;
             float now = Time.realtimeSinceStartup;
             double dsp = AudioSettings.dspTime;
-            int cursor = player.timeSamples;
+            int cursor = playbackStartSample + player.timeSamples;
             if (!buffering && uploadedSamples < Tracks.Audio.Length && cursor + rate/2 >= uploadedSamples)
             {
                 pausedAt=dsp; buffering=true; player.Pause(); Status="正在缓冲后续片段";
@@ -349,9 +461,14 @@ namespace SmaAudioSpace
                 lastPlaybackSample = cursor;
                 Progress = (float)cursor / Tracks.Audio.Length;
             }
-            else if (!player.isPlaying && lastPlaybackSample > 0 && dsp >= dspStart + Tracks.Score.seconds - .15)
+            else if (!player.isPlaying && lastPlaybackSample > playbackStartSample &&
+                     dsp >= dspStart + (playbackEndSample - playbackStartSample) / (double)rate - .15)
             {
-                Progress=1; StopOutput(); Status="播放完成"; return;
+                bool wasAudition = Auditioning;
+                Progress = playbackEndSample / (float)Tracks.Audio.Length;
+                StopOutput();
+                Status = wasAudition ? "声段试听完成" : "播放完成";
+                return;
             }
             if (now < nextMeterRead) return;
             nextMeterRead = now + .2f;
@@ -362,7 +479,7 @@ namespace SmaAudioSpace
                 Status = issue ?? "音轨播放位置未前进，请检查系统默认输出设备后重播";
                 return;
             }
-            if (lastPlaybackSample == 0) return;
+            if (lastPlaybackSample <= playbackStartSample) return;
             AudioListener.GetOutputData(listenerSamples,0);
             float peak=0;
             foreach (float sample in listenerSamples) peak=Mathf.Max(peak,Mathf.Abs(sample));
@@ -377,6 +494,7 @@ namespace SmaAudioSpace
 
         public void Edited()
         {
+            restoredStudyFolder = null;
             AbandonGeneration();
             ClearTracks();
             Status="路线已修改，请生成双轨";
@@ -397,14 +515,24 @@ namespace SmaAudioSpace
             Generate();
         }
 
+        internal void SetForegroundLevel(float db)
+        {
+            if (Busy || Playing || soundTheme?.IsLayered != true || ForegroundDensity == LayeredForegroundDensity.Off) return;
+            db = Mathf.Clamp(db, AffectRouteScore.MinForegroundLevelDb, AffectRouteScore.MaxForegroundLevelDb);
+            if (Mathf.Approximately(db, Draft.layeredForegroundLevelDb)) return;
+            Draft.layeredForegroundLevelDb = db;
+            Generate();
+        }
+
         public void Generate()
         {
-            if (Busy || rendererCore==null) return;
+            if (Busy || !PrepareRenderer()) return;
+            restoredStudyFolder = null;
             ClearTracks();
             previewSeconds=-1; generationSeconds=0; generationClock.Restart();
             var renderer = rendererCore;
             var tracks = renderer.CreateThemeTracks(Draft.start, Draft.end, Draft.seconds, Draft.useVia, Draft.via,
-                Seed, Draft.layeredMatchForegroundToBed, ForegroundDensity);
+                Seed, Draft.layeredMatchForegroundToBed, ForegroundDensity, Draft.layeredForegroundLevelDb);
             Tracks=tracks;
             try { CreatePlaybackClip(tracks); }
             catch (Exception e) { ClearTracks(); ReportError(e); return; }
@@ -416,15 +544,27 @@ namespace SmaAudioSpace
 
         public void NewVariation()
         {
-            if (Busy || Playing || rendererCore==null) return;
-            Seed = NextVariationSeed(Seed, ModelVariant == "solo");
+            if (Busy || Playing || !PrepareRenderer()) return;
+            variationSeeds.Add(Seed);
+            int next;
+            // Both the paired listening sites and the solo model's two sources alternate by seed parity.
+            do { next = NextVariationSeed(Seed, soundTheme.IsLayered || ModelVariant == "solo"); }
+            while (!variationSeeds.Add(next));
+            Seed = next;
             Generate();
+        }
+
+        private bool PrepareRenderer()
+        {
+            if (soundTheme == null) return false;
+            try { rendererCore ??= new AffectRouteRenderer(soundTheme, suppressHiss); return true; }
+            catch (Exception e) { ReportError(e); return false; }
         }
 
         private static int NextVariationSeed(int previous, bool changeSource)
         {
             int next = RandomSeed();
-            // Each solo theme has two sources, selected server-side by route seed % 2.
+            // Paired source choices use opposite parity to avoid drawing the previous place again.
             if (changeSource && (next & 1) == (previous & 1)) return next ^ 1;
             return next == previous ? next ^ 1 : next;
         }
@@ -442,10 +582,85 @@ namespace SmaAudioSpace
             if(cancellation==null) return;
             var old=cancellation;
             old.Cancel();
-            if(pending!=null)
-                pending.ContinueWith(t=>{ _=t.Exception; old.Dispose(); },TaskScheduler.Default);
+            Task running = pending ?? foregroundEdit;
+            if(running!=null)
+                running.ContinueWith(t=>{ _=t.Exception; old.Dispose(); },TaskScheduler.Default);
             else old.Dispose();
-            cancellation=null; pending=null;
+            cancellation=null; pending=null; foregroundEdit=null;
+        }
+
+        public void CancelRender()
+        {
+            if (foregroundEdit == null) { if (pending != null) Edited(); return; }
+            AbandonGeneration();
+            requestedOmission = null;
+            Status = "已取消移除，原始双轨可以播放";
+        }
+
+        public void OmitEvent(LayeredForegroundEvent selected)
+        {
+            if (!CanOmitEvent || HasEventOmission || selected == null ||
+                Array.IndexOf(Tracks.Score.layeredForeground, selected) < 0) return;
+            var score = Tracks.Score;
+            var renderer = rendererCore;
+            try
+            {
+                var edited = renderer.CreateThemeTracks(score.start, score.end, score.seconds, score.useVia, score.via,
+                    score.seed, score.layeredMatchForegroundToBed, score.layeredForegroundDensity, score.layeredForegroundLevelDb);
+                edited.Score.omittedForegroundId = selected.clipId;
+                edited.Score.omittedForegroundCenterSample = (int)Math.Round(selected.centerSeconds * score.audioRate);
+                cancellation = new CancellationTokenSource();
+                var token = cancellation.Token;
+                requestedOmission = selected;
+                foregroundEdit = Task.Run(() => { renderer.RenderInto(edited, token); return edited; }, token);
+                Status = "正在移除选中的前景声并重新混音";
+            }
+            catch (Exception e) { AbandonGeneration(); ReportError(e); }
+        }
+
+        private void FinishForegroundEdit()
+        {
+            try
+            {
+                var original = Tracks;
+                UseEditedMix(foregroundEdit.GetAwaiter().GetResult());
+                beforeOmission = original;
+                OmittedEvent = requestedOmission;
+                Status = "已移除所选前景声，可播放比较或撤销";
+            }
+            catch (Exception e) { ReportError(e); }
+            finally { foregroundEdit = null; requestedOmission = null; cancellation.Dispose(); cancellation = null; }
+        }
+
+        public void UndoEventOmission()
+        {
+            if (!CanOmitEvent || beforeOmission == null) return;
+            try
+            {
+                UseEditedMix(beforeOmission);
+                beforeOmission = null;
+                OmittedEvent = null;
+                Status = "已恢复原始双轨与全部声段";
+            }
+            catch (Exception e) { ReportError(e); }
+        }
+
+        private void UseEditedMix(AffectRouteTracks result)
+        {
+            var clip = AudioClip.Create("Affect Route · " + ThemeId, result.Audio.Length, 1, result.Score.audioRate, false);
+            if (!clip || !clip.SetData(result.Audio, 0))
+            {
+                if (clip) Destroy(clip);
+                throw new IOException("Unity 无法载入编辑后的音轨。");
+            }
+            StopOutput();
+            var previous = player.clip;
+            player.clip = clip;
+            Tracks = result;
+            uploadedSamples = result.Audio.Length;
+            Progress = 0;
+            BindForeground(result.Score);
+            if (previous) Destroy(previous);
         }
 
         public void TogglePlayback()
@@ -456,35 +671,101 @@ namespace SmaAudioSpace
             {
                 string issue = PlaybackProblem();
                 if (issue != null) { Status=issue; return; }
-                AudioSettings.GetDSPBufferSize(out int bufferFrames, out int buffers);
-                double lead = Math.Max(.15, (double)bufferFrames * buffers / AudioSettings.outputSampleRate);
-                foreach (var output in outputs) output.Prepare(Tracks.Vibration,Tracks.Score.vibrationRate);
-                lastPlaybackSample = 0;
-                lastCursorAdvance = lastSignalTime = Time.realtimeSinceStartup + (float)lead;
-                nextMeterRead=0; outputReadout=null;
-                dspStart=AudioSettings.dspTime+lead;
-                player.PlayScheduled(dspStart);
-                foreach (var output in outputs) output.PlayScheduled(dspStart);
-                buffering=false; Progress=0; Playing=true;
+                StartTransport(0, Tracks.Audio.Length, Tracks.Vibration);
                 Status=Busy ? "正在试听，后续片段生成中" : "正在同步播放";
             }
             catch(Exception e) { StopOutput(); ReportError(e); }
         }
 
+        // Audition the event inside the rendered mix, with its original neighbours and haptic timing.
+        public void AuditionEvent(LayeredForegroundEvent selected)
+        {
+            var tracks = Tracks;
+            if (selected == null || Busy || !CanPlay || tracks?.Score.layeredForeground == null ||
+                (selected != OmittedEvent && Array.IndexOf(tracks.Score.layeredForeground, selected) < 0)) return;
+            string issue = PlaybackProblem();
+            if (issue != null) { Status = issue; return; }
+
+            const double contextSeconds = .6;
+            int audioRate = tracks.Score.audioRate, touchRate = tracks.Score.vibrationRate;
+            double from = Math.Max(0, ForegroundCuePlayer.StartOf(selected) - contextSeconds);
+            double until = Math.Min(tracks.Score.seconds, ForegroundCuePlayer.EndOf(selected, tracks.Score.seconds) + contextSeconds);
+            int start = (int)Math.Round(from * audioRate), end = (int)Math.Round(until * audioRate);
+            if (end <= start) return;
+            if (Playing) StopOutput();
+            try
+            {
+                // Isolate the preview (including short boundary fades) from the authored master tracks.
+                float[] sound = Excerpt(tracks.Audio, start, end, audioRate);
+                var touch = ReadOnlyMemory<float>.Empty;
+                if (outputs.Count > 0)
+                    touch = Excerpt(tracks.Vibration, (int)Math.Round(from * touchRate), (int)Math.Round(until * touchRate), touchRate);
+                fullClipBeforeAudition = player.clip;
+                player.clip = AudioClip.Create("Event audition", sound.Length, 1, audioRate, false);
+                if (!player.clip || !player.clip.SetData(sound, 0)) throw new IOException("无法载入声段试听。");
+                StartTransport(start, end, touch);
+                Status = $"声段试听 {from:0.0}–{until:0.0} 秒";
+            }
+            catch (Exception e) { StopOutput(); ReportError(e); }
+        }
+
+        private static float[] Excerpt(float[] source, int start, int end, int rate)
+        {
+            var result = new float[end - start];
+            Array.Copy(source, start, result, 0, result.Length);
+            int fade = Math.Min(result.Length / 2, Math.Max(2, rate / 80));
+            for (int i = 0; i < fade; i++)
+            {
+                float weight = .5f - .5f * Mathf.Cos(Mathf.PI * i / Math.Max(1, fade - 1));
+                result[i] *= weight;
+                result[result.Length - 1 - i] *= weight;
+            }
+            return result;
+        }
+
+        private void StartTransport(int start, int end, ReadOnlyMemory<float> touch)
+        {
+            AudioSettings.GetDSPBufferSize(out int bufferFrames, out int buffers);
+            double lead = Math.Max(.15, (double)bufferFrames * buffers / AudioSettings.outputSampleRate);
+            foreach (var output in outputs) output.Prepare(touch, Tracks.Score.vibrationRate);
+            playbackStartSample = lastPlaybackSample = start;
+            playbackEndSample = end;
+            lastCursorAdvance = lastSignalTime = Time.realtimeSinceStartup + (float)lead;
+            nextMeterRead = 0;
+            outputReadout = null;
+            dspStart = AudioSettings.dspTime + lead;
+            player.PlayScheduled(dspStart);
+            foreach (var output in outputs) output.PlayScheduled(dspStart);
+            buffering = false;
+            Progress = start / (float)Tracks.Audio.Length;
+            Playing = true;
+        }
+
         private void StopOutput()
         {
             if (player != null) player.Stop();
+            if (player && fullClipBeforeAudition)
+            {
+                var preview = player.clip;
+                player.clip = fullClipBeforeAudition;
+                fullClipBeforeAudition = null;
+                if (preview && preview != player.clip) Destroy(preview);
+            }
             foreach (var output in outputs)
             {
                 try { output.Stop(); }
                 catch (Exception e) { Debug.LogException(e); }
             }
             Playing=false; buffering=false; outputReadout=null;
+            PresentForeground(0, false);
         }
 
         private void ClearTracks()
         {
+            beforeOmission = null;
+            OmittedEvent = requestedOmission = null;
             StopOutput();
+            BindForeground(null);
             if (player && player.clip) { var clip=player.clip; player.clip=null; Destroy(clip); }
             Tracks=null; Progress=0; uploadedSamples=0; hasAudioSignal=false;
         }
@@ -497,19 +778,74 @@ namespace SmaAudioSpace
             return Path.Combine(Path.GetDirectoryName(Application.dataPath),"Exports");
         }
 
+        public void RestoreLastExport()
+        {
+            if (CanRestoreExport) OpenLayeredStudy(recentLayeredExport);
+        }
+
+        public bool OpenLayeredStudy(string directory)
+        {
+            if (Busy || Playing || !player) return false;
+            AudioClip candidate = null;
+            try
+            {
+                var study = LayeredStudy.Load(directory);
+                var tracks = study.Tracks;
+                var score = tracks.Score;
+                candidate = AudioClip.Create("Affect Route · " + score.themeId, tracks.Audio.Length, 1, score.audioRate, false);
+                if (!candidate || !candidate.SetData(tracks.Audio, 0))
+                    throw new IOException("Unity 无法载入录音，请检查音频设备");
+                if (ThemeId != score.themeId || ModelVariant != LayeredRouteAudio.Variant)
+                    LoadTheme(score.themeId, LayeredRouteAudio.Variant, replayOnly: true);
+                ClearTracks();
+                Draft = new AffectRouteScore { start = score.start, end = score.end, via = score.via, useVia = score.useVia,
+                    seconds = score.seconds, layeredForegroundDensity = score.layeredForegroundDensity == LayeredForegroundDensity.ExtraDense
+                        ? LayeredForegroundDensity.Dense : score.layeredForegroundDensity,
+                    layeredMatchForegroundToBed = score.layeredMatchForegroundToBed,
+                    layeredForegroundLevelDb = score.layeredForegroundLevelDb };
+                Seed = score.seed;
+                Tracks = tracks;
+                player.clip = candidate;
+                candidate = null;
+                uploadedSamples = tracks.Audio.Length;
+                hasAudioSignal = true;
+                ShowForegroundVisuals = study.Condition?.enabledAtExport ?? false;
+                BindForeground(score);
+                if (foregroundCues)
+                {
+                    try { foregroundCues.RestoreRestingSources(study.Condition?.sourcesAtExport); }
+                    catch (Exception e) { RetireForeground(e); }
+                }
+                restoredStudyFolder = Path.GetFullPath(directory);
+                Status = study.Verified ? "已载入双轨与声源动作 · SHA-256 已核验" : "已载入旧版双轨与事件 · 缺少原始动作包络，已关闭动作";
+                Debug.Log("LAYERED_STUDY_OPEN verified=" + study.Verified + " folder=" + restoredStudyFolder);
+                return true;
+            }
+            catch (Exception e)
+            {
+                if (candidate) Destroy(candidate);
+                Status = "载入失败 · " + e.Message;
+                Debug.LogWarning("LAYERED_STUDY_OPEN failed: " + e.Message);
+                return false;
+            }
+        }
+
         public void Export()
         {
             if (Tracks==null || Busy) return;
             try
             {
-                LastExport=WriteTracks(Tracks,ExportRoot());
+                LastExport=WriteTracks(Tracks,ExportRoot(),ShowForegroundVisuals && foregroundCues,
+                    foregroundCues ? foregroundCues.CaptureRestingSources() : null);
+                if (File.Exists(Path.Combine(LastExport, "study.json"))) recentLayeredExport = LastExport;
                 Status="已导出到 Exports / "+Path.GetFileName(LastExport);
                 Debug.Log("AffectRoute export: "+LastExport);
             }
             catch (Exception e) { ReportError(e); }
         }
 
-        internal static string WriteTracks(AffectRouteTracks tracks,string directory)
+        internal static string WriteTracks(AffectRouteTracks tracks,string directory,bool motionEnabled = true,
+            LayeredStudy.RestingSource[] restingSources = null)
         {
             Directory.CreateDirectory(directory);
             string name=DateTime.Now.ToString("yyyyMMdd-HHmmss")+"-"+Guid.NewGuid().ToString("N").Substring(0,8);
@@ -520,6 +856,10 @@ namespace SmaAudioSpace
                 WriteWav(Path.Combine(temp,"soundscape.wav"),tracks.Audio,tracks.Score.audioRate);
                 WriteWav(Path.Combine(temp,"haptic.wav"),tracks.Vibration,tracks.Score.vibrationRate);
                 File.WriteAllText(Path.Combine(temp,"route.json"),JsonUtility.ToJson(tracks.Score,true));
+                var score = tracks.Score;
+                if (score.modelVariant == LayeredRouteAudio.Variant && score.layeredForeground != null &&
+                    score.layeredForeground.All(e => e.visualRms != null))
+                    LayeredStudy.WriteRecord(temp, score, motionEnabled, restingSources);
                 Directory.Move(temp,final);
                 return final;
             }
@@ -593,7 +933,44 @@ namespace SmaAudioSpace
             Application.Quit(0);
         }
         private void ReportError(Exception e) { Status="错误 · "+e.Message; Debug.LogException(e); }
-        private void OnEnable() { AudioSettings.OnAudioConfigurationChanged += OnAudioConfigurationChanged; }
+        private void OnEnable()
+        {
+            AudioSettings.OnAudioConfigurationChanged += OnAudioConfigurationChanged;
+#if UNITY_EDITOR
+            // References to Unity objects survive recompilation; tasks, delegates and the renderer do not.
+            if (Application.isPlaying && view && !runtimeStarted) StartCoroutine(RebuildAfterScriptReload());
+#endif
+        }
+
+#if UNITY_EDITOR
+        private IEnumerator RebuildAfterScriptReload()
+        {
+            runtimeStarted = true;
+            Application.onBeforeRender -= TrackHead;
+            foregroundCues = null;
+            if (panel) { panel.enabled = false; Destroy(panel); panel = null; }
+            if (environment) { environment.gameObject.SetActive(false); Destroy(environment.gameObject); environment = null; }
+            if (view) { view.gameObject.SetActive(false); Destroy(view.gameObject); view = null; }
+            if (player)
+            {
+                player.Stop();
+                if (player.clip) Destroy(player.clip);
+                if (fullClipBeforeAudition) { Destroy(fullClipBeforeAudition); fullClipBeforeAudition = null; }
+                player.enabled = false;
+                Destroy(player);
+                player = null;
+            }
+            AbandonGeneration();
+            Tracks = null;
+            Playing = false;
+            Progress = 0;
+            hasAudioSignal = buffering = haveOrigin = false;
+            uploadedSamples = 0;
+            outputs.Clear();
+            yield return null; // Allow owned objects and the previous environment's RenderSettings to be released first.
+            yield return Initialize(true);
+        }
+#endif
         private void OnAudioConfigurationChanged(bool deviceChanged) { Interlocked.Exchange(ref audioConfigurationChanged, 1); }
         private void OnDisable() { AudioSettings.OnAudioConfigurationChanged -= OnAudioConfigurationChanged; StopOutput(); }
         private void OnDestroy() { Application.onBeforeRender-=TrackHead; AbandonGeneration(); ClearTracks(); }

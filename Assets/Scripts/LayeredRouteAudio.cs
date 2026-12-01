@@ -12,6 +12,8 @@ namespace SmaAudioSpace
     [Serializable] public sealed class LayeredForegroundEvent
     {
         public string clipId, renderRole, ratingDataset, activationKind, sourceGroup;
+        public string displayName, sourceFile, sourceCredit, labelZh, ratingSourceUrl, originalSha256;
+        public string Label => string.IsNullOrEmpty(labelZh) ? ForegroundCueShapes.Label(clipId) : labelZh;
         public float startSeconds, centerSeconds, durationSeconds, targetValence, clipValence, clipArousal;
         public float activation;
         public float sourceDurationSeconds, sceneFit, backgroundFit, valenceError, retrievalCost;
@@ -19,8 +21,15 @@ namespace SmaAudioSpace
         public float attackSeconds, releaseSeconds, reflectionTailSeconds;
         public float valenceCoverageGain = 1, repeatIntervalSeconds;
         public float presentationCoverageGain = 1, audibilityBoostDb;
-        public bool outsideValenceRange, clipArousalMeasured;
+        public string acousticFamily;
+        public int targetValenceBand, sourceValenceBand;
+        public string valenceBandFallbackReason;
+        public float placementTrimDb;
+        public bool outsideValenceRange, approximateValence, clipArousalMeasured;
         public string[] eligibleClips;
+        // 20 ms RMS of this event's audible contribution before the shared mix bus.
+        // Bin zero starts at max(0, startSeconds), including clips truncated at the route edge.
+        [NonSerialized] internal float[] visualRms;
     }
 
     [Serializable] public struct LayeredForegroundTarget
@@ -28,12 +37,23 @@ namespace SmaAudioSpace
         public float centerSeconds, targetValence;
     }
 
+    [Serializable] public sealed class LayeredValencePool
+    {
+        public string[] sourceIds, sourceLabels;
+    }
+
     [Serializable] public sealed class LayeredForegroundCoverage
     {
+        public float targetFraction, actualFraction, targetSeconds, actualSeconds;
+        public int approximateCount;
+        public int[] siteValenceBandCounts;
+        public LayeredValencePool[] siteValencePools;
+        // Kept for reading and replaying earlier exported scores.
         public float minValence, maxValence, fadeDistance;
         public int opportunitiesPer30Seconds, plannedCount;
         public LayeredForegroundTarget[] skipped = Array.Empty<LayeredForegroundTarget>();
         public LayeredForegroundTarget[] skippedForRepeatSpacing = Array.Empty<LayeredForegroundTarget>();
+        public LayeredForegroundTarget[] skippedAtEdges = Array.Empty<LayeredForegroundTarget>();
     }
 
     [Serializable] public sealed class LayeredMixDiagnostics
@@ -53,11 +73,12 @@ namespace SmaAudioSpace
     internal sealed class LayeredRouteAudio
     {
         internal const string Variant = "layered";
-        internal const string Version = "arousal-valence-layered-v14";
+        internal const string Version = "arousal-valence-layered-v18";
         internal const int ControlRate = 50;
         private const int NativeAudioRate = 24000;
+        private const int LastReflectionMs = 138;
         private const double SmoothingSeconds = .18;
-        private const double BedLevelCorrection = .65;
+        private const double BedLevelCorrection = .20;
         private const float OutputGain = 2.5f;
         private const float SoftBedTargetTrimDb = -2;
         private const float SoftBedOutputTrimDb = -2;
@@ -69,14 +90,7 @@ namespace SmaAudioSpace
         private const float LoudForegroundRms = .034f;
         private const float ScenePenalty = .20f;
         private const float BackgroundPenalty = .065f;
-        private const float RetrievalWindow = .032f;
-        private const float DenseFallbackValenceError = .06f;
-        private const float FullValenceMatch = .03f;
-        private const float MinimumUsefulCoverageGain = .1f;
-        private const float ClearPresentationMatch = .045f;
-        private const float SoftPresentationMatch = .060f;
-        private const float CloseMatchPresentationGain = .82f;
-        private const float EventCenterVariation = .18f;
+        private const float ApproximateValenceError = .15f;
         private const float PointRepeatSeconds = 12f;
         private const float TextureRepeatSeconds = 16f;
         private const float MaxMixSample = .89f;
@@ -122,7 +136,9 @@ namespace SmaAudioSpace
         [Serializable] private sealed class Asset
         {
             public string id, resource, renderRole, ratingDataset, activationKind, sourceGroup;
-            public string sourceCategory, sourceUrl;
+            public string sourceCategory, sourceUrl, displayName, source, sourceCredit, siteId;
+            public string[] siteIds;
+            public string labelZh, ratingSourceUrl, originalSha256;
             public float valence, arousal, activation;
             public bool sharp;
             public SceneMatch[] sceneMatches;
@@ -144,7 +160,6 @@ namespace SmaAudioSpace
         [Serializable] private sealed class Theme
         {
             public string id;
-            public float foregroundValenceFadeDistance;
             public bool steadyBedEnvelope;
             public Asset[] beds, foreground;
         }
@@ -178,6 +193,47 @@ namespace SmaAudioSpace
             }
         }
 
+        // Authored hypotheses about which events could be heard together at one listening position.
+        // Recording identities and listener ratings remain separate from these context assignments.
+        private sealed class ListeningSite
+        {
+            internal readonly string Id, Name;
+            internal readonly float ReflectionGain;
+            internal readonly HashSet<string> Sources;
+
+            internal ListeningSite(string id, string name, float reflections, params string[] sources)
+            {
+                Id = id;
+                Name = name;
+                ReflectionGain = reflections;
+                Sources = new HashSet<string>(sources, StringComparer.Ordinal);
+            }
+        }
+
+        private static readonly Dictionary<string, ListeningSite[]> Sites = new Dictionary<string, ListeningSite[]>
+        {
+            ["coast"] = new [] {
+                new ListeningSite("coast-inlet", "内湾泊岸", .24f, "naturalistic-tr24", "nessti-waterbubbling", "aad-147", "aad-737"),
+                new ListeningSite("coast-surf", "外海潮线", .12f, "nessti-ocean", "aad-687", "aad-147") },
+            ["forest"] = new [] {
+                new ListeningSite("forest-canopy", "林间小径", .40f, "nessti-footsteps", "nessti-owl", "nessti-bat",
+                    "aad-001", "aad-175", "aad-349", "aad-370"),
+                new ListeningSite("forest-bank", "溪畔湿地", .28f, "nessti-cricket", "nessti-frog", "naturalistic-nw1",
+                    "naturalistic-nw2", "naturalistic-oa23", "naturalistic-oa25", "aad-202") },
+            ["street"] = new [] {
+                new ListeningSite("street-traffic", "沿街车道", .55f, "aad-577", "aad-413", "aad-529", "nessti-bicycle",
+                    "naturalistic-tr25", "naturalistic-tr26"),
+                new ListeningSite("street-frontage", "临街步道", .72f, "nessti-pigeon", "nessti-footsteps", "nessti-door",
+                    "nessti-doorknob", "nessti-bicycle") },
+            ["station"] = new [] {
+                new ListeningSite("station-hall", "候车厅", 1, "nessti-footsteps", "nessti-door", "nessti-coin",
+                    "nessti-doorknob", "naturalistic-me20"),
+                new ListeningSite("station-platform", "轨旁站台", .65f, "nessti-train", "aad-038", "aad-317", "nessti-footsteps") }
+        };
+
+        internal static string SiteIdForSeed(string theme, int seed) => Sites[theme][SiteIndex(seed)].Id;
+        private static int SiteIndex(int seed) => (seed & 1) == 1 ? 0 : 1;
+
         internal sealed class Controls
         {
             public readonly float[] LevelDbfs, TargetRms, Haptic;
@@ -193,28 +249,28 @@ namespace SmaAudioSpace
 
         private readonly Catalog catalog;
         private readonly Clip[] beds, foreground;
-        private readonly float foregroundMin, foregroundMax, foregroundValenceFadeDistance;
-        private readonly bool steadyBedEnvelope;
+        private readonly bool steadyBedEnvelope, siteBoundBeds;
+        private readonly ListeningSite[] listeningSites;
 
         private LayeredRouteAudio(Catalog catalog, Theme theme)
         {
             this.catalog = catalog;
+            listeningSites = Sites[theme.id];
             steadyBedEnvelope = theme.steadyBedEnvelope;
-            foregroundValenceFadeDistance = theme.foregroundValenceFadeDistance;
-            if (!(foregroundValenceFadeDistance >= 0 && foregroundValenceFadeDistance <= 2))
-                throw new InvalidDataException("实录情绪混音的前景效价淡化范围无效。");
             beds = LoadAudio(theme.beds, true);
+            siteBoundBeds = beds.Any(b => !string.IsNullOrEmpty(b.Definition.siteId));
+            if (siteBoundBeds && (beds.Any(b => !listeningSites.Any(site => site.Id == b.Definition.siteId)) ||
+                listeningSites.Any(site => !beds.Any(b => b.Definition.siteId == site.Id))))
+                throw new InvalidDataException("实录底声缺少对应聆听地点：" + theme.id);
             foreground = catalog.schemaVersion >= 2 ? LoadAudio(catalog.foreground, false, theme.id) :
                 LoadAudio(theme.foreground, false);
-            foregroundMin = foreground.Min(clip => clip.Definition.valence);
-            foregroundMax = foreground.Max(clip => clip.Definition.valence);
         }
 
         internal static LayeredRouteAudio Load(string id)
         {
             var resource = Resources.Load<TextAsset>(CatalogResource);
             if (resource == null)
-                throw new FileNotFoundException("缺少实录情绪混音素材包。请先运行 Training/va_curve/prepare_unity_layered.py。");
+                throw new FileNotFoundException("缺少实录情绪混音素材包。可先打开项目的 Open-Layered-Studio.cmd。如需在 Unity Editor 使用，按 HANDOFF.md 的“换电脑恢复”运行 Training/va_curve/prepare_unity_layered.py。");
             var data = JsonUtility.FromJson<Catalog>(resource.text);
             if (data == null || data.schemaVersion < 1 || data.schemaVersion > 3 ||
                 !SupportedAudioRate(data.sampleRate) || data.referenceSeconds <= 0 ||
@@ -259,7 +315,8 @@ namespace SmaAudioSpace
                 var resource = Resources.Load<TextAsset>(item.resource);
                 if (resource == null) throw new FileNotFoundException("找不到实录情绪混音素材：" + item.resource);
                 byte[] bytes = resource.bytes;
-                int maxForegroundSeconds = catalog.schemaVersion == 3 && item.RatingDataset == "AAD" ? 9 : 4;
+                int maxForegroundSeconds = catalog.schemaVersion == 3 &&
+                    (item.siteIds?.Length > 0 || item.RatingDataset == "AAD") ? 9 : 4;
                 if (bytes.Length % 2 != 0 || bytes.Length < (bed ? AudioRate * 4 : AudioRate / 5) ||
                     (!bed && bytes.Length > 2 * AudioRate * maxForegroundSeconds))
                     throw new InvalidDataException("无效的实录情绪混音 PCM：" + item.resource);
@@ -279,27 +336,35 @@ namespace SmaAudioSpace
                 return false;
             if (!ValidCoordinate(item.valence) || !ValidCoordinate(item.Activation) || string.IsNullOrWhiteSpace(item.RatingDataset))
                 return false;
-            return item.ActivationKind switch
-            {
-                ArousalRating => item.Activation <= 0,
-                StartlingnessRating => item.Activation <= 0, // The midpoint of the separate 0–10 startlingness scale.
-                _ => false
-            };
+            if (item.ActivationKind != ArousalRating && item.ActivationKind != StartlingnessRating) return false;
+            if (item.siteIds == null || item.siteIds.Length == 0) return item.Activation <= 0;
+            return !string.IsNullOrWhiteSpace(item.labelZh) && !string.IsNullOrWhiteSpace(item.ratingSourceUrl) &&
+                item.siteIds.All(id => Sites.Values.Any(group => group.Any(site => site.Id == id)));
         }
 
         internal Controls Render(AffectRouteTracks tracks, RouteAnchor carrier, CancellationToken token)
         {
             var score = tracks.Score;
+            var site = listeningSites[siteBoundBeds ? SiteIndex(score.seed) : 0];
+            var siteBeds = siteBoundBeds ? Array.FindAll(beds, clip => clip.Definition.siteId == site.Id) : beds;
+            var siteSources = Array.FindAll(foreground, clip => clip.Definition.siteIds?.Length > 0
+                ? Array.IndexOf(clip.Definition.siteIds, site.Id) >= 0 : site.Sources.Contains(clip.Definition.id));
+            if (siteSources.Length == 0 && catalog.schemaVersion < 3) siteSources = foreground;
+            score.layeredSiteId = site.Id;
+            score.layeredSiteName = site.Name;
+            score.layeredSiteBoundBeds = siteBoundBeds;
             var controls = BuildControls(score, token);
             var bedRandom = new System.Random(score.seed ^ 0x19E2A5B1);
-            var chosenBed = beds[bedRandom.Next(beds.Length)];
+            var chosenBed = siteBeds[bedRandom.Next(siteBeds.Length)];
             var loop = PrepareBedLoop(chosenBed.Samples, token);
             int start = bedRandom.Next(loop.Length);
             RenderBed(tracks.Audio, loop, start, controls.TargetRms, token);
             score.layeredBed = chosenBed.Definition.id;
+            score.layeredBedName = chosenBed.Definition.displayName;
             score.layeredBedSourceCategory = chosenBed.Definition.sourceCategory;
             score.layeredBedSourceUrl = chosenBed.Definition.sourceUrl;
-            score.layeredBedEnvelope = steadyBedEnvelope ? "steady-arousal-v1" : "reference-arousal-v1";
+            score.layeredBedSourceCredit = chosenBed.Definition.sourceCredit;
+            score.layeredBedEnvelope = "slow-arousal-field-contour-v1";
             score.layeredBedOffsetSeconds = start / (float)AudioRate;
             score.layeredControlRate = ControlRate;
             score.layeredBedMixTrimDb = steadyBedEnvelope ? SoftBedMixTrimDb : 0;
@@ -307,8 +372,8 @@ namespace SmaAudioSpace
             score.layeredTargetBedRms = steadyBedEnvelope
                 ? Array.ConvertAll(controls.TargetRms, rms => rms * bedTrim) : controls.TargetRms;
             var foregroundTrack = new float[tracks.Audio.Length];
-            score.layeredForeground = MixForeground(tracks.Audio, foregroundTrack, score, token);
-            if (steadyBedEnvelope)
+            score.layeredForeground = MixForeground(tracks.Audio, foregroundTrack, score, site, siteSources, token);
+            if (steadyBedEnvelope && chosenBed.Definition.sourceCategory == "wind in leaves")
             {
                 score.layeredBedHighShelfHz = BedHighShelfHz;
                 score.layeredBedHighShelfDb = CompensateRaisedBed(tracks.Audio, controls.TargetRms, token);
@@ -367,14 +432,19 @@ namespace SmaAudioSpace
                 float texture = (result.TargetRms[i] - sourceStrength[i]) / Math.Max(1e-10f, result.TargetRms[i] + sourceStrength[i]);
                 result.Haptic[i] = baseline + .75f * Math.Min(baseline, 1 - baseline) * texture;
             }
-            if (steadyBedEnvelope)
+            // Let the actual site recording supply its own local swells, pauses and rhythms.
+            // Arousal supplies a bounded slow change in scene level. Fast reference texture still drives touch.
+            float neutral = Mathf.InverseLerp(catalog.arousalMin, catalog.arousalMax, 0);
+            float neutralDb = Interpolate(catalog.levelDbfs, neutral * (catalog.levelDbfs.Length - 1));
+            for (int i = 0; i < samples; i++)
             {
-                // Keep the slow arousal contour in the audio while removing most inherited rhythmic variation.
-                float softerLevel = (float)Math.Pow(10, SoftBedTargetTrimDb / 20);
-                for (int i = 0; i < samples; i++)
-                    result.TargetRms[i] = softerLevel * Mathf.Lerp(sourceStrength[i], result.TargetRms[i], .15f);
-                Smooth(result.TargetRms, .55);
+                float offsetDb = Mathf.Clamp(.60f * (result.LevelDbfs[i] - neutralDb), -7, 7);
+                float trimDb = steadyBedEnvelope ? SoftBedTargetTrimDb : 0;
+                float baseLevel = (float)Math.Pow(10, (neutralDb + offsetDb + trimDb) / 20);
+                float measured = result.TargetRms[i] / Math.Max(1e-10f, sourceStrength[i]);
+                result.TargetRms[i] = baseLevel * Mathf.Lerp(1, Mathf.Clamp(measured, .65f, 1.55f), .12f);
             }
+            Smooth(result.TargetRms, 1.25);
             return result;
         }
 
@@ -490,151 +560,361 @@ namespace SmaAudioSpace
             return shelfDb;
         }
 
-        private LayeredForegroundEvent[] MixForeground(float[] bed, float[] destination, AffectRouteScore score, CancellationToken token)
+        internal static float CoverageFraction(LayeredForegroundDensity density) => density switch
         {
-            int rate = score.layeredForegroundDensity switch
-            {
-                LayeredForegroundDensity.Off => 0,
-                LayeredForegroundDensity.Sparse => 2,
-                LayeredForegroundDensity.Dense => 6,
-                LayeredForegroundDensity.ExtraDense => 8,
-                _ => 4
-            };
-            int count = rate == 0 ? 0 : Math.Max(1, Mathf.RoundToInt(score.seconds * rate / 30f));
-            var coverage = new LayeredForegroundCoverage { minValence = foregroundMin,
-                maxValence = foregroundMax, fadeDistance = foregroundValenceFadeDistance,
-                opportunitiesPer30Seconds = rate, plannedCount = count };
-            score.layeredForegroundCoverage = coverage;
-            if (count == 0) return Array.Empty<LayeredForegroundEvent>();
+            LayeredForegroundDensity.Off => 0,
+            LayeredForegroundDensity.Sparse => .15f,
+            LayeredForegroundDensity.Dense or LayeredForegroundDensity.ExtraDense => .50f,
+            _ => 1f / 3
+        };
 
-            var random = new System.Random(score.seed ^ 0x63C7162B);
-            var timing = new System.Random(score.seed ^ 0x2E0135AB);
-            var spacing = new System.Random(score.seed ^ 0x7150BD31);
-            float interval = score.seconds / (float)count;
-            var events = new LayeredForegroundEvent[count];
-            var selected = new Clip[count];
-            var centers = new int[count];
-            var uncovered = new List<LayeredForegroundTarget>();
-            var repeatGaps = new List<LayeredForegroundTarget>();
-            var nextCenterBySource = new Dictionary<string, float>(StringComparer.Ordinal);
-            for (int i = 0; i < count; i++)
+        private sealed class EventOption
+        {
+            internal Clip Clip;
+            internal string Family;
+            internal int Center, ClipIndex, FamilyIndex, TargetBand, SourceBand;
+            internal bool Reserve;
+            internal string FallbackReason;
+            internal float Valence, Cost;
+            internal Vector2? BedSpectrum;
+            internal string[] Eligible;
+        }
+
+        private struct DurationState
+        {
+            internal EventOption Last;
+            internal int Samples, PreviousBin;
+            internal float Cost;
+        }
+
+        // Fixed across listening sites and routes. Edges are left-inclusive in labeled V space.
+        internal static int ValenceBand(float v) => v < -.6f ? 0 : v < -.2f ? 1 : v < .2f ? 2 : v < .6f ? 3 : 4;
+
+        private LayeredForegroundEvent[] MixForeground(float[] bed, float[] destination, AffectRouteScore score,
+            ListeningSite site, Clip[] siteSources, CancellationToken token)
+        {
+            float fraction = CoverageFraction(score.layeredForegroundDensity);
+            var coverage = new LayeredForegroundCoverage {
+                minValence = siteSources.Length == 0 ? 0 : siteSources.Min(c => c.Definition.valence),
+                maxValence = siteSources.Length == 0 ? 0 : siteSources.Max(c => c.Definition.valence),
+                targetFraction = fraction, targetSeconds = score.seconds * fraction,
+                siteValencePools = Enumerable.Range(0, 5).Select(band => {
+                    var members = siteSources.Select(c => c.Definition).Where(d => ValenceBand(d.valence) == band)
+                        .OrderBy(d => d.valence).ThenBy(d => d.id, StringComparer.Ordinal).ToArray();
+                    return new LayeredValencePool {
+                        sourceIds = Array.ConvertAll(members, d => d.id),
+                        sourceLabels = Array.ConvertAll(members, d => string.IsNullOrEmpty(d.labelZh) ?
+                            ForegroundCueShapes.Label(d.id) : d.labelZh) };
+                }).ToArray()
+            };
+            coverage.siteValenceBandCounts = Array.ConvertAll(coverage.siteValencePools, pool => pool.sourceIds.Length);
+            score.layeredForegroundCoverage = coverage;
+            var plan = PlanCoverage(bed, score, siteSources, coverage.targetSeconds, token);
+            coverage.plannedCount = plan.Length;
+            var events = new List<LayeredForegroundEvent>(plan.Length);
+            var previousMix = Array.Empty<float>();
+            bool omitRequested = !string.IsNullOrEmpty(score.omittedForegroundId);
+            bool omitted = false;
+            int actualSamples = 0;
+            foreach (var placement in plan)
             {
                 token.ThrowIfCancellationRequested();
-                float jitter = EventCenterVariation * (2 * (float)timing.NextDouble() - 1);
-                float center = (i + .5f + jitter) * interval;
-                float valence = score.At(center / score.seconds).x;
-                var target = new LayeredForegroundTarget { centerSeconds = center, targetValence = valence };
-                Clip[] supported = Array.FindAll(foreground, clip => ValenceCoverageGain(clip, valence) > 0);
-                if (supported.Length == 0)
+                var clip = placement.Clip;
+                var definition = clip.Definition;
+                int center = placement.Center, start = center - clip.Samples.Length / 2;
+                if (omitRequested && center == score.omittedForegroundCenterSample && definition.id == score.omittedForegroundId)
                 {
-                    uncovered.Add(target);
+                    omitted = true;
                     continue;
                 }
-                centers[i] = (int)Math.Round(center * AudioRate);
-                int halfWindow = AudioRate * 2 / 5;
-                Vector2? bedSpectrum = score.layeredMatchForegroundToBed
-                    ? MeasureSpectrum(bed, Math.Max(0, centers[i] - halfWindow), Math.Min(bed.Length, centers[i] + halfWindow))
-                    : (Vector2?)null;
-                Clip[] pool = Candidates(supported, valence, bedSpectrum, center, nextCenterBySource,
-                    score.layeredForegroundDensity == LayeredForegroundDensity.ExtraDense);
-                if (pool.Length == 0)
-                {
-                    repeatGaps.Add(target);
-                    continue;
-                }
-                Clip chosen = Choose(pool, valence, bedSpectrum, random);
-                selected[i] = chosen;
-                float repeatInterval = (chosen.IsTexture ? TextureRepeatSeconds : PointRepeatSeconds) *
-                    (1 + .5f * (float)spacing.NextDouble());
-                var definition = chosen.Definition;
-                nextCenterBySource[definition.SourceGroup] = center + repeatInterval;
+                float valence = placement.Valence;
+                bool outside = valence < coverage.minValence || valence > coverage.maxValence;
+                float error = Math.Abs(definition.valence - valence);
                 bool measuredArousal = definition.ActivationKind == ArousalRating;
-                events[i] = new LayeredForegroundEvent { clipId = definition.id,
-                    renderRole = chosen.IsTexture ? TextureRole : PointRole, centerSeconds = center,
-                    sourceDurationSeconds = chosen.Samples.Length / (float)AudioRate, targetValence = valence,
+                var details = new LayeredForegroundEvent { clipId = definition.id, acousticFamily = placement.Family,
+                    displayName = definition.displayName, sourceFile = definition.source, sourceCredit = definition.sourceCredit,
+                    labelZh = definition.labelZh, ratingSourceUrl = definition.ratingSourceUrl, originalSha256 = definition.originalSha256,
+                    renderRole = clip.IsTexture ? TextureRole : PointRole, centerSeconds = center / (float)AudioRate,
+                    startSeconds = start / (float)AudioRate, durationSeconds = clip.Samples.Length / (float)AudioRate,
+                    sourceDurationSeconds = clip.Samples.Length / (float)AudioRate, targetValence = valence,
                     clipValence = definition.valence, clipArousal = measuredArousal ? definition.Activation : 0,
                     clipArousalMeasured = measuredArousal, ratingDataset = definition.RatingDataset,
                     activationKind = definition.ActivationKind, activation = definition.Activation, sourceGroup = definition.SourceGroup,
-                    valenceCoverageGain = ValenceCoverageGain(chosen, valence), repeatIntervalSeconds = repeatInterval,
-                    outsideValenceRange = OutsideRange(valence), bedRmsBeforeMaster = BedRmsNear(bed, centers[i]),
-                    sceneFit = chosen.SceneFit, valenceError = Math.Abs(chosen.Definition.valence - valence),
-                    backgroundFit = BackgroundFit(chosen, bedSpectrum), retrievalCost = RetrievalCost(chosen, valence, bedSpectrum),
-                    eligibleClips = Array.ConvertAll(pool, clip => clip.Definition.id) };
+                    repeatIntervalSeconds = clip.IsTexture ? TextureRepeatSeconds : PointRepeatSeconds,
+                    targetValenceBand = placement.TargetBand, sourceValenceBand = placement.SourceBand,
+                    valenceBandFallbackReason = placement.FallbackReason, outsideValenceRange = outside,
+                    approximateValence = outside || error > ApproximateValenceError || placement.TargetBand != placement.SourceBand,
+                    bedRmsBeforeMaster = BedRmsNear(bed, center), placementTrimDb = score.layeredForegroundLevelDb,
+                    sceneFit = clip.SceneFit, valenceError = error, backgroundFit = BackgroundFit(clip, placement.BedSpectrum),
+                    retrievalCost = RetrievalCost(clip, valence, placement.BedSpectrum), eligibleClips = placement.Eligible };
+                int tail = clip.IsTexture ? 0 : AudioRate * LastReflectionMs / 1000;
+                int audible = Math.Min(destination.Length - start, clip.Samples.Length + tail);
+                if (previousMix.Length < audible) previousMix = new float[audible];
+                Array.Copy(destination, start, previousMix, 0, audible);
+                RenderForeground(bed, destination, start, clip.Samples, clip, details, site.ReflectionGain);
+                details.visualRms = MeasureEvent(destination, previousMix, start, audible);
+                events.Add(details);
+                actualSamples += clip.Samples.Length;
+                if (details.approximateValence) coverage.approximateCount++;
             }
+            if (omitRequested && !omitted)
+                throw new InvalidOperationException("在当前路线中找不到要移除的声段。");
+            // The direct recordings are disjoint. Early reflections and silence inside a clip
+            // do not change its scheduled duration; this is a timeline measure, not detectability.
+            coverage.actualSeconds = actualSamples / (float)AudioRate;
+            coverage.actualFraction = actualSamples / (float)destination.Length;
+            return events.ToArray();
+        }
 
+        private EventOption[] PlanCoverage(float[] bed, AffectRouteScore score, Clip[] sources,
+            float targetSeconds, CancellationToken token)
+        {
+            if (targetSeconds <= 0) return Array.Empty<EventOption>();
+            var clips = sources.Where(clip => clip.Samples.Length <= bed.Length).ToArray();
+            if (clips.Length == 0) return Array.Empty<EventOption>();
+            int target = (int)Math.Round(targetSeconds * AudioRate);
+            int shortest = clips.Min(clip => clip.Samples.Length), longest = clips.Max(clip => clip.Samples.Length);
+            int minCount = Math.Max(1, target / longest);
+            int maxCount = Math.Max(minCount, (int)Math.Ceiling(target / (double)shortest));
+            // Compare several event counts: many short cues and a few long recordings can
+            // cover the same time but match very different parts of a particular A-via-B route.
+            var counts = new SortedSet<int>();
+            int steps = Math.Min(16, maxCount - minCount);
+            for (int i = 0; i <= steps; i++)
+                counts.Add(minCount + (int)Math.Round((maxCount - minCount) * i / (double)Math.Max(1, steps)));
+            counts.Add(Math.Min(maxCount, minCount + 1));
+            counts.Add(Math.Max(minCount, maxCount - 1));
+            var spectra = new Vector2?[score.seconds + 1];
+            if (score.layeredMatchForegroundToBed)
+                for (int sec = 0; sec <= score.seconds; sec++)
+                {
+                    token.ThrowIfCancellationRequested();
+                    int half = AudioRate * 2 / 5;
+                    spectra[sec] = MeasureSpectrum(bed, Math.Max(0, sec * AudioRate - half),
+                        Math.Min(bed.Length, sec * AudioRate + half));
+                }
+            float bestCost = float.PositiveInfinity;
+            EventOption[] best = Array.Empty<EventOption>();
+            // A fixed grid can put both available positions on the same side of a band boundary.
+            // Also evaluate a modest early/late phase shift, keeping the first and last boundaries fixed.
+            var phases = new[] { 0f, .45f, -.45f };
+            var candidates = counts.SelectMany(count => phases.Select(phase =>
+                MakeEventSlots(bed.Length, score, clips, spectra, count, phase))).ToArray();
+            int toleranceSamples = (int)Math.Min(1.5f * AudioRate, Math.Max(.3f * AudioRate, target * .05f));
+            void Search(bool allowReserve, bool allowTextureNeighbors, bool allowPointReuse)
+            {
+                foreach (var slots in candidates)
+                {
+                    token.ThrowIfCancellationRequested();
+                    if (slots.Any(slot => slot.Length == 0)) continue;
+                    FindDurationPlan(slots, clips.Length, score, target, longest, toleranceSamples, allowReserve,
+                        allowTextureNeighbors, allowPointReuse, ref bestCost, ref best, token);
+                }
+            }
+            // Whole takes of discrete events can be instantly recognizable. First find a plan
+            // that uses each point recording once at most and never places identical takes in succession.
+            // Some sites have only a few short one-shots: reuse becomes necessary at longer exposures.
+            bool MeetsBudget() => best.Length > 0 && Math.Abs(best.Sum(e => e.Clip.Samples.Length) - target) <= toleranceSamples;
+            Search(false, false, false);
+            // A grid of short slots can meet the budget by excluding every long in-band
+            // take. Compare mixed-length plans with a reserve even when that grid fits.
+            if (!MeetsBudget() || best.Any(e => e.SourceBand != e.TargetBand)) Search(true, false, false);
+            if (!MeetsBudget()) Search(true, true, false);
+            if (!MeetsBudget())
+            {
+                Search(false, true, true);
+                Search(true, true, true);
+            }
+            return best;
+        }
+
+        private EventOption[][] MakeEventSlots(int samples, AffectRouteScore score, Clip[] clips, Vector2?[] spectra, int count, float phase)
+        {
+            var random = new System.Random(unchecked(score.seed ^ (count * 314159) ^ 0x2E0135AB));
+            var slots = new EventOption[count][];
+            var familyNames = clips.Select(c => AcousticFamily(c.Definition.id, c.Definition.SourceGroup)).Distinct().ToArray();
+            int Boundary(int index) => index == count ? samples : (int)((long)samples * index / count +
+                samples / (double)count * phase * Math.Sin(Math.PI * index / count));
             for (int i = 0; i < count; i++)
             {
-                token.ThrowIfCancellationRequested();
-                Clip clip = selected[i];
-                if (clip == null) continue;
-                float[] samples = clip.Samples;
-                int start = centers[i] - samples.Length / 2;
-                if (clip.IsTexture)
+                int left = Boundary(i), right = Boundary(i + 1);
+                // Keep the full direct sound inside its slot. A natural reflection may decay
+                // across the boundary, just as it does in the mix and in event motion envelopes.
+                float position = count == 1 ? .5f : i == 0 ? .19f : i == count - 1 ? .81f : .5f;
+                position += ((float)random.NextDouble() - .5f) * .34f;
+                int preferred = left + (int)((right - left) * position);
+                if (score.useVia && count > 2 && i == count / 2) preferred = samples / 2;
+                var fitting = clips.Where(clip => clip.Samples.Length <= right - left).ToArray();
+                if (fitting.Length == 0) { slots[i] = Array.Empty<EventOption>(); continue; }
+                // All options in a slot are evaluated at the same physical time, including near band edges.
+                int maxLength = fitting.Max(c => c.Samples.Length);
+                int center = Mathf.Clamp(preferred, left + maxLength / 2, right - (maxLength - maxLength / 2));
+                float seconds = center / (float)AudioRate, valence = score.At(seconds / score.seconds).x;
+                int targetBand = ValenceBand(valence);
+                var pools = fitting.GroupBy(c => ValenceBand(c.Definition.valence)).ToArray();
+                var distances = pools.Select(p => Math.Abs(p.Key - targetBand)).Distinct().OrderBy(d => d).ToArray();
+                var spectrum = spectra[Mathf.RoundToInt(seconds)];
+                bool hasLocalBand = score.layeredForegroundCoverage.siteValenceBandCounts[targetBand] != 0;
+                float closestError = pools.Where(p => Math.Abs(p.Key - targetBand) == distances[0])
+                    .SelectMany(p => p).Min(c => Math.Abs(c.Definition.valence - valence));
+                var options = new List<EventOption>();
+                foreach (var pool in pools)
                 {
-                    // Adjacent textures share a transition instead of disappearing into an empty gap.
-                    int halfWindow = AudioRate * 17 / 10;
-                    int overlapHalf = AudioRate * 34 / 100;
-                    int left = i > 0 && selected[i - 1]?.IsTexture == true
-                        ? (centers[i - 1] + centers[i]) / 2 - overlapHalf : centers[i] - halfWindow;
-                    int right = i + 1 < count && selected[i + 1]?.IsTexture == true
-                        ? (centers[i] + centers[i + 1]) / 2 + overlapHalf : centers[i] + halfWindow;
-                    start = Math.Max(0, left);
-                    int length = Math.Min(destination.Length, right) - start;
-                    int textureSeed = unchecked(score.seed ^ 0x2931C2A7 ^ (i * 7919));
-                    samples = ExtendTexture(samples, length, new System.Random(textureSeed));
+                    int distance = Math.Abs(pool.Key - targetBand);
+                    bool reserve = distance > distances[0];
+                    if (reserve && distance != distances[1]) continue;
+                    var bank = pool.Where(c => distance == 0 || Math.Abs(c.Definition.valence - valence) <=
+                        closestError + (hasLocalBand ? .28f : .13f)).ToArray();
+                    var ids = bank.Select(c => c.Definition.id).ToArray();
+                    foreach (var clip in bank)
+                    {
+                        string family = AcousticFamily(clip.Definition.id, clip.Definition.SourceGroup);
+                        options.Add(new EventOption { Clip = clip, ClipIndex = Array.IndexOf(clips, clip),
+                            Center = center, Valence = valence, BedSpectrum = spectrum, Eligible = ids,
+                            Family = family, FamilyIndex = Array.IndexOf(familyNames, family),
+                            TargetBand = targetBand, SourceBand = pool.Key, Reserve = reserve,
+                            FallbackReason = distance == 0 ? "" : !hasLocalBand ? "empty-local-band" :
+                                reserve ? "coverage-or-variety" : "slot-duration",
+                            Cost = RetrievalCost(clip, valence, spectrum) + 4f * distance +
+                                (reserve ? .38f : 0) + .042f * (float)random.NextDouble() });
+                    }
                 }
-                var details = events[i];
-                details.startSeconds = start / (float)AudioRate;
-                details.durationSeconds = samples.Length / (float)AudioRate;
-                RenderForeground(bed, destination, start, samples, clip, details);
+                slots[i] = options.ToArray();
             }
-            coverage.skipped = uncovered.ToArray();
-            coverage.skippedForRepeatSpacing = repeatGaps.ToArray();
-            return Array.FindAll(events, item => item != null);
+            return slots;
         }
 
-        private Clip[] Candidates(Clip[] supported, float valence, Vector2? bedSpectrum,
-            float center, Dictionary<string, float> nextCenterBySource, bool allowNearbyAfterCooldown)
+        // Dynamic programming over occupied time (50 ms bins). Retain the exact sample
+        // count for reporting and optimization. All options are complete local recordings.
+        private void FindDurationPlan(EventOption[][] slots, int clipCount, AffectRouteScore score, int target, int longest,
+            int toleranceSamples, bool allowReserve, bool allowTextureNeighbors, bool allowPointReuse,
+            ref float bestCost, ref EventOption[] best, CancellationToken token)
         {
-            Clip[] available = Array.FindAll(supported, clip =>
-                !nextCenterBySource.TryGetValue(clip.Definition.SourceGroup, out float nextCenter) || center >= nextCenter);
-            float best = supported.Min(clip => RetrievalCost(clip, valence, bedSpectrum));
-            float limit = best + (foregroundValenceFadeDistance <= 0 && OutsideRange(valence) ? 0 : RetrievalWindow);
-            Clip[] shortlist = Array.FindAll(available, clip => RetrievalCost(clip, valence, bedSpectrum) <= limit + 1e-6f);
-            if (shortlist.Length != 0 || !allowNearbyAfterCooldown) return shortlist;
-
-            // Extra density can use another compatible recording when the closest matches are cooling down.
-            Clip[] nearby = Array.FindAll(available, clip => Math.Abs(clip.Definition.valence - valence) <= DenseFallbackValenceError);
-            if (nearby.Length == 0) return nearby;
-            float nearbyLimit = nearby.Min(clip => RetrievalCost(clip, valence, bedSpectrum)) + RetrievalWindow;
-            return Array.FindAll(nearby, clip => RetrievalCost(clip, valence, bedSpectrum) <= nearbyLimit + 1e-6f);
+            int binSize = AudioRate / 20;
+            int bins = (target + longest + binSize) / binSize + 1;
+            var states = new DurationState[slots.Length + 1, bins];
+            var uses = new int[clipCount];
+            var lastFamilyEnd = new int[clipCount];
+            for (int i = 0; i < slots.Length; i++)
+            {
+                token.ThrowIfCancellationRequested();
+                for (int bin = 0; bin < bins; bin++)
+                {
+                    var prefix = states[i, bin];
+                    if (prefix.Last == null && (i != 0 || bin != 0)) continue;
+                    Array.Clear(uses, 0, uses.Length);
+                    Array.Clear(lastFamilyEnd, 0, lastFamilyEnd.Length);
+                    var history = prefix;
+                    for (int n = i; n > 0; n--)
+                    {
+                        var prior = history.Last;
+                        uses[prior.ClipIndex]++;
+                        if (lastFamilyEnd[prior.FamilyIndex] == 0)
+                            lastFamilyEnd[prior.FamilyIndex] = prior.Center + prior.Clip.Samples.Length / 2;
+                        history = states[n - 1, history.PreviousBin];
+                    }
+                    foreach (var option in slots[i])
+                    {
+                        if (option.Reserve && !allowReserve) continue;
+                        if (!allowPointReuse && !option.Clip.IsTexture && uses[option.ClipIndex] > 0) continue;
+                        if (prefix.Last?.Clip == option.Clip &&
+                            !(option.Clip.IsTexture ? allowTextureNeighbors : allowPointReuse)) continue;
+                        int length = option.Clip.Samples.Length;
+                        int samples = prefix.Samples + length;
+                        int next = (samples + binSize / 2) / binSize;
+                        if (next >= bins) continue;
+                        float cost = option.Cost;
+                        if (prefix.Last != null)
+                        {
+                            // A point recording describes a recognizable incident, even after the local cooldown.
+                            // Retain route-wide memory and penalize exact repeats more than recurring ambience.
+                            cost += Math.Min(uses[option.ClipIndex], 5) * (option.Clip.IsTexture ? .15f : .70f);
+                            if (prefix.Last.Clip == option.Clip) cost += option.Clip.IsTexture ? .75f : 1.6f;
+                            if (lastFamilyEnd[option.FamilyIndex] > 0)
+                            {
+                                float interval = option.Clip.IsTexture ? TextureRepeatSeconds : PointRepeatSeconds;
+                                float gap = (option.Center - length / 2 - lastFamilyEnd[option.FamilyIndex]) / (float)AudioRate;
+                                cost += .28f * Mathf.Clamp01(1 - gap / interval);
+                            }
+                            float change = option.Valence - prefix.Last.Valence;
+                            float heardChange = option.Clip.Definition.valence - prefix.Last.Clip.Definition.valence;
+                            if (Math.Abs(change) > .025f)
+                            {
+                                // A reserve event should continue the local trajectory when two
+                                // neighboring bands can cover the same amount of time.
+                                float reversal = -Mathf.Sign(change) * heardChange;
+                                cost += 2.6f * Mathf.Max(0, reversal - .035f);
+                                if (option.Reserve && reversal > .12f) cost += .45f;
+                            }
+                        }
+                        float total = prefix.Cost + cost * length / AudioRate + .10f;
+                        ref var state = ref states[i + 1, next];
+                        if (state.Last != null && state.Cost <= total) continue;
+                        state = new DurationState { Last = option, Samples = samples, PreviousBin = bin, Cost = total };
+                    }
+                }
+            }
+            for (int bin = 0; bin < bins; bin++)
+            {
+                var end = states[slots.Length, bin];
+                if (end.Last == null) continue;
+                float difference = Math.Abs(end.Samples - target) / (float)AudioRate;
+                // Preserve coverage without rewarding reuse just to save a few tenths of a second.
+                float tolerance = Math.Min(.75f, .025f * target / AudioRate);
+                float objective = end.Cost / (end.Samples / (float)AudioRate) + 1.8f * Math.Max(0, difference - tolerance);
+                if (Math.Abs(end.Samples - target) > toleranceSamples) objective += 100;
+                // Prefer multiple anchors whenever the budget supports them, especially for a turning route.
+                objective += .28f * Math.Max(0, Math.Min(score.useVia ? 3 : 2, score.seconds / 5) - slots.Length);
+                if (objective >= bestCost) continue;
+                bestCost = objective;
+                best = new EventOption[slots.Length];
+                int previous = bin;
+                for (int i = slots.Length; i > 0; i--)
+                {
+                    var state = states[i, previous];
+                    best[i - 1] = state.Last;
+                    previous = state.PreviousBin;
+                }
+            }
         }
 
-        private bool OutsideRange(float valence) => valence < foregroundMin || valence > foregroundMax;
-
-        private float ValenceCoverageGain(Clip clip, float valence)
+        private float[] MeasureEvent(float[] mix, float[] previous, int first, int count)
         {
-            if (foregroundValenceFadeDistance <= 0) return 1;
-            float edgeDistance = Math.Abs(valence - Mathf.Clamp(valence, foregroundMin, foregroundMax));
-            float clipDistance = Math.Abs(valence - clip.Definition.valence) - FullValenceMatch;
-            float gain = 1 - Fade(Math.Max(edgeDistance, clipDistance) / foregroundValenceFadeDistance);
-            return Mathf.InverseLerp(MinimumUsefulCoverageGain, 1, gain);
+            int width = BinSamples;
+            var rms = new float[(count + width - 1) / width];
+            for (int bin = 0; bin < rms.Length; bin++)
+            {
+                int begin = bin * width, end = Math.Min(begin + width, count);
+                double energy = 0;
+                for (int i = begin; i < end; i++)
+                {
+                    double source = mix[first + i] - previous[i];
+                    energy += source * source;
+                }
+                rms[bin] = (float)Math.Sqrt(energy / (end - begin));
+            }
+            return rms;
         }
+
+        private static string AcousticFamily(string id, string fallback) => id switch
+        {
+            "nessti-train" or "aad-038" or "aad-317" => "passing-train",
+            "nessti-frog" or "naturalistic-oa23" or "naturalistic-oa25" or "aad-202" => "pond-frogs",
+            "nessti-bicycle" or "aad-529" => "bicycle",
+            "naturalistic-tr25" or "naturalistic-tr26" or "aad-413" => "motorcycle",
+            "naturalistic-nw1" or "naturalistic-nw2" => "stream",
+            "nessti-ocean" or "aad-147" or "aad-687" or "aad-737" => "shore-water",
+            "nessti-door" or "nessti-doorknob" => "door",
+            "nessti-cricket" => "cricket",
+            "nessti-owl" => "owl",
+            "nessti-coin" => "coin-drop",
+            "aad-577" => "passing-car",
+            _ => fallback
+        };
 
         private static float RetrievalCost(Clip clip, float valence, Vector2? bedSpectrum) =>
             Math.Abs(clip.Definition.valence - valence) + ScenePenalty * (1 - clip.SceneFit) +
             BackgroundPenalty * (1 - BackgroundFit(clip, bedSpectrum)) + (clip.Definition.sharp ? .016f : 0);
-
-        private static Clip Choose(Clip[] pool, float valence, Vector2? bedSpectrum, System.Random random)
-        {
-            if (pool.Length == 1) return pool[0];
-            float best = pool.Min(clip => RetrievalCost(clip, valence, bedSpectrum));
-            var weights = Array.ConvertAll(pool, clip => Math.Exp((best - RetrievalCost(clip, valence, bedSpectrum)) / .024));
-            double draw = random.NextDouble() * weights.Sum();
-            for (int i = 0; i < weights.Length; i++)
-                if ((draw -= weights[i]) < 0) return pool[i];
-            return pool[pool.Length - 1];
-        }
 
         private Vector2 MeasureSpectrum(float[] samples, int first, int end)
         {
@@ -666,36 +946,6 @@ namespace SmaAudioSpace
             return 1 - Mathf.Clamp01((brightContrast + .28f * bassContrast) / 17);
         }
 
-        private float[] ExtendTexture(float[] source, int length, System.Random random)
-        {
-            var texture = new float[length];
-            if (source.Length >= length)
-            {
-                Array.Copy(source, (source.Length - length) / 2, texture, 0, length);
-                return texture;
-            }
-
-            int grain = Math.Min(source.Length, AudioRate * 7 / 10);
-            int overlap = grain / 3;
-            int hop = grain - overlap;
-            for (int start = 0; start < length; start += hop)
-            {
-                int offset = random.Next(source.Length - grain + 1);
-                int count = Math.Min(grain, length - start);
-                for (int i = 0; i < count; i++)
-                {
-                    float sample = source[offset + i];
-                    if (start > 0 && i < overlap)
-                    {
-                        float fade = Fade(i / (float)(overlap - 1));
-                        sample = texture[start + i] * (float)Math.Sqrt(1 - fade) + sample * (float)Math.Sqrt(fade);
-                    }
-                    texture[start + i] = sample;
-                }
-            }
-            return texture;
-        }
-
         private float BedRmsNear(float[] bed, int center)
         {
             int halfWindow = AudioRate * 2 / 5;
@@ -707,7 +957,7 @@ namespace SmaAudioSpace
         }
 
         private void RenderForeground(float[] bed, float[] destination, int start, float[] source, Clip clip,
-            LayeredForegroundEvent details)
+            LayeredForegroundEvent details, float reflectionGain)
         {
             bool sharp = clip.Definition.sharp;
             bool texture = clip.IsTexture;
@@ -738,15 +988,11 @@ namespace SmaAudioSpace
             float relativeLevel = texture ? .9f : sharp ? 1.20f : 1.42f;
             float rmsLimit = sharp ? .028f : LoudForegroundRms;
             float target = Math.Min(details.bedRmsBeforeMaster * relativeLevel, rmsLimit);
-            // Keep the original coverage screen. Closely matching clips that passed it get a usable presentation level.
-            float proximity = 1 - Fade(Mathf.InverseLerp(ClearPresentationMatch, SoftPresentationMatch, details.valenceError));
-            float presentation = Math.Max(details.valenceCoverageGain, CloseMatchPresentationGain * proximity);
-            float gain = presentation * target /
+            float gain = target /
                 Math.Max(1e-5f, Math.Max(dryRms, Math.Max(shortRms / (sharp ? 1.75f : 2f), peak / 5.5f)));
-            float boostDb = presentation >= .65f && details.valenceError <= SoftPresentationMatch
-                ? AudibilityBoost(bed, start, shaped, gain, texture, sharp) : 0;
-            gain *= (float)Math.Pow(10, boostDb / 20);
-            details.presentationCoverageGain = presentation;
+            float boostDb = AudibilityBoost(bed, start, shaped, gain, texture, sharp);
+            // Calibrate the untrimmed sound first so the masking estimate cannot undo the author's fader.
+            gain *= (float)Math.Pow(10, (boostDb + details.placementTrimDb) / 20);
             details.audibilityBoostDb = boostDb;
             details.directRmsBeforeMaster = gain * dryRms;
             details.max100MsRmsBeforeMaster = gain * shortRms;
@@ -757,8 +1003,8 @@ namespace SmaAudioSpace
 
             if (texture) return;
 
-            // Quiet, low-passed early reflections soften the join with the continuous bed.
-            int firstDelay = AudioRate * 23 / 1000, secondDelay = AudioRate * 61 / 1000, thirdDelay = AudioRate * 138 / 1000;
+            // Enclosed halls retain stronger early reflections than open water and woodland.
+            int firstDelay = AudioRate * 23 / 1000, secondDelay = AudioRate * 61 / 1000, thirdDelay = AudioRate * LastReflectionMs / 1000;
             details.reflectionTailSeconds = Math.Max(0, Math.Min(thirdDelay, destination.Length - start - shaped.Length)) /
                 (float)AudioRate;
             low = 0;
@@ -766,9 +1012,9 @@ namespace SmaAudioSpace
             {
                 low += lowStep * (shaped[i] - low);
                 int near = start + i + firstDelay, middle = start + i + secondDelay, far = start + i + thirdDelay;
-                if (near >= 0 && near < destination.Length) destination[near] += low * gain * .048f;
-                if (middle >= 0 && middle < destination.Length) destination[middle] += low * gain * .031f;
-                if (far >= 0 && far < destination.Length) destination[far] += low * gain * .017f;
+                if (near >= 0 && near < destination.Length) destination[near] += low * gain * reflectionGain * .048f;
+                if (middle >= 0 && middle < destination.Length) destination[middle] += low * gain * reflectionGain * .031f;
+                if (far >= 0 && far < destination.Length) destination[far] += low * gain * reflectionGain * .017f;
             }
         }
 

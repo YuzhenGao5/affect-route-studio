@@ -124,7 +124,11 @@ namespace AffectRoute.Editor
                 standalone = GetOrCreateStandaloneXrSettings();
 
             var projectRoot = Path.GetDirectoryName(Application.dataPath);
-            var outputDirectory = Path.Combine(projectRoot, "Builds", folder);
+            var pack = Path.Combine(Application.dataPath, "Resources", "AffectToolkit", "Layered");
+            // Unity bundles every Resources asset, including files from an earlier local import.
+            bool hasResearchAudio = Directory.Exists(pack) && Directory.EnumerateFiles(pack, "marcell-*.bytes").Any();
+            var outputDirectory = hasResearchAudio ? Path.Combine(projectRoot, "Builds", "ResearchLocal", folder)
+                : Path.Combine(projectRoot, "Builds", folder);
             Directory.CreateDirectory(outputDirectory);
             var executable = Path.Combine(outputDirectory, "AffectRoute.exe");
 

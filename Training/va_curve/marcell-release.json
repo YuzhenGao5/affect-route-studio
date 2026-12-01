@@ -1,0 +1,30 @@
+{
+  "audio_study": "https://doi.org/10.1076/jcen.22.6.830.949",
+  "study": "https://doi.org/10.1371/journal.pone.0356295",
+  "release": "https://doi.org/10.5281/zenodo.20541419",
+  "source_terms": "https://web.archive.org/web/20100611065607/http://marcellm.people.cofc.edu/confrontation%20sound%20naming/confront.htm",
+  "license": "Original Marcell recordings are restricted to non-profit scientific and clinical investigations. Credit Marcell et al. (2000). Republication as a separate test or sound-effects collection is prohibited. Import locally for research.",
+  "directory": "Marcell-Lelic-2026",
+  "ratings": {
+    "file": "AnonymizedData.xlsx",
+    "url": "https://zenodo.org/records/20541419/files/AnonymizedData.xlsx?download=1",
+    "sha256": "881353f68ccd58d2c6a26d09406733ef247cbbe297efcb794f138b21d20b9169"
+  },
+  "archives": [
+    {
+      "file": "1-40.zip",
+      "url": "https://web.archive.org/web/20100611075351id_/http://marcellm.people.cofc.edu/sounds%20for%20web%20page/1-40.zip",
+      "sha256": "e0ddeb749091ae23434ecafebc1fac5855aef351dc17c5a67ffe6f1df09d502e"
+    },
+    {
+      "file": "41-80.zip",
+      "url": "https://web.archive.org/web/20100611080539id_/http://marcellm.people.cofc.edu/sounds%20for%20web%20page/41-80.zip",
+      "sha256": "510daab166274ea10a5f0592e200cb6f3fa605bda9125bcb9996d41203ef8192"
+    },
+    {
+      "file": "81-120.zip",
+      "url": "https://web.archive.org/web/20100611080747id_/http://marcellm.people.cofc.edu/sounds%20for%20web%20page/81-120.zip",
+      "sha256": "9c558b93b9b0ef097dd45622d6398986d7ce30f3de7c77ff44c0082b29092d6d"
+    }
+  ]
+}

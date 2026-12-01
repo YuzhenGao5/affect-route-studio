@@ -9,7 +9,7 @@
 从 PowerShell 运行 `.\Open-EigenScapeStudio.ps1` 可一次启动本机模型服务和桌面播放器。默认打开海岸的 20 秒路线，用 `-Scene forest`、`-Scene street` 或 `-Scene station` 可直接进入其他场景，`-VR` 启动 PC VR 版。[启动脚本](Open-EigenScapeStudio.ps1)
 
 1. 在这台电脑上，从本目录运行 `Start-EzAudio.ps1`。模型服务使用 `D:/AffectToolkitData/ez-route` 中的 Python、上游源码和约 6.87 GB 预训练权重。预训练资源保存在 D 盘，发布包中包含微调适配器。服务就绪时，`http://127.0.0.1:8766/v1/status` 返回 `"ready":true`。
-2. 打开桌面播放器，或用 Unity 6000.2.9f1 打开工程。选择 **EzAudio 预训练** 或 **EigenScape 微调**，再选场景。海岸和林地带场景动画，街道与车站使用天空预览。
+2. 打开桌面播放器，或用 Unity 6000.2.9f1 打开工程。选择 **EzAudio 预训练** 或 **EigenScape 微调**，再选场景。海岸、林地、街道和车站均可进入对应的沉浸场景。
 3. 选 VA 起点、终点和时长。可加入途经点，再用同一种子生成。播放和导出的两条轨道使用同一时钟，导出目录内有 `soundscape.wav`、`haptic.wav` 和 `route.json`。
 
 命令行可直接指定场景、生成器、起终点、时长、种子和导出目录。例如在 Unity 项目目录运行：

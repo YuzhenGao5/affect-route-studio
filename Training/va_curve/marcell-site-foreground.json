@@ -1,0 +1,738 @@
+[
+  {
+    "clip_id": "marcell-mosquito",
+    "marcell_id": "MOSQUITO.WAV",
+    "original_label": "Mosquito",
+    "category": "insect",
+    "render_role": "texture",
+    "scenes": {
+      "coast": 1,
+      "forest": 1
+    },
+    "sites": [
+      "coast-inlet",
+      "forest-canopy",
+      "forest-bank"
+    ],
+    "label_zh": "贴近的蚊鸣",
+    "source_group": "mosquito",
+    "sharp": false,
+    "wav_sha256": "40964ba23a849e85cde6aa81075ee3a0db6cf2230a5f8228339e8a5474cef259"
+  },
+  {
+    "clip_id": "marcell-crow",
+    "marcell_id": "Crow.wav",
+    "original_label": "Crow",
+    "category": "bird",
+    "render_role": "point",
+    "scenes": {
+      "coast": 1,
+      "forest": 1
+    },
+    "sites": [
+      "coast-inlet",
+      "forest-canopy",
+      "forest-bank"
+    ],
+    "label_zh": "乌鸦叫声",
+    "source_group": "crow",
+    "sharp": false,
+    "wav_sha256": "09da998abd92b7ad2b3e2c7c19529645036608d4bf96c3e444f74733fb1defc6"
+  },
+  {
+    "clip_id": "marcell-woodpckr",
+    "marcell_id": "Woodpckr.wav",
+    "original_label": "Woodpecker",
+    "category": "bird",
+    "render_role": "point",
+    "scenes": {
+      "forest": 1
+    },
+    "sites": [
+      "forest-canopy",
+      "forest-bank"
+    ],
+    "label_zh": "啄木鸟声",
+    "source_group": "woodpecker",
+    "sharp": false,
+    "wav_sha256": "357d487421cfc870f2894ac37558bb7792738909d40b45db96a4e16a0fde1cfd"
+  },
+  {
+    "clip_id": "marcell-boathorn",
+    "marcell_id": "Boathorn.wav",
+    "original_label": "Boat horn",
+    "category": "boat",
+    "render_role": "point",
+    "scenes": {
+      "coast": 1
+    },
+    "sites": [
+      "coast-inlet"
+    ],
+    "label_zh": "内湾船笛",
+    "source_group": "vessel-horn",
+    "sharp": true,
+    "wav_sha256": "8676a1bb39b2fc9664a886e9ea02058258c5d977af385f3c16d47bf4c20052ef"
+  },
+  {
+    "clip_id": "marcell-seal",
+    "marcell_id": "Seal.wav",
+    "original_label": "Seal",
+    "category": "animal",
+    "render_role": "point",
+    "scenes": {
+      "coast": 1
+    },
+    "sites": [
+      "coast-surf"
+    ],
+    "label_zh": "岸边海豹叫声",
+    "source_group": "seal",
+    "sharp": false,
+    "wav_sha256": "0717887dd4754c10eec7fc2ea58ea3cb420cd5be7552173d750e327476a1e000"
+  },
+  {
+    "clip_id": "marcell-thunder",
+    "marcell_id": "THUNDER.WAV",
+    "original_label": "Thunder",
+    "category": "weather",
+    "render_role": "point",
+    "scenes": {
+      "coast": 1,
+      "forest": 1
+    },
+    "sites": [
+      "coast-inlet",
+      "coast-surf",
+      "forest-canopy",
+      "forest-bank"
+    ],
+    "label_zh": "一阵雷声",
+    "source_group": "distant-thunder",
+    "sharp": false,
+    "wav_sha256": "9cf48e9e999cc72e6a7be46533f2b8cca58cb842406534fd65cfea0acf9e188c"
+  },
+  {
+    "clip_id": "marcell-wind",
+    "marcell_id": "WIND.WAV",
+    "original_label": "Wind",
+    "category": "weather",
+    "render_role": "texture",
+    "scenes": {
+      "coast": 1,
+      "forest": 1
+    },
+    "sites": [
+      "coast-inlet",
+      "coast-surf",
+      "forest-canopy",
+      "forest-bank"
+    ],
+    "label_zh": "一阵风",
+    "source_group": "wind",
+    "sharp": false,
+    "wav_sha256": "e811d0009c0906b1dd63c4a5c9cf692c40cd8e3a975eb1d6426398874e0af5e6"
+  },
+  {
+    "clip_id": "marcell-rain",
+    "marcell_id": "RAIN.WAV",
+    "original_label": "Rain",
+    "category": "weather",
+    "render_role": "texture",
+    "scenes": {
+      "coast": 1,
+      "forest": 1
+    },
+    "sites": [
+      "coast-inlet",
+      "coast-surf",
+      "forest-canopy",
+      "forest-bank"
+    ],
+    "label_zh": "一阵雨",
+    "source_group": "rain",
+    "sharp": false,
+    "wav_sha256": "007a0d57a888a48aa6918844749ba26c75e6f3c5796b1369bfbb8b017f6df163"
+  },
+  {
+    "clip_id": "marcell-ocean",
+    "marcell_id": "Ocean.wav",
+    "original_label": "Ocean",
+    "category": "water",
+    "render_role": "texture",
+    "scenes": {
+      "coast": 1
+    },
+    "sites": [
+      "coast-inlet",
+      "coast-surf"
+    ],
+    "label_zh": "海面浪涌",
+    "source_group": "shore-water",
+    "sharp": false,
+    "wav_sha256": "da7dba045ad87938045480d3879c8b49fba28073371d5b099474b223899bead0"
+  },
+  {
+    "clip_id": "marcell-birds",
+    "marcell_id": "Birds.wav",
+    "original_label": "Birds chirping",
+    "category": "bird",
+    "render_role": "point",
+    "scenes": {
+      "coast": 1,
+      "forest": 1
+    },
+    "sites": [
+      "coast-inlet",
+      "forest-canopy",
+      "forest-bank"
+    ],
+    "label_zh": "鸟儿啁啾",
+    "source_group": "birdsong",
+    "sharp": false,
+    "wav_sha256": "cb9a92b57c1b9612265fb35f7d7971e68dcd52c5e4fc310c75960c7b3eb420eb"
+  },
+  {
+    "clip_id": "marcell-owl",
+    "marcell_id": "OWL.WAV",
+    "original_label": "Owl",
+    "category": "bird",
+    "render_role": "point",
+    "scenes": {
+      "forest": 1
+    },
+    "sites": [
+      "forest-canopy",
+      "forest-bank"
+    ],
+    "label_zh": "猫头鹰鸣叫",
+    "source_group": "owl",
+    "sharp": false,
+    "wav_sha256": "9c84b378ff36585664807ec71c2c809446e57da75c08d4707dd4dc42c73f7a89"
+  },
+  {
+    "clip_id": "marcell-crickets",
+    "marcell_id": "Crickets.wav",
+    "original_label": "Crickets",
+    "category": "insect",
+    "render_role": "texture",
+    "scenes": {
+      "coast": 1,
+      "forest": 1
+    },
+    "sites": [
+      "coast-inlet",
+      "forest-canopy",
+      "forest-bank"
+    ],
+    "label_zh": "蟋蟀鸣声",
+    "source_group": "cricket",
+    "sharp": false,
+    "wav_sha256": "550bd59351677d304a93a969a3e77009826295e5205f5b96b0a9d799ac38971d"
+  },
+  {
+    "clip_id": "marcell-duck",
+    "marcell_id": "DUCK.WAV",
+    "original_label": "Duck",
+    "category": "bird",
+    "render_role": "point",
+    "scenes": {
+      "coast": 1,
+      "forest": 1
+    },
+    "sites": [
+      "coast-inlet",
+      "forest-bank"
+    ],
+    "label_zh": "水鸭叫声",
+    "source_group": "duck",
+    "sharp": false,
+    "wav_sha256": "a5045b403776bc1d5bc8388547cdd2eec7ee38a1a3cc4c772a9a15e1c1f97474"
+  },
+  {
+    "clip_id": "marcell-frog",
+    "marcell_id": "Frog.wav",
+    "original_label": "Frog",
+    "category": "animal",
+    "render_role": "point",
+    "scenes": {
+      "forest": 1
+    },
+    "sites": [
+      "forest-bank"
+    ],
+    "label_zh": "溪边蛙声",
+    "source_group": "pond-frogs",
+    "sharp": false,
+    "wav_sha256": "f3e53fb82362710be8ac21d723f91acbbb05a17b153ab16b335f43953a357d1f"
+  },
+  {
+    "clip_id": "marcell-river",
+    "marcell_id": "River.wav",
+    "original_label": "River",
+    "category": "water",
+    "render_role": "texture",
+    "scenes": {
+      "forest": 1
+    },
+    "sites": [
+      "forest-bank"
+    ],
+    "label_zh": "溪流声",
+    "source_group": "stream",
+    "sharp": false,
+    "wav_sha256": "e40e4dbe47b6bd69f58ccdfbbc43fad75f4ca91f41f1f7eb98e69ec7754e052b"
+  },
+  {
+    "clip_id": "marcell-carhorn",
+    "marcell_id": "CARHORN.WAV",
+    "original_label": "Car horn",
+    "category": "traffic",
+    "render_role": "point",
+    "scenes": {
+      "street": 1
+    },
+    "sites": [
+      "street-traffic"
+    ],
+    "label_zh": "汽车鸣笛",
+    "source_group": "traffic-horn",
+    "sharp": true,
+    "wav_sha256": "b6e1a3fd2b7e668af976fbc47ed857ab4972bb14bf9db238e8cc25e3e746dd9d"
+  },
+  {
+    "clip_id": "marcell-polsiren",
+    "marcell_id": "Polsiren.wav",
+    "original_label": "Police siren",
+    "category": "traffic",
+    "render_role": "point",
+    "scenes": {
+      "street": 1
+    },
+    "sites": [
+      "street-traffic"
+    ],
+    "label_zh": "街上警笛",
+    "source_group": "police-siren",
+    "sharp": true,
+    "wav_sha256": "0dfbc9ee74acb9f8955788aa4f74c09b60fe29d80bf5ba7b17ae1e9d07648c0c"
+  },
+  {
+    "clip_id": "marcell-jackhamm",
+    "marcell_id": "JACKHAMM.WAV",
+    "original_label": "Jackhammer",
+    "category": "tool",
+    "render_role": "point",
+    "scenes": {
+      "street": 1
+    },
+    "sites": [
+      "street-traffic"
+    ],
+    "label_zh": "道路施工电镐声",
+    "source_group": "jackhammer",
+    "sharp": true,
+    "wav_sha256": "9a72c6d0bae71b67a48ff9bbb6dfeff28203f27e0fa98395371514e32289c75d"
+  },
+  {
+    "clip_id": "marcell-drill",
+    "marcell_id": "Drill.wav",
+    "original_label": "Drill",
+    "category": "tool",
+    "render_role": "point",
+    "scenes": {
+      "street": 1
+    },
+    "sites": [
+      "street-traffic"
+    ],
+    "label_zh": "临街工地钻孔声",
+    "source_group": "power-drill",
+    "sharp": false,
+    "wav_sha256": "7a5cf64c01a100a66706cb5da12cb92d61753ac13d7d2a09e2c3da9c27a1e9f0"
+  },
+  {
+    "clip_id": "marcell-hammerng",
+    "marcell_id": "Hammerng.wav",
+    "original_label": "Hammering",
+    "category": "tool",
+    "render_role": "point",
+    "scenes": {
+      "street": 1
+    },
+    "sites": [
+      "street-traffic"
+    ],
+    "label_zh": "施工敲击声",
+    "source_group": "hammering",
+    "sharp": false,
+    "wav_sha256": "a1cd10cdbba8fd284ac10df70bcc807e45e05b60bf02d9179daf696541ed4aa9"
+  },
+  {
+    "clip_id": "marcell-truck",
+    "marcell_id": "TRUCK.WAV",
+    "original_label": "Truck",
+    "category": "traffic",
+    "render_role": "point",
+    "scenes": {
+      "street": 1
+    },
+    "sites": [
+      "street-traffic"
+    ],
+    "label_zh": "卡车经过",
+    "source_group": "passing-truck",
+    "sharp": false,
+    "wav_sha256": "4883889496789ab07cfb98b3b6447237ce4547a08ffaf318789460df6ea66113"
+  },
+  {
+    "clip_id": "marcell-motorcyc",
+    "marcell_id": "Motorcyc.wav",
+    "original_label": "Motorcycle",
+    "category": "traffic",
+    "render_role": "point",
+    "scenes": {
+      "street": 1
+    },
+    "sites": [
+      "street-traffic"
+    ],
+    "label_zh": "摩托车经过",
+    "source_group": "motorcycle",
+    "sharp": false,
+    "wav_sha256": "0deba9d701a8e9d582b69355f2709f4e49b89f5fa7bd1d687c0ae32d4546833d"
+  },
+  {
+    "clip_id": "marcell-glassbrk",
+    "marcell_id": "Glassbrk.wav",
+    "original_label": "Glass breaking",
+    "category": "object",
+    "render_role": "point",
+    "scenes": {
+      "street": 1
+    },
+    "sites": [
+      "street-frontage"
+    ],
+    "label_zh": "玻璃碎裂",
+    "source_group": "breaking-glass",
+    "sharp": true,
+    "wav_sha256": "7cf628cd8d7b40d117cb92d81f3bf4c46353913e22faeb9462dee8bb6553915d"
+  },
+  {
+    "clip_id": "marcell-bikebell",
+    "marcell_id": "BIKEBELL.WAV",
+    "original_label": "Bicycle bell",
+    "category": "traffic",
+    "render_role": "point",
+    "scenes": {
+      "street": 1
+    },
+    "sites": [
+      "street-traffic",
+      "street-frontage"
+    ],
+    "label_zh": "自行车铃响",
+    "source_group": "bicycle-bell",
+    "sharp": false,
+    "wav_sha256": "c517b1038a955048da1ff81e8637e5b4e095bcb5ece213717e56df3603d60156"
+  },
+  {
+    "clip_id": "marcell-blownose",
+    "marcell_id": "BLOWNOSE.WAV",
+    "original_label": "Blowing nose",
+    "category": "human",
+    "render_role": "point",
+    "scenes": {
+      "station": 1
+    },
+    "sites": [
+      "station-hall",
+      "station-platform"
+    ],
+    "label_zh": "擤鼻声",
+    "source_group": "blowing-nose",
+    "sharp": false,
+    "wav_sha256": "95be5a99c78653aec6eaa64f99d7360351e9cb2cf3f11ae16298e921cbba72fd"
+  },
+  {
+    "clip_id": "marcell-chicough",
+    "marcell_id": "Chicough.wav",
+    "original_label": "Child coughing",
+    "category": "human",
+    "render_role": "point",
+    "scenes": {
+      "street": 1,
+      "station": 1
+    },
+    "sites": [
+      "street-frontage",
+      "station-hall",
+      "station-platform"
+    ],
+    "label_zh": "小孩咳嗽",
+    "source_group": "cough",
+    "sharp": false,
+    "wav_sha256": "4fa66a90d2dea249e4810fca2c36b72c6f38836d3d68093489a6315a805f75d9"
+  },
+  {
+    "clip_id": "marcell-clearthr",
+    "marcell_id": "Clearthr.wav",
+    "original_label": "Clearing throat",
+    "category": "human",
+    "render_role": "point",
+    "scenes": {
+      "street": 1,
+      "station": 1
+    },
+    "sites": [
+      "street-frontage",
+      "station-hall",
+      "station-platform"
+    ],
+    "label_zh": "有人清嗓子",
+    "source_group": "throat-clearing",
+    "sharp": false,
+    "wav_sha256": "0b9ad40d8ad5f0c3535762328f7fe8e2a3264db6dde919b50ac6c3452196accf"
+  },
+  {
+    "clip_id": "marcell-babycry",
+    "marcell_id": "BABYCRY.WAV",
+    "original_label": "Baby crying",
+    "category": "human",
+    "render_role": "point",
+    "scenes": {
+      "street": 1,
+      "station": 1
+    },
+    "sites": [
+      "street-frontage",
+      "station-hall",
+      "station-platform"
+    ],
+    "label_zh": "婴儿啼哭",
+    "source_group": "baby",
+    "sharp": false,
+    "wav_sha256": "5b91455959372eeb9159a94a451591e48f4e1955579419808a01538867cdb380"
+  },
+  {
+    "clip_id": "marcell-sneeze",
+    "marcell_id": "SNEEZE.WAV",
+    "original_label": "Sneeze",
+    "category": "human",
+    "render_role": "point",
+    "scenes": {
+      "street": 1,
+      "station": 1
+    },
+    "sites": [
+      "street-frontage",
+      "station-hall",
+      "station-platform"
+    ],
+    "label_zh": "旁人打喷嚏",
+    "source_group": "sneeze",
+    "sharp": false,
+    "wav_sha256": "9cf4bf226a4782f4707a812908e9d01a628baf8d513fb753fd9ee7f08a29d60f"
+  },
+  {
+    "clip_id": "marcell-coindrop",
+    "marcell_id": "Coindrop.wav",
+    "original_label": "Coin dropping",
+    "category": "object",
+    "render_role": "point",
+    "scenes": {
+      "street": 1,
+      "station": 1
+    },
+    "sites": [
+      "street-frontage",
+      "station-hall"
+    ],
+    "label_zh": "硬币掉落",
+    "source_group": "coin-drop",
+    "sharp": false,
+    "wav_sha256": "63611b2a4c3810af3ab11aa3f6f677e85ecf592e3e2e5d8a2b4b55e4852a3f6a"
+  },
+  {
+    "clip_id": "marcell-cashreg",
+    "marcell_id": "Cashreg.wav",
+    "original_label": "Cash register",
+    "category": "object",
+    "render_role": "point",
+    "scenes": {
+      "street": 1
+    },
+    "sites": [
+      "street-frontage"
+    ],
+    "label_zh": "店铺收银声",
+    "source_group": "cash-register",
+    "sharp": false,
+    "wav_sha256": "00b34b027d2e6d1ba32a7bb488c247f712bd52fd851fdbd61a1f66a71db3c2d0"
+  },
+  {
+    "clip_id": "marcell-doorclos",
+    "marcell_id": "Doorclos.wav",
+    "original_label": "Door closing",
+    "category": "object",
+    "render_role": "point",
+    "scenes": {
+      "street": 1,
+      "station": 1
+    },
+    "sites": [
+      "street-frontage",
+      "station-hall"
+    ],
+    "label_zh": "门关上",
+    "source_group": "door",
+    "sharp": false,
+    "wav_sha256": "4ca15dd3a597fb827e75b9b87f4b5970e47c68a0ab54249214c078ad0b4376ae"
+  },
+  {
+    "clip_id": "marcell-laughing",
+    "marcell_id": "Laughing.wav",
+    "original_label": "Laughing",
+    "category": "human",
+    "render_role": "point",
+    "scenes": {
+      "street": 1,
+      "station": 1
+    },
+    "sites": [
+      "street-frontage",
+      "station-hall",
+      "station-platform"
+    ],
+    "label_zh": "有人发笑",
+    "source_group": "laughter",
+    "sharp": false,
+    "wav_sha256": "4179d67371080482fd4b86fbc238055e88233768757c7b0e2cc34794378b7d3f"
+  },
+  {
+    "clip_id": "marcell-whistlng",
+    "marcell_id": "WHISTLNG.WAV",
+    "original_label": "Whistling (lips)",
+    "category": "human",
+    "render_role": "point",
+    "scenes": {
+      "street": 1,
+      "station": 1
+    },
+    "sites": [
+      "street-frontage",
+      "station-hall",
+      "station-platform"
+    ],
+    "label_zh": "有人吹口哨",
+    "source_group": "human-whistle",
+    "sharp": false,
+    "wav_sha256": "50a4c95195c38e9a405615287b5ba593af0117a92044f3459e09321adee00c6e"
+  },
+  {
+    "clip_id": "marcell-train",
+    "marcell_id": "TRAIN.WAV",
+    "original_label": "Train",
+    "category": "rail",
+    "render_role": "point",
+    "scenes": {
+      "station": 1
+    },
+    "sites": [
+      "station-platform"
+    ],
+    "label_zh": "列车行驶声",
+    "source_group": "passing-train",
+    "sharp": false,
+    "wav_sha256": "8e42c4fcc2b338b5a896f6d79588da72e85dc1d11a9228ecb988038496f275f2"
+  },
+  {
+    "clip_id": "marcell-zipper",
+    "marcell_id": "ZIPPER.WAV",
+    "original_label": "Zipper",
+    "category": "object",
+    "render_role": "point",
+    "scenes": {
+      "station": 1
+    },
+    "sites": [
+      "station-hall",
+      "station-platform"
+    ],
+    "label_zh": "行李拉链声",
+    "source_group": "zipper",
+    "sharp": false,
+    "wav_sha256": "981e980989803c8dae614515c80fc99eaa99a228be940634f4283fb0fd03d38c"
+  },
+  {
+    "clip_id": "marcell-crumpapr",
+    "marcell_id": "Crumpapr.wav",
+    "original_label": "Crumpling paper",
+    "category": "object",
+    "render_role": "point",
+    "scenes": {
+      "station": 1
+    },
+    "sites": [
+      "station-hall"
+    ],
+    "label_zh": "揉纸声",
+    "source_group": "paper-crumple",
+    "sharp": false,
+    "wav_sha256": "12ae4d9f29aaa995f024f3d25952d753b52f3bcfeb4f65032e16e849c01cdffe"
+  },
+  {
+    "clip_id": "marcell-turnpage",
+    "marcell_id": "Turnpage.wav",
+    "original_label": "Turning pages",
+    "category": "object",
+    "render_role": "point",
+    "scenes": {
+      "station": 1
+    },
+    "sites": [
+      "station-hall"
+    ],
+    "label_zh": "翻书声",
+    "source_group": "page-turn",
+    "sharp": false,
+    "wav_sha256": "ca2037ad098ac19127169c6921422be8e3581ea2001fd9802d283363a3411c37"
+  },
+  {
+    "clip_id": "marcell-burp",
+    "marcell_id": "BURP.WAV",
+    "original_label": "Burp",
+    "category": "human",
+    "render_role": "point",
+    "scenes": {
+      "street": 1,
+      "station": 1
+    },
+    "sites": [
+      "street-frontage",
+      "station-hall"
+    ],
+    "label_zh": "旁人打嗝",
+    "source_group": "belch",
+    "sharp": false,
+    "wav_sha256": "280cfb9b90805618dafcee515caa52043e15f6918e6c00feafc9a1edc0ef1ecf"
+  },
+  {
+    "clip_id": "marcell-wndchime",
+    "marcell_id": "Wndchime.wav",
+    "original_label": "Wind chimes",
+    "category": "object",
+    "render_role": "point",
+    "scenes": {
+      "street": 1
+    },
+    "sites": [
+      "street-frontage"
+    ],
+    "label_zh": "店外风铃",
+    "source_group": "wind-chime",
+    "sharp": false,
+    "wav_sha256": "89ba3d847b23e43d3f1b6bae63bc9c1963e8416680639a19e4e75736812211c9"
+  }
+]

@@ -77,8 +77,8 @@ namespace SmaAudioSpace
                     {
                         Array.Find(catalog.themes, t => t.id == "coast"),
                         Array.Find(catalog.themes, t => t.id == "forest"),
-                        new Definition { id = "street", displayName = "街道 · 天空预览", environment = "sky" },
-                        new Definition { id = "station", displayName = "车站 · 天空预览", environment = "sky" }
+                        new Definition { id = "street", displayName = "街区人行道", environment = "street" },
+                        new Definition { id = "station", displayName = "铁路站台", environment = "station" }
                     };
                 default: throw new ArgumentException("Unknown sound generator: " + variant);
             }

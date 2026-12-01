@@ -15,10 +15,12 @@ from scipy import signal
 from scipy.io import wavfile
 
 if __package__:
+    from .nessti_envelopes import NESSTI_SHA256, WAV_STEMS, read_labels
     from .arousal_mapping import TOLERANCE, fit_strength_curve, score_references, strength_at
     from .plan_foreground_valence import parse_number, read_rows
     from .prepare_naturalistic_foreground import CATEGORIES, canonical_id, read_metadata, read_ratings
 else:
+    from nessti_envelopes import NESSTI_SHA256, WAV_STEMS, read_labels
     from arousal_mapping import TOLERANCE, fit_strength_curve, score_references, strength_at
     from plan_foreground_valence import parse_number, read_rows
     from prepare_naturalistic_foreground import CATEGORIES, canonical_id, read_metadata, read_ratings
@@ -30,6 +32,8 @@ DEFAULT_OUTPUT = PROJECT_ROOT / "Assets/Resources/AffectToolkit/Layered"
 RESOURCE_PREFIX = "AffectToolkit/Layered/"
 RATE = 24_000
 THEME_IDS = {"coast", "forest", "street", "station"}
+SITE_IDS = {"coast-inlet", "coast-surf", "forest-canopy", "forest-bank",
+            "street-traffic", "street-frontage", "station-hall", "station-platform"}
 SHARP_FOREGROUND = {"nessti-parrot", "nessti-budgie", "nessti-grasshopper", "nessti-cicada"}
 RENDER_ROLES = {"point", "texture"}
 MIN_SCENE_FIT = .55
@@ -75,7 +79,11 @@ def arousal_fields(payload):
 
 
 def load_mono(path, start=0.0, duration=None):
-    rate, values = wavfile.read(path)
+    if isinstance(path, Path) and path.suffix.lower() == ".flac":
+        import soundfile
+        values, rate = soundfile.read(path, dtype="float64")
+    else:
+        rate, values = wavfile.read(path)
     left = round(start * rate)
     right = len(values) if duration is None else left + round(duration * rate)
     if left < 0 or right > len(values) or right <= left:
@@ -148,6 +156,8 @@ def load_scenes(spec, root, assets):
         bed_manifest = read_json(input_path(root, spec["eigenscape_manifest"]))
         bed_records = {row["file"]: row for row in bed_manifest["records"]}
     themes = []
+    bank_dir = PROJECT_ROOT / "Training/ezaudio/grounded_bank"
+    bank = None
     for definition in definitions:
         theme_id = definition["id"]
         bed_source = definition.get("bed_source")
@@ -156,6 +166,32 @@ def load_scenes(spec, root, assets):
             start, duration = bed["start_seconds"], bed["duration_seconds"]
             if duration < 20:
                 raise ValueError(f"Provide at least 20 seconds of background audio for {theme_id}.")
+            if "eigenscape_clip" in bed or "bundled_file" in bed:
+                if "eigenscape_clip" in bed:
+                    if bank is None:
+                        bank = read_json(bank_dir / "manifest.json")
+                    clip_id = bed["eigenscape_clip"]
+                    if clip_id not in bank["roles"][theme_id]["bed"]:
+                        raise ValueError(f"Unknown {theme_id} EigenScape bed: {clip_id}")
+                    source = bank["sources"][clip_id]
+                    path = input_path(bank_dir, source["file"])
+                    checksum = source["flac_sha256"]
+                    metadata = dict(displayName=source["location"], sourceUrl=bank["source"],
+                                    sourceCredit=bank["authors"], license=bank["license"],
+                                    source=source["archive_member"], startSeconds=source["start_seconds"] + start)
+                else:
+                    path = input_path(PROJECT_ROOT, bed["bundled_file"])
+                    checksum = bed["file_sha256"]
+                    clip_id = path.stem
+                    metadata = dict(displayName=bed["name"], sourceUrl=bed["source_url"],
+                                    sourceCredit=bed["attribution"], license=bed["license"],
+                                    source=bed["bundled_file"], startSeconds=bed["recording_start_seconds"] + start)
+                if sha256(path.read_bytes()).hexdigest() != checksum:
+                    raise ValueError(f"Field recording differs from its manifest: {path}.")
+                clip = pack_clip(assets, clip_id, load_mono(path, start, duration), bed=True)
+                clip.update(metadata, durationSeconds=duration, sourceCategory=bed["source_category"])
+                beds.append(clip)
+                continue
             if bed.get("generator") == "soft-forest-wind-v1":
                 if theme_id != "forest" or not bed_source or start != 0 or type(bed["seed"]) is not int:
                     raise ValueError("The soft wind generator requires a forest bed, a zero start and a fixed integer seed.")
@@ -182,6 +218,12 @@ def load_scenes(spec, root, assets):
             clip = pack_clip(assets, path.stem, audio, bed=True)
             clip.update(metadata, source=bed["path"], startSeconds=start, durationSeconds=duration)
             beds.append(clip)
+        if any("site_id" in bed for bed in definition["beds"]):
+            for source, clip in zip(definition["beds"], beds, strict=True):
+                site = source.get("site_id", "")
+                if not site.startswith(theme_id + "-"):
+                    raise ValueError(f"Missing or invalid listening site for {clip['id']}: {site}")
+                clip["siteId"] = site
         minimum_beds = 1 if bed_source else 2
         if len(beds) < minimum_beds or len({clip["id"] for clip in beds}) != len(beds):
             raise ValueError(f"Provide at least {minimum_beds} unique beds for {theme_id}.")
@@ -235,11 +277,12 @@ def naturalistic_sources(spec, root, definitions):
                 raise ValueError(f"Naturalistic WAV does not match its pinned hash: {member}.")
             valence, startlingness = ratings[key]
             description, credit = metadata[key]
-            if startlingness > 5:
+            if startlingness > 5 and "sites" not in entry:
                 raise ValueError(f"{clip_id} exceeds the 5/10 startlingness screen.")
             sources[clip_id] = (load_mono(BytesIO(data)), {
                 "displayName": description, "source": f"{release['archive']}#{member}",
                 "sourceCredit": credit, "category": CATEGORIES[key[:2]], "ratingDataset": "Naturalistic Sound Dataset",
+                "ratingSourceUrl": release["study"], "rawValence": valence, "rawActivation": startlingness, "ratingScale": "0..10",
                 "valence": (valence - 5) / 5, "activationKind": "startlingness", "activation": (startlingness - 5) / 5,
             })
     provenance = {key: release[key] for key in ("release", "study", "license", "archive_sha256", "ratings_sha256")}
@@ -274,8 +317,8 @@ def aad_sources(spec, root, definitions):
         row = ratings[number]
         valence = parse_number(row["Average Valence"], f"{clip_id} valence")
         arousal = parse_number(row["Average Arousal"], f"{clip_id} arousal")
-        if not (0 <= valence <= 1 and 0 <= arousal <= .5):
-            raise ValueError(f"{clip_id} is outside the measured low-arousal AAD pool.")
+        if not (0 <= valence <= 1 and 0 <= arousal <= (1 if "sites" in entry else .5)):
+            raise ValueError(f"{clip_id} has an invalid valence or arousal for this pool.")
         relative = Path(release["audio_root"]) / entry["aad_file"]
         data = input_path(root, relative).read_bytes()
         if sha256(data).hexdigest() != entry["wav_sha256"]:
@@ -286,6 +329,7 @@ def aad_sources(spec, root, definitions):
         sources[clip_id] = (samples, {
             "displayName": row["Descriptor"], "source": relative.as_posix(), "ratingDataset": "AAD",
             "sourceCredit": "BBC Sound Effects, standardized by the AAD authors",
+            "ratingSourceUrl": release["release"], "rawValence": valence, "rawActivation": arousal, "ratingScale": "0..1",
             "category": entry["category"], "valence": 2 * valence - 1,
             "arousal": 2 * arousal - 1, "activationKind": "arousal", "activation": 2 * arousal - 1,
         })
@@ -299,11 +343,27 @@ def load_foreground(spec, root, assets):
     by_id = {row["clip_id"]: row for row in ratings}
     if len(by_id) != len(ratings):
         raise ValueError("The NESSTI ratings contain duplicate clip IDs.")
+    nessti_labels = {}
+    if "nessti_archive" in spec:
+        archive_path = input_path(root, spec["nessti_archive"])
+        if sha256(archive_path.read_bytes()).hexdigest() != NESSTI_SHA256:
+            raise ValueError("Unexpected NESSTI release.")
+        with ZipFile(archive_path) as archive:
+            for name, va in read_labels(archive.read("NESSTI/NESSTI_data_norms.xlsx")).items():
+                nessti_labels["nessti-" + WAV_STEMS.get(name, name)] = va
 
     definitions = foreground_definitions(spec)
     supplements, naturalistic = naturalistic_sources(spec, root, definitions)
     aad_clips, aad = aad_sources(spec, root, definitions)
     supplements.update(aad_clips)
+    marcell = None
+    if any("marcell_id" in entry for entry in definitions):
+        if __package__:
+            from .marcell_foreground import marcell_sources
+        else:
+            from marcell_foreground import marcell_sources
+        marcell_clips, marcell = marcell_sources(spec, root, definitions)
+        supplements.update(marcell_clips)
     foreground = {}
     counts = dict.fromkeys(THEME_IDS, 0)
     for definition in definitions:
@@ -328,7 +388,9 @@ def load_foreground(spec, root, assets):
             row = by_id[clip_id]
             valence = parse_number(row["valence"], f"{clip_id} valence", normalized=True)
             arousal = parse_number(row["activation"], f"{clip_id} arousal", normalized=True)
-            if row["activation_kind"] != "arousal" or arousal > 0:
+            if nessti_labels and not np.allclose(nessti_labels[clip_id], (valence, arousal), rtol=0, atol=1e-7):
+                raise ValueError(f"{clip_id} ratings differ from the official NESSTI Study 1 workbook.")
+            if row["activation_kind"] != "arousal" or (arousal > 0 and "sites" not in definition):
                 raise ValueError(f"{clip_id} is outside the measured low-arousal foreground pool.")
             filename = PureWindowsPath(row["audio_path"]).name
             relative = Path(spec["nessti_audio_root"]) / filename
@@ -339,7 +401,9 @@ def load_foreground(spec, root, assets):
             metadata = {"displayName": path.stem, "source": relative.as_posix(), "category": row["category"],
                         "arousal": arousal, "valence": valence}
             if spec["schema_version"] >= 3:
-                metadata.update(ratingDataset="NESSTI", activationKind="arousal", activation=arousal)
+                metadata.update(ratingDataset="NESSTI", activationKind="arousal", activation=arousal,
+                                ratingSourceUrl=spec["nessti_study"], rawValence=round(5-4*valence, 5),
+                                rawActivation=round(5-4*arousal, 5), ratingScale="1..9 (lower = pleasant/activated)")
         sharp = definition.get("sharp", clip_id in SHARP_FOREGROUND)
         clip = pack_clip(assets, clip_id, samples, soften=.30 if sharp else .52)
         clip.update(metadata, sharp=sharp)
@@ -347,17 +411,33 @@ def load_foreground(spec, root, assets):
             clip.update(renderRole=role, sceneMatches=matches)
         if "source_group" in definition:
             clip["sourceGroup"] = definition["source_group"]
+        if "sites" in definition:
+            clip.update(siteIds=definition["sites"], labelZh=definition["label_zh"])
+        if "wav_sha256" in definition:
+            clip["originalSha256"] = definition["wav_sha256"]
         foreground[clip_id] = clip
 
     for scene, count in sorted(counts.items()):
         if count < 2:
             raise ValueError(f"Provide at least two different foreground clips for {scene}.")
-    provenance = {name: origin for name, origin in (("naturalistic", naturalistic), ("aad", aad)) if origin is not None}
+    provenance = {name: origin for name, origin in (("naturalistic", naturalistic), ("aad", aad), ("marcell", marcell))
+                  if origin is not None}
     return foreground, provenance
 
 
-def build_pack(data_root, spec_path, map_path, output):
+def build_pack(data_root, spec_path, map_path, output, with_marcell=False):
     spec = read_json(spec_path)
+    manifests = list(spec.get("foreground_manifests", []))
+    if with_marcell:
+        manifests.append("marcell-site-foreground.json")
+    for manifest in manifests:
+        for entry in read_json(input_path(spec_path.resolve().parent, manifest)):
+            sites = entry["sites"]
+            if (not isinstance(sites, list) or not sites or len(set(sites)) != len(sites) or set(sites) - SITE_IDS
+                    or {site.split("-")[0] for site in sites} != set(entry["scenes"])
+                    or not entry["label_zh"].strip() or not entry["source_group"].strip() or not entry["wav_sha256"]):
+                raise ValueError(f"Invalid site, recording identity or label for {entry['clip_id']}.")
+            spec["foreground"].append(entry)
     version = spec["schema_version"]
     if type(version) is not int or version not in (1, 2, 3):
         raise ValueError("Unsupported layered source spec schema version.")
@@ -400,11 +480,12 @@ def main():
     parser.add_argument("--spec", type=Path, default=SCRIPT_DIR / "unity-scene-sources.json")
     parser.add_argument("--map", type=Path, help="Existing Emo-Soundscapes map.json")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument("--with-marcell", action="store_true", help="Include locally acquired Marcell research recordings.")
     args = parser.parse_args()
     root = args.data_root.resolve()
     map_path = args.map or root / "Emo-Soundscapes-VA-Map-1127" / "map.json"
     try:
-        catalog = build_pack(root, args.spec, map_path, args.output.resolve())
+        catalog = build_pack(root, args.spec, map_path, args.output.resolve(), args.with_marcell)
     except (BadZipFile, KeyError, OSError, TypeError, ValueError) as error:
         parser.error(str(error))
     foreground = catalog.get("foreground")

@@ -1,6 +1,8 @@
 {
   "schema_version": 3,
+  "foreground_manifests": ["natural-site-foreground.json", "aad-site-foreground.json"],
   "nessti_manifest": "Foreground-Valence-1127/datasets/nessti/manifest.csv",
+  "nessti_archive": "nessti/NESSTI.zip",
   "nessti_audio_root": "Foreground-Valence-1127/datasets/nessti/audio",
   "nessti_release": "https://data.imaging.org.au/Nessti/",
   "nessti_study": "https://doi.org/10.1371/journal.pone.0073382",
@@ -38,7 +40,22 @@
           "license": "CC0 1.0",
           "wav_sha256": "afa7777497c7c8a93a7bd0437efd6a53f409357a0cb594750fc1714986b873b4",
           "start_seconds": 5.75,
-          "duration_seconds": 80
+          "duration_seconds": 80,
+          "site_id": "coast-inlet"
+        },
+        {
+          "eigenscape_clip": "Beach-02",
+          "site_id": "coast-surf",
+          "source_category": "open beach surf",
+          "start_seconds": 0,
+          "duration_seconds": 30
+        },
+        {
+          "eigenscape_clip": "Beach-03",
+          "site_id": "coast-surf",
+          "source_category": "open beach surf",
+          "start_seconds": 0,
+          "duration_seconds": 30
         }
       ]
     },
@@ -58,7 +75,45 @@
           "license": "CC0 1.0",
           "wav_sha256": "356f9647df3add97d65c1801883377c54d62ec1818a3156f60e47df624c68276",
           "start_seconds": 0,
-          "duration_seconds": 32
+          "duration_seconds": 32,
+          "site_id": "forest-canopy"
+        },
+        {
+          "eigenscape_clip": "Woodland-03",
+          "site_id": "forest-canopy",
+          "source_category": "woodland air and distant wildlife",
+          "start_seconds": 0,
+          "duration_seconds": 30
+        },
+        {
+          "bundled_file": "Training/va_curve/site_recordings/ForestStream-333987.flac",
+          "name": "Winding woodland stream, Mauves-sur-Loire",
+          "site_id": "forest-bank",
+          "source_category": "woodland stream and distant birds",
+          "source_url": "https://freesound.org/people/gluckose/sounds/333987/",
+          "download_url": "https://cdn.freesound.org/previews/333/333987_3562143-hq.mp3",
+          "attribution": "gluckose",
+          "license": "CC0 1.0",
+          "download_sha256": "498e683ba24dfef0babca9b5ee82fa7a650b4f442cb11e9d684b211229ab2cf7",
+          "file_sha256": "d70b7c85d25db64762974f0b54f8b1ec01fd9a5cc1f2b894949007e7fe06d863",
+          "recording_start_seconds": 24,
+          "start_seconds": 0,
+          "duration_seconds": 62
+        },
+        {
+          "bundled_file": "Training/va_curve/site_recordings/ForestStream-806471.flac",
+          "name": "Small spring woodland stream",
+          "site_id": "forest-bank",
+          "source_category": "woodland stream, birds and breeze",
+          "source_url": "https://freesound.org/people/rosshutton/sounds/806471/",
+          "download_url": "https://cdn.freesound.org/previews/806/806471_14713830-hq.mp3",
+          "attribution": "rosshutton",
+          "license": "CC0 1.0",
+          "download_sha256": "0a647134cc6aa2befbfcf5b6c5f5f5bf05a231e7984b745d44592736ce7170e0",
+          "file_sha256": "80196705ed844e9abef5a57f88c838d282f2f6a6dc0be6354f68bc64a7369a5e",
+          "recording_start_seconds": 16,
+          "start_seconds": 0,
+          "duration_seconds": 62
         }
       ]
     },
@@ -77,7 +132,45 @@
           "license": "CC0 1.0",
           "wav_sha256": "9cb7a0ad306865b9ef5f0defc9197108a995fd5ebb897690dcf92eb0253b8cba",
           "start_seconds": 9,
-          "duration_seconds": 55
+          "duration_seconds": 55,
+          "site_id": "street-traffic"
+        },
+        {
+          "eigenscape_clip": "BusyStreet-03",
+          "site_id": "street-traffic",
+          "source_category": "urban roadway traffic",
+          "start_seconds": 0,
+          "duration_seconds": 30
+        },
+        {
+          "bundled_file": "Training/va_curve/site_recordings/PedestrianStreet-689548.flac",
+          "name": "Pedestrian zone, Vevey",
+          "site_id": "street-frontage",
+          "source_category": "pedestrian street ambience and distant light traffic",
+          "source_url": "https://freesound.org/people/xkeril/sounds/689548/",
+          "download_url": "https://cdn.freesound.org/previews/689/689548_13504080-hq.mp3",
+          "attribution": "xkeril",
+          "license": "CC0 1.0",
+          "download_sha256": "2217309d8cd18f6cf9b7f69badfb02d3dd759acb39ca40c9b7af92cb065a1197",
+          "file_sha256": "569f1ba184933c43cd09e0fef6eff3ed5bcbe14ddb33d90e97693a48f249991a",
+          "recording_start_seconds": 27,
+          "start_seconds": 0,
+          "duration_seconds": 64
+        },
+        {
+          "bundled_file": "Training/va_curve/site_recordings/PedestrianStreet-849952.flac",
+          "name": "Pedestrian shopfronts",
+          "site_id": "street-frontage",
+          "source_category": "distant voices and foot traffic",
+          "source_url": "https://freesound.org/people/kayaker25/sounds/849952/",
+          "download_url": "https://cdn.freesound.org/previews/849/849952_18576651-hq.mp3",
+          "attribution": "kayaker25",
+          "license": "CC0 1.0",
+          "download_sha256": "e32e5e1a9a064163c9ae6e6def005b019289f06e98b9a88dff8fa072439f1755",
+          "file_sha256": "534a0710e16bdb5678a02633cebd32472c11306aeeabb3952869799f230572d3",
+          "recording_start_seconds": 32,
+          "start_seconds": 0,
+          "duration_seconds": 64
         }
       ]
     },
@@ -96,7 +189,22 @@
           "license": "CC0 1.0",
           "wav_sha256": "508dc8541098a7139a1aeea4e89c7c559f36811c8ebcacc007ab21592002907a",
           "start_seconds": 0,
-          "duration_seconds": 55
+          "duration_seconds": 55,
+          "site_id": "station-hall"
+        },
+        {
+          "eigenscape_clip": "TrainStation-01",
+          "site_id": "station-platform",
+          "source_category": "railway station ambience",
+          "start_seconds": 0,
+          "duration_seconds": 30
+        },
+        {
+          "eigenscape_clip": "TrainStation-05",
+          "site_id": "station-platform",
+          "source_category": "railway station ambience",
+          "start_seconds": 0,
+          "duration_seconds": 30
         }
       ]
     }

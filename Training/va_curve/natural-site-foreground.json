@@ -1,0 +1,597 @@
+[
+  {
+    "clip_id": "nessti-mosquitos",
+    "render_role": "texture",
+    "scenes": {
+      "coast": 1.0,
+      "forest": 1.0
+    },
+    "sites": [
+      "coast-inlet",
+      "forest-canopy",
+      "forest-bank"
+    ],
+    "label_zh": "近处蚊鸣",
+    "source_group": "mosquito",
+    "sharp": false,
+    "wav_sha256": "cbca0c5b8a00831e2d0fb30c14b39b29489e1c5dbd120dee0671e12f74960056"
+  },
+  {
+    "clip_id": "nessti-bee",
+    "render_role": "point",
+    "scenes": {
+      "forest": 1.0
+    },
+    "sites": [
+      "forest-canopy",
+      "forest-bank"
+    ],
+    "label_zh": "蜜蜂振翅",
+    "source_group": "bee",
+    "sharp": false,
+    "wav_sha256": "acc084454ef4e2824889798ad911fa833aef2154818389a2c7cb00d591ae0d20"
+  },
+  {
+    "clip_id": "nessti-fly",
+    "render_role": "point",
+    "scenes": {
+      "coast": 1.0,
+      "forest": 1.0
+    },
+    "sites": [
+      "coast-inlet",
+      "forest-canopy",
+      "forest-bank"
+    ],
+    "label_zh": "飞蝇嗡鸣",
+    "source_group": "fly",
+    "sharp": false,
+    "wav_sha256": "7183da5896347d71763465fbdbb60c412adf5fb8f98eaf5bf1af9457db40adab"
+  },
+  {
+    "clip_id": "nessti-wind",
+    "render_role": "texture",
+    "scenes": {
+      "coast": 1.0,
+      "forest": 1.0
+    },
+    "sites": [
+      "coast-inlet",
+      "coast-surf",
+      "forest-canopy",
+      "forest-bank"
+    ],
+    "label_zh": "一阵风声",
+    "source_group": "wind",
+    "sharp": false,
+    "wav_sha256": "981e09280b68647b27bb8dbc49c98737b2d07facaf1231f5694395b722af29b6"
+  },
+  {
+    "clip_id": "nessti-seal",
+    "render_role": "point",
+    "scenes": {
+      "coast": 1.0
+    },
+    "sites": [
+      "coast-surf"
+    ],
+    "label_zh": "海豹叫声",
+    "source_group": "seal",
+    "sharp": false,
+    "wav_sha256": "54ab00fcff242ca4fc2027c5125a91c6ec43d7e3acd64268b6556b5a6b7b8c83"
+  },
+  {
+    "clip_id": "nessti-rockfall",
+    "render_role": "point",
+    "scenes": {
+      "coast": 1.0
+    },
+    "sites": [
+      "coast-surf"
+    ],
+    "label_zh": "碎石滚落",
+    "source_group": "rockfall",
+    "sharp": true,
+    "wav_sha256": "a085668f1ed7130c1c752da53b38cb4c0aee6b8f1fb8488a4f829e6526b9800f"
+  },
+  {
+    "clip_id": "nessti-duck",
+    "render_role": "point",
+    "scenes": {
+      "forest": 1.0,
+      "coast": 1.0
+    },
+    "sites": [
+      "forest-bank",
+      "coast-inlet"
+    ],
+    "label_zh": "水鸭叫声",
+    "source_group": "duck",
+    "sharp": false,
+    "wav_sha256": "b0305d431e53b3f3f9f665df066031480e3ef1da6fad9fc15fe30321626e6fe9"
+  },
+  {
+    "clip_id": "nessti-goose",
+    "render_role": "point",
+    "scenes": {
+      "forest": 1.0,
+      "coast": 1.0
+    },
+    "sites": [
+      "forest-bank",
+      "coast-inlet"
+    ],
+    "label_zh": "雁叫声",
+    "source_group": "goose",
+    "sharp": false,
+    "wav_sha256": "e0a3de52bf1b1b0b99ead9c5e2157a9e38ccb3d2b78a5d25662d23c8f9568839"
+  },
+  {
+    "clip_id": "nessti-crow",
+    "render_role": "point",
+    "scenes": {
+      "forest": 1.0
+    },
+    "sites": [
+      "forest-canopy",
+      "forest-bank"
+    ],
+    "label_zh": "乌鸦啼叫",
+    "source_group": "crow",
+    "sharp": false,
+    "wav_sha256": "160bff0f8c7b8d82058642632e94c9d879f26ce678b071f145b91d2e2972af4d"
+  },
+  {
+    "clip_id": "nessti-cicada",
+    "render_role": "texture",
+    "scenes": {
+      "forest": 1.0
+    },
+    "sites": [
+      "forest-canopy",
+      "forest-bank"
+    ],
+    "label_zh": "蝉鸣",
+    "source_group": "cicada",
+    "sharp": false,
+    "wav_sha256": "66e979f08a190599c3bb462406e6042cb6cb2d25be4f08ec6b66acf3b5fc6edb"
+  },
+  {
+    "clip_id": "nessti-grasshopper",
+    "render_role": "point",
+    "scenes": {
+      "forest": 1.0
+    },
+    "sites": [
+      "forest-canopy",
+      "forest-bank"
+    ],
+    "label_zh": "草蜢鸣声",
+    "source_group": "grasshopper",
+    "sharp": false,
+    "wav_sha256": "277cd4e3f1f879a30107bea1ae9c47ef892a885a9550f5b5e426c81468117cd9"
+  },
+  {
+    "clip_id": "nessti-river",
+    "render_role": "texture",
+    "scenes": {
+      "forest": 1.0
+    },
+    "sites": [
+      "forest-bank"
+    ],
+    "label_zh": "溪流声",
+    "source_group": "stream",
+    "sharp": false,
+    "wav_sha256": "1d4db15a0703f23a5a0cb8f9418fabdbc0aa572eb5a368e7cd40c5fdbe09fb60"
+  },
+  {
+    "clip_id": "nessti-rain",
+    "render_role": "texture",
+    "scenes": {
+      "coast": 1.0,
+      "forest": 1.0
+    },
+    "sites": [
+      "coast-inlet",
+      "coast-surf",
+      "forest-canopy",
+      "forest-bank"
+    ],
+    "label_zh": "阵雨",
+    "source_group": "rain",
+    "sharp": false,
+    "wav_sha256": "05e7f2f2d3ab342f957eb3774116e41b0556a454c8dd4883799d465430427233"
+  },
+  {
+    "clip_id": "nessti-firetruck",
+    "render_role": "point",
+    "scenes": {
+      "street": 1.0
+    },
+    "sites": [
+      "street-traffic",
+      "street-frontage"
+    ],
+    "label_zh": "经过的消防车",
+    "source_group": "fire-engine",
+    "sharp": true,
+    "wav_sha256": "7b744157a8dce0bca7d7c9f82352182b34d84124642cc82443c64172c453360d"
+  },
+  {
+    "clip_id": "nessti-firealarm",
+    "render_role": "point",
+    "scenes": {
+      "street": 1.0,
+      "station": 1.0
+    },
+    "sites": [
+      "street-frontage",
+      "station-hall"
+    ],
+    "label_zh": "建筑火警铃",
+    "source_group": "building-alarm",
+    "sharp": true,
+    "wav_sha256": "8f099f76d10dffe3b73d4c9f0aa9271bb7a2c8bdc88274ed7adbad68df7b0ccd"
+  },
+  {
+    "clip_id": "nessti-car",
+    "render_role": "point",
+    "scenes": {
+      "street": 1.0
+    },
+    "sites": [
+      "street-traffic",
+      "street-frontage"
+    ],
+    "label_zh": "汽车声",
+    "source_group": "passing-car",
+    "sharp": false,
+    "wav_sha256": "4cafb4086fed66d98c29b08b0d88b12ed021bd2e79c47640f6cd4654215c7c87"
+  },
+  {
+    "clip_id": "nessti-baby",
+    "render_role": "point",
+    "scenes": {
+      "street": 1.0,
+      "station": 1.0
+    },
+    "sites": [
+      "street-frontage",
+      "station-hall",
+      "station-platform"
+    ],
+    "label_zh": "婴儿声",
+    "source_group": "baby",
+    "sharp": false,
+    "wav_sha256": "649f3576f00142b89f3ff8afd2d2b58e4105fca198689de9324e2edcdaf76289"
+  },
+  {
+    "clip_id": "nessti-laugh",
+    "render_role": "point",
+    "scenes": {
+      "street": 1.0,
+      "station": 1.0
+    },
+    "sites": [
+      "street-traffic",
+      "street-frontage",
+      "station-hall",
+      "station-platform"
+    ],
+    "label_zh": "一阵笑声",
+    "source_group": "laughter",
+    "sharp": false,
+    "wav_sha256": "20f087a5994a5f65e2255f5515c58fe7bf6967cb61a010373c5c87c99448d40c"
+  },
+  {
+    "clip_id": "nessti-whistlehuman",
+    "render_role": "point",
+    "scenes": {
+      "street": 1.0,
+      "station": 1.0
+    },
+    "sites": [
+      "street-frontage",
+      "station-hall",
+      "station-platform"
+    ],
+    "label_zh": "行人口哨",
+    "source_group": "human-whistle",
+    "sharp": false,
+    "wav_sha256": "58133f13a737d3246800eafd7bf17d4974ca5e004495ecb025256ac3c9ad53a1"
+  },
+  {
+    "clip_id": "nessti-windchimes",
+    "render_role": "point",
+    "scenes": {
+      "street": 1.0
+    },
+    "sites": [
+      "street-frontage"
+    ],
+    "label_zh": "门前风铃",
+    "source_group": "wind-chime",
+    "sharp": false,
+    "wav_sha256": "5f86870ec500c135f0ee735b9afdff3d1d4b45a486b063a817f0def1e7c1be1a"
+  },
+  {
+    "clip_id": "naturalistic-nw13",
+    "render_role": "point",
+    "scenes": {
+      "coast": 1.0,
+      "forest": 1.0
+    },
+    "sites": [
+      "coast-inlet",
+      "coast-surf",
+      "forest-canopy",
+      "forest-bank"
+    ],
+    "label_zh": "远处雷声",
+    "source_group": "distant-thunder",
+    "sharp": false,
+    "naturalistic_member": "Sounds/Natural_Water_Weather/NW13.wav",
+    "wav_sha256": "506a716f715824edbee5bbdb8868a48acdd15d478484fe0f2ab793e746e45ada"
+  },
+  {
+    "clip_id": "naturalistic-nw15",
+    "render_role": "texture",
+    "scenes": {
+      "coast": 1.0,
+      "forest": 1.0
+    },
+    "sites": [
+      "coast-inlet",
+      "coast-surf",
+      "forest-canopy",
+      "forest-bank"
+    ],
+    "label_zh": "远处雷雨声",
+    "source_group": "distant-thunder",
+    "sharp": false,
+    "naturalistic_member": "Sounds/Natural_Water_Weather/NW15.wav",
+    "wav_sha256": "675c1192cb94b904859fd82ecf38beb5eda537f6f7a303c805f9ca9a6b74e662"
+  },
+  {
+    "clip_id": "naturalistic-nw16",
+    "render_role": "texture",
+    "scenes": {
+      "coast": 1.0
+    },
+    "sites": [
+      "coast-inlet",
+      "coast-surf"
+    ],
+    "label_zh": "水声拍岸",
+    "source_group": "shore-water",
+    "sharp": false,
+    "naturalistic_member": "Sounds/Natural_Water_Weather/NW16.wav",
+    "wav_sha256": "7c38e83497cc68897ab329dcc71d99e93fbaae1d6515324586a74c1a972475cb"
+  },
+  {
+    "clip_id": "naturalistic-nw18",
+    "render_role": "texture",
+    "scenes": {
+      "coast": 1.0
+    },
+    "sites": [
+      "coast-inlet",
+      "coast-surf"
+    ],
+    "label_zh": "平缓的海浪",
+    "source_group": "shore-water",
+    "sharp": false,
+    "naturalistic_member": "Sounds/Natural_Water_Weather/NW18.wav",
+    "wav_sha256": "f47b7929f2d7b1b063ed1f4c945329ad6572d90d339629a61b717b9ceea2cadf"
+  },
+  {
+    "clip_id": "naturalistic-tr20",
+    "render_role": "texture",
+    "scenes": {
+      "station": 1.0
+    },
+    "sites": [
+      "station-platform"
+    ],
+    "label_zh": "列车沿轨行驶",
+    "source_group": "passing-train",
+    "sharp": false,
+    "naturalistic_member": "Sounds/Transportation/TR20.wav",
+    "wav_sha256": "4e0c9e6c3b3850822fe484c6007b7983f1303fcec3973e662edd825c5bd802a3"
+  },
+  {
+    "clip_id": "naturalistic-tr27",
+    "render_role": "point",
+    "scenes": {
+      "street": 1.0
+    },
+    "sites": [
+      "street-traffic"
+    ],
+    "label_zh": "摩托疾驶经过",
+    "source_group": "motorcycle",
+    "sharp": false,
+    "naturalistic_member": "Sounds/Transportation/TR27.wav",
+    "wav_sha256": "d22c9f2c5bcdb7ea015b867f97b135e6d3290609529230799a68e3b9b4db3171"
+  },
+  {
+    "clip_id": "naturalistic-tr28",
+    "render_role": "point",
+    "scenes": {
+      "street": 1.0
+    },
+    "sites": [
+      "street-traffic"
+    ],
+    "label_zh": "街头摩托尖啸",
+    "source_group": "motorcycle",
+    "sharp": true,
+    "naturalistic_member": "Sounds/Transportation/TR28.wav",
+    "wav_sha256": "16c76add671fd4c50c2ccd59c94303c944172fda1d42b1d45c1c9a86b3eb6466"
+  },
+  {
+    "clip_id": "naturalistic-tr30",
+    "render_role": "point",
+    "scenes": {
+      "street": 1.0
+    },
+    "sites": [
+      "street-traffic",
+      "street-frontage"
+    ],
+    "label_zh": "汽车经过的胎噪",
+    "source_group": "passing-car",
+    "sharp": false,
+    "naturalistic_member": "Sounds/Transportation/TR30.wav",
+    "wav_sha256": "818064310d4a88fb3c7373dc1caf5e22c041f527e00ccee096aabd9880aa8754"
+  },
+  {
+    "clip_id": "naturalistic-tr36",
+    "render_role": "point",
+    "scenes": {
+      "street": 1.0
+    },
+    "sites": [
+      "street-traffic"
+    ],
+    "label_zh": "街上出租车",
+    "source_group": "passing-car",
+    "sharp": false,
+    "naturalistic_member": "Sounds/Transportation/TR36.wav",
+    "wav_sha256": "1c37320222bee9cd32335c9f91842054aa9997c4dde3909674f44254b46a7a36"
+  },
+  {
+    "clip_id": "naturalistic-so26",
+    "render_role": "point",
+    "scenes": {
+      "street": 1.0
+    },
+    "sites": [
+      "street-frontage"
+    ],
+    "label_zh": "人行道上的滑板",
+    "source_group": "skateboard",
+    "sharp": false,
+    "naturalistic_member": "Sounds/Sport/SO26.wav",
+    "wav_sha256": "2c0b1887d231d917ee6d1edfdfa257367bcd6623422f4c7326e3422a6835febf"
+  },
+  {
+    "clip_id": "naturalistic-cg17",
+    "render_role": "point",
+    "scenes": {
+      "street": 1.0
+    },
+    "sites": [
+      "street-frontage"
+    ],
+    "label_zh": "玻璃碎裂",
+    "source_group": "breaking-glass",
+    "sharp": true,
+    "naturalistic_member": "Sounds/Household_Sounds/CG17.wav",
+    "wav_sha256": "94225cbc866698cbe96d3fed64a392d3c963ff73ccdff115d0f8300f89ba2d23"
+  },
+  {
+    "clip_id": "naturalistic-bo1",
+    "render_role": "point",
+    "scenes": {
+      "street": 1.0,
+      "station": 1.0
+    },
+    "sites": [
+      "street-frontage",
+      "station-hall",
+      "station-platform"
+    ],
+    "label_zh": "一声咳嗽",
+    "source_group": "cough",
+    "sharp": false,
+    "naturalistic_member": "Sounds/Bodily_Sounds/BO01.wav",
+    "wav_sha256": "af3062b2493f768c5dfd8ba275b7e1fa255d7ba89b8271d148bf75d8120cd103"
+  },
+  {
+    "clip_id": "naturalistic-bo5",
+    "render_role": "point",
+    "scenes": {
+      "street": 1.0,
+      "station": 1.0
+    },
+    "sites": [
+      "street-frontage",
+      "station-hall",
+      "station-platform"
+    ],
+    "label_zh": "人群中打喷嚏",
+    "source_group": "sneeze",
+    "sharp": false,
+    "naturalistic_member": "Sounds/Bodily_Sounds/BO05.wav",
+    "wav_sha256": "1e9e57b75afaaa160e755daf8eaf9cad0bd89e825ed1f29e9d9d9596cb12a7cc"
+  },
+  {
+    "clip_id": "naturalistic-bo15",
+    "render_role": "point",
+    "scenes": {
+      "station": 1.0
+    },
+    "sites": [
+      "station-hall",
+      "station-platform"
+    ],
+    "label_zh": "擤鼻声",
+    "source_group": "blowing-nose",
+    "sharp": false,
+    "naturalistic_member": "Sounds/Bodily_Sounds/BO15.wav",
+    "wav_sha256": "65cd4ec53b4e4712d88be71f413fed53f3ac4c440d83bad872b727714586a486"
+  },
+  {
+    "clip_id": "naturalistic-bo27",
+    "render_role": "point",
+    "scenes": {
+      "station": 1.0
+    },
+    "sites": [
+      "station-hall",
+      "station-platform"
+    ],
+    "label_zh": "吸鼻声",
+    "source_group": "sniff",
+    "sharp": false,
+    "naturalistic_member": "Sounds/Bodily_Sounds/BO27.wav",
+    "wav_sha256": "655d384a56a6517113840959466f2fc574f46b9d50e7c7293149dc2e905dd13e"
+  },
+  {
+    "clip_id": "naturalistic-cg48",
+    "render_role": "point",
+    "scenes": {
+      "street": 1.0,
+      "station": 1.0
+    },
+    "sites": [
+      "street-frontage",
+      "station-hall"
+    ],
+    "label_zh": "硬币落下",
+    "source_group": "coin-drop",
+    "sharp": true,
+    "naturalistic_member": "Sounds/Household_Sounds/CG48.wav",
+    "wav_sha256": "a1afc480fd10a2d5ab7b2a480ea0e15f955a65700990f6f242e46771642ee662"
+  },
+  {
+    "clip_id": "naturalistic-sp20",
+    "render_role": "point",
+    "scenes": {
+      "street": 1.0,
+      "station": 1.0
+    },
+    "sites": [
+      "street-frontage",
+      "station-hall",
+      "station-platform"
+    ],
+    "label_zh": "女孩轻笑",
+    "source_group": "laughter",
+    "sharp": false,
+    "naturalistic_member": "Sounds/Speech_Expression_People/SP20.wav",
+    "wav_sha256": "2bf3d3811a64d8b173639cb3ff6e9e25b25083d6d361933b18f34c41ed4c2c62"
+  }
+]

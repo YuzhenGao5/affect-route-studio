@@ -45,16 +45,23 @@ namespace SmaAudioSpace
         public string hapticEnvelope;
         public string referenceDataset;
         public int referenceBankVersion;
-        public string layeredBed, layeredBedSourceCategory, layeredBedSourceUrl, layeredBedEnvelope;
+        public string layeredBed, layeredBedName, layeredBedSourceCategory, layeredBedSourceUrl, layeredBedEnvelope;
+        public string layeredSiteId, layeredSiteName;
+        public bool layeredSiteBoundBeds;
+        public string layeredBedSourceCredit;
         public float layeredBedHighShelfHz;
         public float[] layeredBedHighShelfDb;
         public float layeredBedOffsetSeconds, layeredBedMixTrimDb, layeredOutputGain;
         public int layeredControlRate;
         public float[] layeredTargetBedRms;
         public LayeredForegroundEvent[] layeredForeground;
+        public string omittedForegroundId;
+        public int omittedForegroundCenterSample;
         public LayeredForegroundCoverage layeredForegroundCoverage;
         public bool layeredMatchForegroundToBed = true;
         public LayeredForegroundDensity layeredForegroundDensity = LayeredForegroundDensity.Standard;
+        public float layeredForegroundLevelDb;
+        public const float MinForegroundLevelDb = -12f, MaxForegroundLevelDb = 6f;
         public LayeredMixDiagnostics layeredMix;
         public Vector2 start, via, end;
         public bool useVia;
@@ -248,18 +255,19 @@ namespace SmaAudioSpace
 
         public static AffectRouteTracks CreateTracks(Vector2 start, Vector2 end, int seconds, bool useVia, Vector2 via, int seed,
             RouteSoundTheme theme = null, bool layeredMatchForegroundToBed = true,
-            LayeredForegroundDensity layeredForegroundDensity = LayeredForegroundDensity.Standard) =>
+            LayeredForegroundDensity layeredForegroundDensity = LayeredForegroundDensity.Standard, float layeredForegroundLevelDb = 0f) =>
             CreateTracks(start, end, seconds, useVia, via, seed, theme, layeredMatchForegroundToBed, layeredForegroundDensity,
-                theme?.IsLayered == true ? LayeredRouteAudio.InstalledAudioRate : AudioRate);
+                layeredForegroundLevelDb, theme?.IsLayered == true ? LayeredRouteAudio.InstalledAudioRate : AudioRate);
 
         public AffectRouteTracks CreateThemeTracks(Vector2 start, Vector2 end, int seconds, bool useVia, Vector2 via, int seed,
             bool layeredMatchForegroundToBed = true,
-            LayeredForegroundDensity layeredForegroundDensity = LayeredForegroundDensity.Standard) =>
+            LayeredForegroundDensity layeredForegroundDensity = LayeredForegroundDensity.Standard, float layeredForegroundLevelDb = 0f) =>
             CreateTracks(start, end, seconds, useVia, via, seed, soundTheme, layeredMatchForegroundToBed, layeredForegroundDensity,
-                layered?.AudioRate ?? AudioRate);
+                layeredForegroundLevelDb, layered?.AudioRate ?? AudioRate);
 
         private static AffectRouteTracks CreateTracks(Vector2 start, Vector2 end, int seconds, bool useVia, Vector2 via, int seed,
-            RouteSoundTheme theme, bool layeredMatchForegroundToBed, LayeredForegroundDensity layeredForegroundDensity, int audioRate)
+            RouteSoundTheme theme, bool layeredMatchForegroundToBed, LayeredForegroundDensity layeredForegroundDensity,
+            float layeredForegroundLevelDb, int audioRate)
         {
             if (seconds < BlockSeconds || seconds > 180) throw new ArgumentOutOfRangeException(nameof(seconds));
             var score = new AffectRouteScore { start = start, end = end, via = via, useVia = useVia, seconds = seconds, seed = seed,
@@ -272,11 +280,16 @@ namespace SmaAudioSpace
                 score.modelVariant = theme.Variant;
                 if (theme.IsLayered)
                 {
+                    if (!(layeredForegroundLevelDb >= AffectRouteScore.MinForegroundLevelDb &&
+                          layeredForegroundLevelDb <= AffectRouteScore.MaxForegroundLevelDb))
+                        throw new ArgumentOutOfRangeException(nameof(layeredForegroundLevelDb));
                     score.schemaVersion = 9;
                     score.trackRendering = LayeredRouteAudio.Version;
                     score.hapticEnvelope = "arousal-rms-64hz-carrier-v1";
                     score.layeredMatchForegroundToBed = layeredMatchForegroundToBed;
-                    score.layeredForegroundDensity = layeredForegroundDensity;
+                    score.layeredForegroundDensity = layeredForegroundDensity == LayeredForegroundDensity.ExtraDense
+                        ? LayeredForegroundDensity.Dense : layeredForegroundDensity;
+                    score.layeredForegroundLevelDb = layeredForegroundLevelDb;
                 }
                 else if (theme.UsesContinuousSource)
                 {
@@ -411,7 +424,7 @@ namespace SmaAudioSpace
             if (carrier == null) throw new InvalidDataException("Missing FeelMusic 64 Hz carrier.");
             score.referenceDataset = "Emo-Soundscapes";
             score.referenceBankVersion = 1;
-            score.audioPostprocess = "layered-constrained-mix-v5";
+            score.audioPostprocess = "site-field-recording-mix-v1";
             var controls = layered.Render(tracks, carrier, cancellation);
             int audioRate = score.audioRate;
             var window = new float[BlockSeconds * audioRate];

@@ -125,35 +125,41 @@ An optional `--events` schedule uses an `event_seconds` column. It interpolates 
 
 ## Unity 实录情绪混音
 
-从已准备好的 `AffectRouteData` 装配本地资源。每个场景固定一段单一主声源的底材。月下海岸用岸边水浪，山间林地用风吹枝叶，街道用远处车流，车站用持续通风声。前景共享库包含 35 段听者评分素材，其中 NESSTI 13 段、Naturalistic Sound Dataset 8 段、Affective Audio Dataset（AAD）14 段。脚本还把 Emo-Soundscapes 的唤醒度标定和通过留出检验的 RMS 包络转换为 Unity 数据。[素材来源及校验值](unity-scene-sources.json)
+v18 保留四个主题、每个主题两个聆听地点。渲染器先选地点，再取该地点的连续实录和可能在这里听到的事件。Scaper 用背景、前景及事件时间和相对声级的概率规格生成带注释的场景。本工作借用这种编排方法，加入路线效价、唤醒度和视觉绑定。地点组合、声级及间隔是本项目的设计参数。原始实录里有时已经包含远处车声、鸟声或人群声；时间线上有独立标签的是额外混入的前景录音。[Scaper 原论文](https://sinc-lab.com/files/salamon2017scaper.pdf) · [实地公园中混入自然声的听者实验](https://biblio.ugent.be/publication/8630672)
+
+| 主题 | 聆听地点 | 连续实录数 | 可叠加的事件举例 |
+| --- | --- | ---: | --- |
+| 海岸 | 内湾泊岸 / 外海潮线 | 1 / 2 | 内湾的船离岸、近处水声 / 开阔海岸的潮浪 |
+| 林地 | 林间小径 / 溪畔湿地 | 2 / 2 | 树枝、鸟和脚步 / 蛙、虫和溪流 |
+| 街道 | 沿街车道 / 临街步道 | 2 / 2 | 汽车、摩托车和自行车 / 店门、脚步和街鸽 |
+| 车站 | 候车厅 / 轨旁站台 | 1 / 2 | 售货机、硬币和门 / 列车和站台脚步 |
+
+**四套原始评分，166 段前景录音。** v18 本机研究版含 AAD 68 段、NESSTI 33 段、Naturalistic 25 段、Marcell 40 段，搭配 14 段 Freesound / EigenScape 实录底声。听者评分针对各库原始刺激。清单中的地点、可出现的声源类别和场景匹配分由本项目策展。同一声源可以有多段受评录音，同一段录音也可应用于多个地点。跨地点统计时按录音 ID 去重。[地点底声和前景索引](unity-scene-sources.json) · [AAD 地点清单](aad-site-foreground.json) · [NESSTI 与 Naturalistic 地点清单](natural-site-foreground.json) · [Marcell 地点清单](marcell-site-foreground.json)
+
+在仓库根目录运行以下 PowerShell 命令。先按交接说明准备 Emo-Soundscapes 参考地图、NESSTI、Naturalistic 与底声缓存。AAD 和 Marcell 的恢复脚本校验下载的发布文件与原始 WAV。Marcell 录音仅限非营利科学及临床调查，使用时署名原作者，禁止将录音汇编后重新发布为测验或音效集合。原始包与派生 PCM 均保存在本机。[完整重建步骤](../../HANDOFF.md#换电脑恢复) · [Marcell 原作者条款](https://web.archive.org/web/20100611065607/http://marcellm.people.cofc.edu/confrontation%20sound%20naming/confront.htm)
 
 ```powershell
-python -m pip install numpy scipy
-python -m Training.va_curve.prepare_unity_layered --data-root ../AffectRouteData
+python -m pip install numpy scipy soundfile
+$data = (Resolve-Path ../AffectRouteData).Path
+python -m Training.va_curve.fetch_aad_foreground --data-root $data
+python -m Training.va_curve.marcell_foreground --data-root $data
+python -m Training.va_curve.prepare_unity_layered --data-root $data --with-marcell
 ```
 
-音频和目录由本机生成到 `Assets/Resources/AffectToolkit/Layered`。若数据存放在其他位置，用 `--data-root` 指定目录。四段底声来自 Freesound 的 CC0 录音，由公开预览解码为 WAV 后存放在 `Single-Source-Beds-1129`。清单保留作者、源链接、裁切位置和校验值。林地使用 Anya_Media 的风吹枝叶实录第 86–118 秒。AAD 官方 `AAD Sounds.zip` 中 `AAD Sounds/<ID>.wav` 的前缀目录在解包时去掉，选中的 WAV 放到 `Affective-Audio-Dataset-18922642/shortlist-audio`，`AAD Full Dataset rev1.csv` 放到其上一级。Naturalistic 直接读取本地 `Sounds.zip`，按原 ID 关联作者清理后的均值表和原始素材署名。AAD 录音源自 BBC，当前资源包用于本地非商业研究，原始音频和生成的 PCM 保留在本地。[AAD 官方发布](https://doi.org/10.5281/zenodo.18922642) · [BBC 音效条款](https://sound-effects.bbcrewind.co.uk/licensing) · [Naturalistic 官方发布](https://osf.io/7wqnm/)
+控制台会报告资源数量。完整研究版生成的 24 kHz 单声道 PCM 位于 `Assets/Resources/AffectToolkit/Layered/`，桌面及 PCVR 构建写入 `Builds/ResearchLocal/`。只需前三个前景库时，可在干净工作副本中省略 Marcell 下载步骤和 `--with-marcell`，得到 126 段候选。
 
-素材包使用 24 kHz 单声道 PCM。打包时对底声做 25 Hz 低频清理和整段增益。Unity 保留一部分短时响度起伏，再平滑施加路线包络。播放和 WAV 导出使用素材包的采样率，已有 16 kHz 素材包仍可加载。
+**路线如何影响声音。** 唤醒度决定底声的慢速声级变化。取 Emo-Soundscapes 声级曲线相对中性点偏移量的 60%，限制在 ±7 dB，混入 12% 有界参考包络并平滑变化。底材保留录音自身的呼吸与起伏。触觉沿用原参考包络和 64 Hz 载波。林地的底声目标及最终音频各下调 2 dB，底轨在混音平衡后再衰减 3 dB。原风吹枝叶录音另用约 950 Hz 的高架滤波压低强叶风，最大 8 dB。导出记录所用的底声、切入时刻、源网址和署名。
 
-实录底材以连续的主声源为选择标准，裁切时用自动声音分类辅助排查鸟鸣、人声和突兀事件。底声强弱跟随唤醒度，鸟叫、脚步、门响和列车进出等事件由前景层按效价选取。林地启用柔和包络，保留参考包络对声级基线的 15% 调制，平滑后将混音目标下调 2 dB，并用 0.7 秒的开头淡入。峰值处理完成后再对林地音频做 2 dB 输出衰减。触觉目标仍采用原参考包络。减轻声级的快速起伏可以缓和听到的颤动，具体参数是本工具的工程设置。[振幅调制与波动感知实验](https://pubmed.ncbi.nlm.nih.gov/7142033/)
+**路线如何选事件。** 在当前地点允许的前景中，按候选时刻的目标效价、原素材听者评分、场景匹配分、尖锐度和可选的背景频带匹配检索。原有前景保留低激活筛选。新增带地点标注的实录保留各自的激活评分，允许纳入有真实评分的高激活负效价声音。效价只参与选声，前景电平由研究者单独设置。
 
-林地还对放大的叶风做电平相关的音色补偿。以中性唤醒度的底声目标为参考，增益较高时，通过转折频率约 950 Hz 的高架滤波器平滑压低中高频，最大衰减 8 dB，安静段逐渐恢复。高频增益经过平滑和采样间插值，前景选材和前景渲染在这一步之前完成。共享声级校正在削高频时可额外补回最多 0.75 dB，两轨一起调整以维持相对电平。`layeredBedHighShelfDb` 记录每个控制帧的高架设定，实际频带电平差可从同音量 WAV 测得。频点和衰减量是针对叶风试听和测量的工程设置。[连续增益自动化](https://www.w3.org/TR/webaudio/#dom-audioparam-linearramptovalueattime)
+**量表方向。** NESSTI 的 1–9 评分以低分表示愉快，统一效价为 `(5 − V) / 4`。Marcell 的 2026 年评分以高分表示愉快，统一效价为 `(V − 5) / 4`。AAD 的 0–1 和 Naturalistic 的 0–10 评分均为高分较正，分别用 `2V − 1` 和 `(V − 5) / 5` 换算。Naturalistic 的第二维衡量惊吓程度，其余三库记录唤醒度。Marcell 研究的效价问声音让本人多愉快，唤醒题问声音听起来多舒缓或兴奋。源分数、量表和数据集保存在录音目录。每段混入底声、调整音量后，整段体验的实际效价和变化方向需由参与者另行评分。[NESSTI](https://doi.org/10.1371/journal.pone.0073382) · [Naturalistic](https://doi.org/10.1038/s41597-026-08034-0) · [AAD](https://doi.org/10.5281/zenodo.18922642) · [Marcell 录音的听者评分](https://doi.org/10.1371/journal.pone.0356295)
 
-林地自然风在两轨共享校正后另外降低 3 dB，因此响度校正不会把这段衰减追回来。前景继续使用共享增益和自己的短时限幅。林地降低底声后，100 毫秒窗的前景相对电平上限为 +4 dB，其他场景采用 +2 dB。`layeredBedMixTrimDb` 记录这项底声设置，导出的底声及混音声级参考值也按新的底声基准标定。
+渲染器以路线总时长的 15%、三分之一（默认）或 50% 为前景时长预算，关可用作纯背景对照。每次按当前 A、B 及途经点重新比较多种排程，结合完整片段的时长、事件所在时刻的路线效价、地点相容性和近期同族声音来选取组合。前景原片段互不重叠。时长预算按直接录音时间计算，额外的反射尾音不计入。素材有自然起止，实际占时会与目标略有差异。跨区间借用、目标超出本地素材效价范围或某段的目标与素材效价相差超过 0.15 时，事件记为 `approximateValence`。素材不足时仍使用可容纳的同地点录音。导出的 `layeredForegroundCoverage` 记录目标与实际秒数、占比和近似匹配数。
 
-进入 Unity Play Mode，切换到「实录情绪混音」，选场景和路线后生成。素材先按场景和各数据集的评分门槛筛选。NESSTI 和 AAD 采用不高于量表中点的唤醒度，Naturalistic 采用不高于 5/10 的惊吓程度。导出保留评分来源和测量类型。素材效价用各自量表的端点和中点换算到 −1 至 +1，当前还没有对三个数据集做共同听感标定。选材比较当时的目标效价、人工场景匹配分和尖锐声标签。默认开启的「按背景选音源」也比较前景与事件附近 800 毫秒底声的频带能量比例。开关切换会用当前种子重新生成。
+**效价分库与重复。** 在每个聆听地点按原素材评分划分五个子库，区间为 `[−1, −0.6)`、`[−0.6, −0.2)`、`[−0.2, +0.2)`、`[+0.2, +0.6)` 和 `[+0.6, +1]`。这些是创作参数。排程在事件中点查询路线的效价，优先选本区间，并在区间内按连续评分误差、场景与背景相容性排序。跨区时保留地点约束。整条路线累计的重复次数、前后是否同一段录音、同类声音的间隔和完整录音时长都参与比较。导出记录 `siteValencePools`、`targetValenceBand`、`sourceValenceBand` 和 `valenceBandFallbackReason`。在工作台点击「效价分库」可核对各个区间的实录数量及内容。 本机研究版仍有较稀薄的区间。例如外海潮线的强负和强正各一段，两个街道地点、候车厅和轨旁站台的强正也各一段。固定地点且选用该区间时，换种子仍会遇到同一段录音。
 
-月下海岸有 6 个候选，包括海浪、拍岸水声、水泡和小艇。山间林地有 14 个，包括溪流、蛙声、树木声、脚步、鸽声和较密的知更鸟鸣。街道有 10 个，包括门响、脚步、鸽子、骑行和经过的车辆。车站有 9 个，包括列车、门响、脚步、投币和售货机。每个场景应用相同的 0.06 评分淡化距离，距离素材评分或场景实际评分边缘越远，前景越轻。评分覆盖不足时保留按唤醒度渲染的底声。
+**混音与视觉。** 研究者单独设置前景音量修整 `layeredForegroundLevelDb`（−12 至 +6 dB，默认 0）。该值应用于每段的混音基准，效价只用于选声与匹配误差报告。开放滨岸的早期反射弱，候车厅的早期反射较强。三频带底声让位、前景短时限幅与慢速共享增益控制掩蔽和突出的峰值。地点、录音身份、实际起止和每 20 毫秒的事件强弱供场景确定常驻声源及其动作。控制量及数字声级均是刺激元数据。[三频带掩蔽控制所参照的均衡研究](https://aes.org/publications/elibrary/elibrary-page/?id=17637)
 
-「前景密度」可选「关」「稀」「标准」「密」「更密」，每 30 秒分别安排 0、2、4、6、8 个候选时点，按路线总时长换算为整数。默认「标准」采用每 30 秒 4 个候选时点，以交通音景实验中每 30 秒 2–6 次鸟鸣的试验范围作为起点。「更密」为需要更多出现机会的路线提供选择。各场景的密度仍需试听标定。[Hao 等，2016](https://discovery.ucl.ac.uk/id/eprint/10043937/1/1.4960570.pdf)
+**随机性与复现。** 在同版本、素材包和输入下，同一种子重现地点、底声录音与切入点、前景时序、选材和双轨。工作台「新种子生成」在完整地点素材包中切换到本主题另一地点，两地的背景录音集合彼此分开。手工指定的任意两个整数可能选中同一地点、同一底声或同一声源类别。前景关闭时只留下地点实录；目标条件相同的试次可以共享同一触觉轨。CLI 支持 `-route-model layered`、`-route-seed`、`-route-foreground-coverage 15|33|50|off`、`-route-foreground-level-db`，以及关闭背景频带匹配的 `-route-scene-only-foreground`。
 
-种子会错开候选时刻，每次都按当时的目标效价、场景和背景找素材。同一录音的短声需间隔 12–18 秒，持续声需间隔 16–24 秒。「更密」在最匹配候选处于等待时段时，可从当前场景选另一段效价误差不超过 0.06 的素材。找不到符合条件的素材时就让底声接着播放，因此实际出现次数可能低于候选数。调整密度会保留当前种子并重新生成。「关」可试听只含唤醒度底声的版本。`route.json` 记录密度、候选次数、实际前景的时刻和评分，以及效价覆盖不足或为避免重复而留空的时点。
-
-开启 Unity 或点击「新种子生成」时从系统随机源取种子。种子决定固定底声的循环起点、候选前景时刻的偏移、相近候选中的加权选材、重现间隔和持续音颗粒的取样位置。「同种子生成」在同一版素材包和设置下重现选材和波形。Unity 播放器接受 `-route-model layered`、`-route-seed`、`-route-foreground-density off|sparse|standard|dense|extra-dense` 和关闭底声匹配的 `-route-scene-only-foreground`。
-
-底声先按唤醒度生成 RMS 包络。短声带淡入、淡出和轻尾音，持续声交叠接续。混音将两条音轨分成三个宽频带，前景和底声的能量重叠时，平滑压低底声中最可能掩蔽前景的频带，单频带最多 2.5 dB。再用 100 毫秒窗限制前景过强的短时相对电平，给底声和前景一起施加缓慢的增益校正，使完整混音靠近 600 毫秒窗内的唤醒度 RMS 目标。声景研究支持按背景调整相对电平，听觉实验支持用均衡缓解频谱掩蔽。频带、限幅和淡化参数为本工具的工程设置，听感仍需对最终音频做试听评估。[音景相对电平实验](https://discovery.ucl.ac.uk/id/eprint/10090058/) · [频谱掩蔽与均衡](https://aes.org/publications/elibrary/elibrary-page/?id=17637)
-
-通过效价覆盖筛选的事件若与目标相差不超过 0.045，覆盖淡化至少保留 82% 的基准振幅，误差从 0.045 增到 0.060 时平滑撤掉这项补偿。对于近匹配，混音再比较前景主要频带中有声的 100 毫秒窗与同频段底声，可按需小幅抬前景，普通素材最多 4.5 dB，尖锐素材最多 2 dB。声音是否可辨认也受其他声源的频谱和时间结构影响。这些工程门槛用于避免前景被早段较强的底声淹没。[短时信号与背景掩蔽实验](https://pubmed.ncbi.nlm.nih.gov/8064013/)
-
-`route.json` 记录素材、背景匹配分、效价误差、混音目标、实测电平、分频底声增益和前景限幅。事件的 `valenceCoverageGain` 是选材覆盖度，`presentationCoverageGain` 和 `audibilityBoostDb` 分别记录实际采用的覆盖增益和频段电平补偿。`bedGainDb` 是共享宽频增益与底声衰减的合计，`foregroundGainDb` 是共享宽频增益与前景限幅的合计。`bedRms100Ms` 和 `foregroundRms100Ms` 用于核对混合前的最终两轨短时电平。
+在装有录音包的 Unity 项目副本中执行 `-batchmode -quit -executeMethod AffectRoute.Editor.LayeredCoverageSmoke.Run` 可验证八处地点的三档占时、独立响度、反转 A/B 和修改途经点后的选声。另用独立 Unity 项目副本运行 `-batchmode -nographics -quit -projectPath <项目副本> -executeMethod AffectRoute.Editor.LayeredSeedSmoke.Run -logFile <日志>`。检查生成四个主题 × 四个固定种子的 60 秒音轨，记录底声录音 ID、前景录音列表和浮点 PCM 哈希，并验证重生成、前景关闭、单事件移除及极端目标。通过标记为 `LAYERED_SEED_SMOKE PASS`。这些检查回答“刺激文件是否不同、是否能重建”。能否听出地点、觉得自然或感受到目标情绪，需要用最终刺激开展听辨或体验研究。

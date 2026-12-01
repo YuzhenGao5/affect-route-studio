@@ -12,7 +12,7 @@ Shader "Moon Coast/Route Sky"
             #pragma fragment frag
             #pragma multi_compile_instancing
             #include "UnityCG.cginc"
-            float _Valence, _Forest;
+            float _Valence, _Forest, _ListeningSite;
             struct Input { float4 vertex : POSITION; UNITY_VERTEX_INPUT_INSTANCE_ID };
             struct Varyings { float4 pos : SV_POSITION; float3 direction : TEXCOORD0; UNITY_VERTEX_OUTPUT_STEREO };
             Varyings vert(Input v)
@@ -27,36 +27,41 @@ Shader "Moon Coast/Route Sky"
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
                 float3 d = normalize(i.direction);
                 float v = smoothstep(-1,1,_Valence);
-                float3 coastTop = lerp(float3(.012,.019,.072),float3(.020,.090,.150),v);
-                float3 coastHaze = lerp(float3(.080,.101,.187),float3(.420,.247,.192),v);
-                float3 pineTop = lerp(float3(.026,.052,.092),float3(.132,.270,.297),v);
-                float3 pineHaze = lerp(float3(.160,.232,.273),float3(.740,.466,.252),v);
-                float3 top = lerp(coastTop,pineTop,_Forest);
-                float3 haze = lerp(coastHaze,pineHaze,_Forest);
-                float3 col = lerp(top,haze,exp(-max(d.y,0)*4.7));
-                float3 luminary = normalize(lerp(float3(.51,.42,.95),float3(-.59,.35,.94),_Forest));
-                float radius = length(d-luminary);
-                float3 light = lerp(float3(.48,.67,.96),float3(1,.81,.54),v);
-                col += light * exp(-radius*8) * lerp(.15,.42,v);
-                // Stable disc texture and star field. Only the route valence changes their palette.
-                float disc = 1 - smoothstep(.029,.032,radius);
-                float2 face=(d.xy-luminary.xy)*32;
-                float craters=(1-smoothstep(.12,.33,length(face-float2(-.20,.18))))+
-                              .68*(1-smoothstep(.08,.22,length(face-float2(.24,-.27))));
-                float mottling=.94+.03*face.x-.105*craters;
-                col = lerp(col,light * mottling * lerp(.82,1.10,v),disc);
-                float2 sky = float2(atan2(d.x,d.z)*82,d.y*105);
+                bool forest=_Forest>.5, town=_ListeningSite>1.5;
+                float3 haze=forest?float3(.91,.81,.57):town?float3(.96,.67,.54):float3(.87,.62,.60);
+                float3 middle=forest?float3(.64,.78,.70):town?float3(.55,.51,.66):float3(.49,.57,.73);
+                float3 high=forest?float3(.29,.56,.56):town?float3(.26,.28,.46):float3(.16,.24,.45);
+                float y=max(0,d.y);
+                float3 col=lerp(haze,middle,smoothstep(.005,.30,y));
+                col=lerp(col,high,smoothstep(.13,.76,y));
+                col*=lerp(float3(.78,.86,1),float3(1.06,1.02,.92),v);
+                // A spherical cloud sheet keeps stationary, long-edged cloud banks continuous through a head turn.
+                float2 cloud=d.xz/max(.13,d.y+.13);
+                float bands=sin(cloud.y*4.7+cloud.x*.80+.49*sin(cloud.x*2.3));
+                float islands=.49*sin(cloud.x*1.61+cloud.y*.41)+.30*sin(cloud.y*2.15-cloud.x*2.6)+.21*sin(6.1*cloud.x+.53*cloud.y);
+                float rim=bands+.65*islands;
+                float cloudAlpha=smoothstep(.53,.65,rim)*smoothstep(-.19,.55,islands)*smoothstep(.04,.16,y)*(1-smoothstep(.47,.76,y));
+                col=lerp(col,lerp(haze,middle,.27)*float3(1.04,.99,.98),cloudAlpha*.50);
+                float3 luminary=normalize(forest?float3(-.5,.42,1):town?float3(-.66,.36,1):float3(.39,.37,1));
+                float radius=length(d-luminary);
+                float disc=1-smoothstep(.032,.0335,radius);
+                float3 light=lerp(float3(.89,.87,.80),float3(1,.92,.72),v);
+                col=lerp(col,light,.27*exp(-radius*9)+disc*.73);
+                float2 sky=float2(atan2(d.x,d.z)*81,d.y*94);
                 float2 cell=floor(sky);
                 float2 pt=.2+.6*float2(hash21(cell+2.6),hash21(cell+17.4));
-                float stars=(1-smoothstep(.018,.095,length(frac(sky)-pt)))*step(.97,hash21(cell));
-                col += stars*smoothstep(.08,.34,d.y)*(1-disc)*(1-.86*_Forest)*float3(.22,.29,.32);
-                if (_Forest>.5)
-                {
+                float stars=(1-smoothstep(.018,.095,length(frac(sky)-pt)))*step(.967,hash21(cell));
+                col+=stars*smoothstep(.18,.42,d.y)*(1-disc)*(1-.95*_Forest)*.24;
+                if(forest){
                     float a=atan2(d.x,d.z);
-                    float ridge=.038+.065*abs(sin(3*a+.4))+.038*abs(sin(7*a+2))+.018*abs(sin(17*a));
-                    col=lerp(col,lerp(float3(.08,.13,.17),float3(.20,.22,.18),v),
-                        1-smoothstep(ridge-.001,ridge+.001,d.y));
+                    float ridge=.045+.038*sin(4*a+.6)+.024*sin(9*a+1.8)+.009*sin(21*a);
+                    float nearRidge=.018+.023*sin(5*a+1.7)+.014*sin(13*a+.1)+.006*sin(27*a);
+                    col=lerp(col,lerp(float3(.47,.65,.64),float3(.62,.70,.61),v),1-smoothstep(ridge-.001,ridge+.001,d.y));
+                    col=lerp(col,lerp(float3(.35,.56,.54),float3(.46,.62,.53),v),1-smoothstep(nearRidge-.001,nearRidge+.001,d.y));
                 }
+                #ifndef UNITY_COLORSPACE_GAMMA
+                col=GammaToLinearSpace(col);
+                #endif
                 return float4(col,1);
             }
             ENDCG
